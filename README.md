@@ -7,4 +7,6 @@ Application de révision du vocabulaire arabe (niveau 1) : fiches, flashcards, q
 - `manifest.webmanifest`, `icon-*.png` : installation sur l'écran d'accueil.
 - `fonts/` : polices Nunito et Amiri (licence SIL OFL).
 
+Révisions programmées : chaque flashcard a sa prochaine date (répétition espacée, d'après [autonomous-learning-os](https://github.com/gquthier/autonomous-learning-os), licence MIT, © 2026 Gauthier Thiry).
+
 La progression est gardée sur l'appareil. « Transférer ma progression » permet de la passer d'un appareil à l'autre.
