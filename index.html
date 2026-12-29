@@ -509,6 +509,11 @@ html.embed body.sheet-open { overflow: visible; }
 html.app body { min-height: 100dvh; }
 @media (max-width: 720px) { html.app body.in-run { padding-top: max(14px, env(safe-area-inset-top, 0px)); } }
 .btn.go { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; font-size: 18px; }
+.due { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.due.has { border-color: var(--good); background: var(--good-soft); }
+body.in-due header, body.in-due #lessonCtl, body.in-due #panel-cartes > :not(#cardStage):not(#saveNote), body.in-due .xfer { display: none; }
+.due-t { font-weight: 800; font-size: 17px; }
+.answer .btn small { display: block; font-size: 13px; font-weight: 700; opacity: .92; }
 .btn.go small { font-weight: 700; font-size: 13px; opacity: .92; letter-spacing: 0; }
 /* Dans le lecteur sur téléphone, le bas de l'écran ne reçoit pas toujours le toucher : on laisse de la place pour remonter */
 @media (max-width: 720px) { html.embed body { padding-bottom: calc(180px + env(safe-area-inset-bottom, 0px)) !important; } }
@@ -540,6 +545,7 @@ html.app body { min-height: 100dvh; }
   </section>
 
   <section class="panel" id="panel-cartes" hidden>
+    <div id="dueBox"></div>
     <div class="controls">
       <div class="ctl"><label>Sens</label>
         <div class="seg" id="dirSeg">
@@ -800,6 +806,7 @@ const PILES = { new:"Nouvelles", ko:"À revoir", ok:"Justes", all:"Toutes" };
 function renderControls() {
   document.querySelectorAll("#dirSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.dir === state.dir));
   $("catSel").value = state.cat;
+  $("dueBox").innerHTML = session ? "" : dueHTML(); bindDue($("dueBox"));
   const cards = selectedCards(), n = { new:0, ko:0, ok:0 };
   cards.forEach(c => n[pileOf(c)]++);
   const tot = cards.length || 1, pct = Math.round(n.ok / tot * 100);
@@ -812,8 +819,61 @@ $("dirSeg").addEventListener("click", e => { const b = e.target.closest("[data-d
 $("catSel").addEventListener("change", e => { state.cat = e.target.value; session = null; quiz = null; lsSave(); renderAll(); });
 $("piles").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; state.pile = b.dataset.p; session = null; lsSave(); renderAll(); });
 
-function startSession(cards) { session = { queue: shuffle(cards), i: 0, flipped: false, ok: 0, ko: 0, wrong: [], hist: [], dir: state.dir }; persistSession(); renderStage(); }
+/* --- Répétition espacée (SM-2 simplifié, d'après gquthier/autonomous-learning-os, licence MIT) ---
+   Chaque carte garde, par sens : iv = intervalle en jours, ef = facilité, due = prochaine date. */
+const DUE_MAX = 20, EF0 = 2.5, EF_MIN = 1.3, IV_MAX = 180;
+const dayNum = s => { const [y, m, d] = s.split("-").map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
+const addDays = (s, n) => new Date((dayNum(s) + n) * 864e5).toISOString().slice(0, 10);
+const isDay = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+/* Anciennes cartes (avant la répétition espacée) : date déduite de leur dernière réponse */
+function sched(p) {
+  if (!p) return null;
+  if (isDay(p.due)) return { iv: p.iv || 1, ef: p.ef || EF0, due: p.due };
+  const iv = p.s === "ko" ? 1 : [1, 3, 8][Math.max(0, Math.min(3, (p.ok || 0) - (p.ko || 0)) - 1)];
+  return { iv, ef: EF0, due: isDay(p.d) ? addDays(p.d, iv) : today() };
+}
+/* easy = question à choix : une bonne réponse ne repousse pas la date, une erreur la ramène à demain */
+function nextSched(p, good, easy) {
+  const t = today(), o = sched(p);
+  if (!good) return { iv: 1, ef: Math.max(EF_MIN, (o ? o.ef : EF0) - (o && !(p.d === t && p.s === "ko") ? .2 : 0)), due: addDays(t, 1) };
+  if (!o) return { iv: 1, ef: EF0, due: addDays(t, 1) };
+  if (easy || o.due > t) return o; // révision en avance : la date prévue ne bouge pas
+  const iv = Math.min(IV_MAX, o.iv < 3 ? 3 : Math.max(o.iv + 1, Math.round(o.iv * o.ef)));
+  return { iv, ef: o.ef, due: addDays(t, iv) };
+}
+function inDays(due) {
+  const n = dayNum(due) - dayNum(today());
+  return n <= 0 ? "aujourd'hui" : n === 1 ? "demain" : n < 60 ? `dans ${n} jours` : `dans ${Math.round(n / 30)} mois`;
+}
+/* Toutes les leçons, quel que soit le filtre ; les plus en retard d'abord */
+function dueCards(dir) {
+  const t = today();
+  return CARDS.map(c => ({ c, s: sched(state.piles[dir][c.key]) })).filter(x => x.s && x.s.due <= t)
+    .sort((a, b) => a.s.due < b.s.due ? -1 : a.s.due > b.s.due ? 1 : a.s.iv - b.s.iv).map(x => x.c);
+}
+const dueTotal = () => dueCards("ar2fr").length + dueCards("fr2ar").length;
+function dueHTML() {
+  const a = dueCards("ar2fr").length, f = dueCards("fr2ar").length, n = a + f;
+  if (n) {
+    const part = [a ? `${a} arabe → français` : "", f ? `${f} français → arabe` : ""].filter(Boolean).join(" · ");
+    return `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${n} carte${n > 1 ? "s" : ""}</div><span class="hint">${part}</span><button class="btn good dueGo">Réviser${n > DUE_MAX ? " par séries de " + DUE_MAX : " maintenant"}</button></div>`;
+  }
+  const all = ["ar2fr", "fr2ar"].flatMap(d => CARDS.map(c => sched(state.piles[d][c.key])).filter(Boolean).map(x => x.due)).sort();
+  if (!all.length) return `<div class="due"><div class="due-t">Révisions programmées</div><span class="hint">Étudie des flashcards : chaque mot vu reviendra ici au bon moment.</span></div>`;
+  const k = all.filter(d => d === all[0]).length;
+  return `<div class="due"><div class="due-t">Rien à réviser aujourd'hui ✓</div><span class="hint">Prochaine révision ${inDays(all[0])} : ${k} carte${k > 1 ? "s" : ""}.</span></div>`;
+}
+function bindDue(root) { const b = root.querySelector(".dueGo"); if (b) b.onclick = startDue; }
+function startDue() {
+  if (!dueCards(state.dir).length) state.dir = state.dir === "ar2fr" ? "fr2ar" : "ar2fr";
+  const cards = dueCards(state.dir).slice(0, DUE_MAX);
+  if (!cards.length) { renderAll(); return; }
+  quiz = null; startSession(cards, true); setTab("cartes"); window.scrollTo(0, 0);
+}
+
+function startSession(cards, due) { session = { queue: shuffle(cards), i: 0, flipped: false, ok: 0, ko: 0, wrong: [], hist: [], dir: state.dir, due: !!due }; persistSession(); renderAll(); }
 function persistSession() {
+  if (session && session.due) { save(); return; } // la série en cours des piles reste gardée
   state.sess = session && session.i < session.queue.length
     ? { dir: session.dir, keys: session.queue.map(c => c.key), i: session.i, ok: session.ok, ko: session.ko, wrong: session.wrong.map(c => c.key), hist: session.hist.slice(-30) }
     : null;
@@ -881,23 +941,24 @@ function renderStage() {
   }
   const { queue, i } = session;
   if (i >= queue.length) {
-    const tot = session.ok + session.ko;
-    st.innerHTML = `<div class="done"><div class="eyebrow">Série terminée</div><div class="score">${session.ok}/${tot}</div>
-      <div>${session.ok} juste${session.ok > 1 ? "s" : ""}, ${session.ko} à revoir.</div>
-      <div class="row">${session.wrong.length ? `<button class="btn" id="redo">Revoir mes ${session.wrong.length} erreur${session.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ghost" id="back">Retour aux piles</button>${session.hist.length ? `<button class="btn ghost" id="undoEnd">↶ Annuler la dernière carte</button>` : ""}</div></div>`;
+    const tot = session.ok + session.ko, left = dueTotal();
+    st.innerHTML = `<div class="done"><div class="eyebrow">${session.due ? "Révision du jour" : "Série terminée"}</div><div class="score">${session.ok}/${tot}</div>
+      <div>${session.ok} juste${session.ok > 1 ? "s" : ""}, ${session.ko} à revoir.${session.due ? (left ? ` Il reste ${left} carte${left > 1 ? "s" : ""} pour aujourd'hui.` : " Tu es à jour pour aujourd'hui !") : ""}</div>
+      <div class="row">${session.due && left ? `<button class="btn good dueGo">Continuer les révisions</button>` : ""}${session.wrong.length ? `<button class="btn" id="redo">Revoir mes ${session.wrong.length} erreur${session.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ghost" id="back">Retour aux piles</button>${session.hist.length ? `<button class="btn ghost" id="undoEnd">↶ Annuler la dernière carte</button>` : ""}</div></div>`;
+    bindDue(st);
     const u = $("undoEnd"); if (u) u.onclick = undo;
-    const r = $("redo"); if (r) r.onclick = () => startSession(session.wrong);
+    const r = $("redo"); if (r) r.onclick = () => startSession(session.wrong, session.due);
     $("back").onclick = () => { session = null; renderAll(); };
     return;
   }
-  const c = queue[i];
-  st.innerHTML = `<div class="meta"><span>Carte ${i + 1} / ${queue.length}</span><span>✓ ${session.ok} · ✗ ${session.ko}</span></div>
+  const c = queue[i], cur = state.piles[session.dir][c.key];
+  st.innerHTML = `<div class="meta"><span>${session.due ? "Révision du jour · " : ""}Carte ${i + 1} / ${queue.length}</span><span>✓ ${session.ok} · ✗ ${session.ko}</span></div>
     <div class="bar"><i style="width:${(i / queue.length) * 100}%"></i></div>
     <div class="flash-wrap"><span class="swipe-tag l" id="tagL">✗ À revoir</span><span class="swipe-tag r" id="tagR">✓ Je savais</span>
     <button class="flash ${session.flipped ? "flipped" : ""}" id="flash" style="--cat:${CATS[c.cat].color}" aria-label="Retourner la carte">
       <div class="flash-inner"><div class="face front">${faceHTML(c, "front")}</div><div class="face back">${faceHTML(c, "back")}</div></div>
     </button></div>
-    <div class="answer"><button class="btn bad" id="ko" ${session.flipped ? "" : "disabled"}>✗ À revoir</button><button class="btn good" id="ok" ${session.flipped ? "" : "disabled"}>✓ Je savais</button></div>
+    <div class="answer"><button class="btn bad" id="ko" ${session.flipped ? "" : "disabled"}>✗ À revoir<small>${inDays(nextSched(cur, false).due)}</small></button><button class="btn good" id="ok" ${session.flipped ? "" : "disabled"}>✓ Je savais<small>${inDays(nextSched(cur, true).due)}</small></button></div>
     <div class="row"><button class="btn ghost small" id="undo" ${session.hist.length ? "" : "disabled"}>↶ Carte précédente</button><button class="btn ghost small" id="stop">Arrêter la série</button></div>
     <span class="hint only-touch">Touche la carte pour la retourner, glisse-la à droite si tu savais, à gauche si c'est à revoir.</span>
     <span class="hint only-mouse"><kbd>Espace</kbd> retourner · <kbd>→</kbd> je savais · <kbd>←</kbd> à revoir · <kbd>Retour arrière</kbd> carte précédente</span>`;
@@ -908,9 +969,10 @@ function renderStage() {
   $("stop").onclick = () => { persistSession(); session = null; renderAll(); };
 }
 function flip() { if (!session || session.i >= session.queue.length) return; session.flipped = !session.flipped; $("flash").classList.toggle("flipped", session.flipped); $("ok").disabled = $("ko").disabled = !session.flipped; }
-function record(c, good, dir = state.dir) {
+function record(c, good, dir = state.dir, easy = false) {
   const old = state.piles[dir][c.key];
   const p = old ? Object.assign({}, old) : { ok: 0, ko: 0 };
+  Object.assign(p, nextSched(old, good, easy));
   p.s = good ? "ok" : "ko"; good ? p.ok++ : p.ko++; p.d = today();
   state.piles[dir][c.key] = p; save();
 }
@@ -1017,7 +1079,7 @@ function renderQuiz() {
   st.querySelectorAll(".opt").forEach(b => b.onclick = () => {
     const k = +b.dataset.k; quiz.picked = k;
     const good = quiz.qs[quiz.i].opts[k] === card; if (good) quiz.score++;
-    record(card, good); renderQuiz();
+    record(card, good, state.dir, true); renderQuiz();
   });
   const nx = $("qnext"); if (nx) nx.onclick = () => { quiz.i++; quiz.picked = null; renderQuiz(); };
 }
@@ -1630,6 +1692,7 @@ function pathHome() {
   </div>
   ${(() => { const k = LESSONS.findIndex(L => (p.lv[L.id] || 0) < LEVELS.length); if (k < 0) return ""; const L = LESSONS[k], d = p.lv[L.id] || 0;
     return `<button class="btn go" id="goNext" data-u="${L.id}" data-lv="${d}"><span>${d || k ? "Continuer" : "Commencer"}</span><small>${esc(L.title)} · niveau ${d + 1} : ${esc(LEVELS[d].name)}</small></button>`; })()}
+  ${dueHTML()}
   <div class="resume"><span><b>Entraînement du jour</b><br><span class="hint">${anyDone ? `10 exercices mélangés sur les niveaux déjà faits${weakN ? `, en priorité tes ${weakN} point${weakN > 1 ? "s" : ""} faible${weakN > 1 ? "s" : ""}` : ""}.` : "Disponible après ton premier niveau terminé."}</span></span><button class="btn small" id="practice" ${anyDone ? "" : "disabled"}>S'entraîner</button></div>
   <div class="units">`;
   LESSONS.forEach((L, u) => {
@@ -1647,6 +1710,7 @@ function pathHome() {
   return h + `</div>`;
 }
 function bindHome() {
+  bindDue($("pathStage"));
   const pr = $("practice"); if (pr) pr.onclick = () => startRun(null, 0, true);
   const gn = $("goNext"); if (gn) gn.onclick = () => startRun(gn.dataset.u, +gn.dataset.lv, false);
   document.querySelectorAll("#pathStage button.lvl:not([data-drill])").forEach(b => b.onclick = () => startRun(b.dataset.u, +b.dataset.lv, false));
@@ -1695,6 +1759,7 @@ function renderAll() {
   if (tab === "fiches") renderSheet();
   if (tab === "cartes") { renderControls(); renderStage(); renderPileLists(); }
   if (tab === "quiz") renderQuiz();
+  document.body.classList.toggle("in-due", !!session && session.due && tab === "cartes");
   $("lessonCtl").hidden = tab === "parcours";
   document.body.classList.toggle("in-run", !!run && tab === "parcours");
   if (tab === "parcours" && !run) renderPath();
@@ -1718,6 +1783,12 @@ $("xImport").addEventListener("click", () => {
   session = null; quiz = null; run = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
 });
 if (EMBED) $("lessonCtl").after($("lessonSheet")); // dans le lecteur, la liste s'ouvre dans la page
+/* Nouveau jour alors que l'app est restée ouverte : on met à jour les cartes à réviser */
+let shownDay = today();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || shownDay === today()) return;
+  shownDay = today(); if (!run && !session && !quiz) renderAll();
+});
 /* ===================== Application installée ===================== */
 if (!EMBED && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
