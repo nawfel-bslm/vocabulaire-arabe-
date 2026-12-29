@@ -1,1 +1,10 @@
-# vocabulaire-arabe-
+# Vocabulaire Al Isbaah
+
+Application de révision du vocabulaire arabe (niveau 1) : fiches, flashcards, quiz et parcours.
+
+- `index.html` : toute l'application (contenu des leçons, style et code).
+- `sw.js` : fonctionnement hors connexion. Changer le numéro de `CACHE` si une police ou une icône change.
+- `manifest.webmanifest`, `icon-*.png` : installation sur l'écran d'accueil.
+- `fonts/` : polices Nunito et Amiri (licence SIL OFL).
+
+La progression est gardée sur l'appareil. « Transférer ma progression » permet de la passer d'un appareil à l'autre.
