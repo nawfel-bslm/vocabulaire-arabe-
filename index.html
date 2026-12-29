@@ -1350,8 +1350,8 @@ const LEVELS = [
   { name: "Découvrir les mots", desc: "Trouver le sens d'un mot" },
   { name: "Associer", desc: "Relier les paires, puis retrouver le mot arabe" },
   { name: "Le mot dans la phrase", desc: "Compléter une phrase et comprendre son sens" },
-  { name: "Construire des phrases", desc: "Remettre les mots dans l'ordre" },
-  { name: "Traduire", desc: "Traduire des phrases, avec des mots pièges" }
+  { name: "Construire des phrases", desc: "Construire la phrase, avec quelques mots pièges" },
+  { name: "Traduire", desc: "Traduire des phrases, avec plus de mots pièges" }
 ];
 const DAILY_GOAL = 30;
 
@@ -1416,16 +1416,48 @@ function exMeaning(uid, i) {
   const others = SENT[uid].filter((x, k) => k !== i).map(x => x[1]);
   return { t: "meaning", s, opts: shuffle([s.fr, ...shuffle(others).slice(0, 3)]), key: s.key };
 }
+/* --- Mots pièges : chaque groupe réunit des mots de même forme (même terminaison) qui changent le sens de la phrase --- */
+const TRAPS = {
+  ar: "الْآنَ الْيَوْمَ غَدًا أَمْسِ|الصَّباحِ الْمَساءِ اللَّيْلِ النَّهارِ|مُبَكِّرًا مُتَأَخِّرًا مُباشَرَةً مَشْيًا|قَبْلَ بَعْدَ|الْقادِمَةِ الْماضِيَةِ|الْأَوَّلِ الثّاني الثّالِثِ الْخامِسِ|هٰذا هٰذِهِ|جَديدٌ قَديمٌ جَميلٌ|جَميلَةٌ جَديدَةٌ كَبيرَةٌ صَغيرَةٌ قَديمَةٌ|جَديدَةً قَديمَةً جَميلَةً|كَثيرَةٌ قَليلَةٌ|كَثيرَةً قَليلَةً|كَثيرَةٍ قَليلَةٍ|رَخيصَةٌ غالِيَةٌ|بَعيدٌ قَريبٌ|بَعيدَةٌ قَريبَةٌ|بَعيدَةٍ قَريبَةٍ|سَريعَةٌ بَطيئَةٌ|مُمْتَلِئٌ فارِغٌ|ساخِنٌ بارِدٌ|مُتَزَوِّجٌ عازِبٌ|مُرْتَفِعَةٌ مُنْخَفِضَةٌ|مَشْهورٌ مَجْهولٌ|شَديدٌ خَفيفٌ|مَفْتوحَةٌ مُغْلَقَةٌ|الْيَمينِ الشِّمالِ|صَغيرٌ كَبيرٌ|لَذيذٌ مُسْتَكْرَهٌ|مُرَتَّبٌ مُبَعْثَرٌ|نِهايَةِ بِدايَةِ|جَيِّدَةٌ سَيِّئَةٌ|مُمْتازٌ سَيِّئٌ|رَكِبْتُ نَزَلْتُ رَكَنْتُ|وَصَلْنا رَجَعْنا|وَصَلْتُ رَجَعْتُ ذَهَبْتُ|جَلَسْنا وَقَفْنا|فَتَحَ أَغْلَقَ|نَأْكُلُ نَشْرَبُ نَطْبُخُ|آكُلُ أَشْرَبُ أَطْبُخُ|أَذْهَبُ أَرْجِعُ أَرْكَبُ|وَدَّعْتُ قابَلْتُ|نَسيتُ وَجَدْتُ أَكْمَلْتُ|دَعاني زارَني|وَضَعْتُ أَخَذْتُ|وَضَعَ أَخَذَ|اِشْتَرَيْتُ بِعْتُ|تَذْهَبَ تَرْجِعَ|أَقْلَعَتِ وَصَلَتِ|سَأُسافِرُ سافَرْتُ|أَكَلْنا شَرِبْنا طَبَخْنا|سَنَأْكُلُ أَكَلْنا|طَبَخَتْ أَكَلَتْ|اِنْتَظَرْنا شَكَرْنا|نُصَلّي صَلَّيْنا|الْمَسْجِدِ السّوقِ الْمَطارِ الْمَرْكَزِ الْمَطْعَمِ الْبَيْتِ الْمَعْهَدِ|الْمَحَطَّةِ الْمَدينَةِ الْوَكالَةِ|الصّالَةِ الشُّقَّةِ الْغُرْفَةِ|الْمَسْجِدُ الْمَطْعَمُ السّوقُ الْمَرْكَزُ الْمَطْبَخُ|الْحافِلَةِ السَّيّارَةِ الطّائِرَةِ|الْحافِلَةَ السَّيّارَةَ الطّائِرَةَ|الْحافِلَةُ السَّيّارَةُ الطّائِرَةُ|الطّالِبُ الْأُسْتاذُ الْإِمامُ الْمُوَظَّفُ النّادِلُ الْبائِعُ|الْأُسْتاذِ الطّالِبِ النّادِلِ الْبائِعِ|الْأُسْتاذَ الطّالِبَ النّادِلَ الْبائِعَ الْمُوَظَّفَ الْإِمامَ|صَديقي أَبي أَخي|أُمّي أُخْتي|الْخُبْزَ السَّمَكَ الدَّجاجَ الطّاجِنَ الْكُسْكُسِيَّ|الشّايُ الْقَهْوَةُ الْعَصيرُ|الْقَهْوَةَ الْعَصيرَ الشّايَ الْماءَ|شايًا قَهْوَةً عَصيرًا ماءً حَليبًا|الْغَداءُ الْعَشاءُ الْفَطورُ|الْعَشاءَ الْغَداءَ الْفَطورَ|الْعَشاءِ الْغَداءِ الْفَطورِ|لِلْغَداءِ لِلْعَشاءِ|الْفَجْرِ الظُّهْرِ الْعَصْرِ الْعِشاءِ|الْفَواكِهِ الْخَضْراواتِ|الْخَضْراواتُ الْفَواكِهُ|ثَلاثَ أَرْبَعَ خَمْسَ|ثَلاثُ أَرْبَعُ خَمْسُ|ثَلاثَةُ أَرْبَعَةُ خَمْسَةُ عَشَرَةُ|مَرَّتَيْنِ مَرَّةً|سَنَتَيْنِ شَهْرَيْنِ|رُبْعُ ثُلُثُ نِصْفُ|ثُلُثَ رُبْعَ نِصْفَ|عِشْرونَ ثَلاثونَ|الْحَقيبَةَ التَّذْكِرَةَ|الْواجِبَ الدَّرْسَ الدَّفْتَرَ|الْواجِبِ الدَّرْسِ الْقَلَمِ|دَفْتَري قَلَمي كِتابي|قَلَمٍ كِتابٍ كُرْسِيٍّ|الْبابَ النّافِذَةَ|الطّاوِلَةِ الْأَريكَةِ|أَيْنَ مَتى كَيْفَ",
+  fr: "demain aujourd'hui maintenant hier|matin soir midi|nuit journée|tôt tard|avant après pendant|prochaine dernière|premier deuxième troisième cinquième|première deuxième dernière|nouveau ancien|nouveaux anciens|nouvelle ancienne grande petite|belle grande petite ancienne|belles petites anciennes|grand petit|loin près|rapide lent|rapides lents|vide pleine|chaud froid|chaude froide|marié célibataire|élevés bas|célèbre inconnue|léger important|ouvertes fermées|ouverts fermés|droite gauche|délicieuse mauvaise|délicieux mauvais|bons mauvais|bonne mauvaise|fin début|oublié préparé terminé trouvé|descendu monté|arrivé parti|arrivés partis revenus|ouvert fermé|mangeons buvons cuisinons|mange bois prépare|acheté vendu|mangé bu|posé pris|rencontré quitté|vais reviens pars|assis levés|mosquée maison station|restaurant centre magasin|l'aéroport l'hôtel l'école|bus train taxi|voiture moto|professeur serveur vendeur directeur|ami frère père|mère sœur|amie sœur|amis frères|thé café lait|jus lait|pain riz fromage|poulet poisson|dîner déjeuner|couscous tajine poisson|fruits légumes|deux trois quatre cinq|dix vingt trente|quart tiers|valise clé|billet passeport|stylo cahier livre|stylos cahiers livres|devoir livre|porte fenêtre|table chaise|où quand|hommes enfants"
+};
+for (const l in TRAPS) TRAPS[l] = TRAPS[l].split("|").map(g => g.split(" "));
+/* Mots trop proches : jamais proposés comme pièges l'un de l'autre, car la phrase resterait juste */
+const NEAR = {
+  ar: ["مشهور مشهورة معروف معروفة معروفون", "مرتفعة غالية", "اكل طعام اطعمة وجبة وجبات طبق اطباق", "صحيح جيد", "كيلو كيلوجرامين", "طريق شارع", "عدت رجعت رجعنا", "ممتاز ممتازة جيد جيدة جيدا", "رب اللهم", "انطلقت اقلعت"],
+  fr: ["connue connus celebre celebres", "chers eleves", "repas nourriture plat plats assiette assiettes", "sais peux", "beaux bons bon belle bonne bonnes", "cours lecon", "retard tard", "revenus retourne", "rue route routes chemin", "tres beaucoup nombreux nombreuses", "kilo kilogrammes", "l' etudiant etudiants eleve eleves"]
+};
+const TRAP_SKIP = {
+  ar: "في من الي علي عن ما ماذا هل ان الا مع ثم لا هو ها ذا ام اي بي لي كل بعض منها عليها الله الشيطان بالله لله اللهم رب انا انت".split(" "),
+  fr: "dans avec pour vous nous sont avons suis mais puis chez aupres lors cette celle celui allah satan seigneur c'est d'un qu'il d'eau".split(" ")
+};
+const trapKey = (w, lang) => lang === "ar" ? normAr(w).replace(/^و(?=ال|.{4})/, "").replace(/^(ال|بال|لل)/, "").replace(/ه$/, "ة") : normFr(w).replace(/^(l|d|j|m|s|n|qu)' +/, "");
+const NEAR_SETS = { ar: NEAR.ar.map(g => new Set(g.split(" ").map(w => trapKey(w, "ar")))), fr: NEAR.fr.map(g => new Set(g.split(" "))) };
+function trapWords(uid, i, lang, answer, max) {
+  const norm = lang === "ar" ? normAr : normFr;
+  const have = new Set(answer.map(norm)), keys = new Set(answer.map(w => trapKey(w, lang))), out = [];
+  const bad = w => !norm(w) || have.has(norm(w)) || keys.has(trapKey(w, lang)) || NEAR_SETS[lang].some(g => g.has(trapKey(w, lang)) && [...keys].some(k => g.has(k)));
+  const add = w => { have.add(norm(w)); out.push(w); };
+  // 1. mots proches d'un mot de la phrase (contraire, moment, lieu…), au plus 2 par mot
+  shuffle(answer).forEach(a => {
+    const cap = lang === "fr" && a !== a.toLowerCase(), low = cap ? a.toLowerCase() : a;
+    const g = TRAPS[lang].filter(x => x.includes(low)).flat();
+    let k = 0;
+    shuffle(g).forEach(w => { if (out.length < max && k < 2 && !bad(w)) { add(cap ? w[0].toUpperCase() + w.slice(1) : w); k++; } });
+  });
+  // 2. puis des mots d'autres phrases de la même leçon
+  const pool = SENT[uid].filter((x, k) => k !== i).flatMap(x => lang === "ar" ? tokAr(x[0]) : tokFr(x[1]))
+    .filter(w => norm(w).length > 3 && !w.includes("-") && !TRAP_SKIP[lang].includes(lang === "ar" ? normAr(w) : w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")) && !TRAP_SKIP[lang].includes(trapKey(w, lang)));
+  shuffle(pool).forEach(w => { if (out.length < max && !bad(w)) add(w); });
+  return out;
+}
+/* Nombre de pièges selon la longueur de la phrase ; un peu moins au niveau « Construire » */
+const trapCount = (n, hard) => Math.max(2, Math.min(6, Math.ceil(n / 2) + 2) - (hard ? 0 : 2));
+
 function exBuild(uid, i, lang, distract) {
   const s = sentObj(uid, i);
   const answer = lang === "ar" ? tokAr(s.ar) : tokFr(s.fr);
-  let extra = [];
-  if (distract) {
-    const pool = SENT[uid].filter((x, k) => k !== i).flatMap(x => lang === "ar" ? tokAr(x[0]) : tokFr(x[1]));
-    const norm = lang === "ar" ? normAr : normFr;
-    const have = new Set(answer.map(norm));
-    extra = shuffle(pool).filter(w => !have.has(norm(w)) && (have.add(norm(w)) || true)).slice(0, 3);
-  }
+  const extra = trapWords(uid, i, lang, answer, trapCount(answer.length, distract));
   return { t: "build", s, lang, answer, bank: shuffle([...answer, ...extra]), key: s.key };
 }
 function sentOrder(uid) { return SENT[uid].slice(0, BASE_N[uid]).map((x, i) => i).sort((a, b) => tokAr(SENT[uid][a][0]).length - tokAr(SENT[uid][b][0]).length); }
