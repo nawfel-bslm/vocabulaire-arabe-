@@ -155,6 +155,7 @@ td { padding: 8px 16px; border-top: 1px solid var(--line); vertical-align: middl
 td.ar { font-size: 24px; line-height: 1.8; text-align: right; color: var(--cat); white-space: nowrap; }
 td.ar.pl { color: var(--ink); }
 td.fr { min-width: 144px; line-height: 1.4; }
+td.nopl { font-size: 14px; color: var(--muted); }
 td .note { display: block; font-size: 14px; color: var(--muted); }
 td .prep { font-size: 18px; color: var(--muted); }
 
@@ -661,7 +662,7 @@ function renderSheet() {
     let rows = "", head = "";
     if (k === "nom") {
       head = `<tr><th class="r">Singulier</th><th class="r">Pluriel (ج)</th><th>Français</th></tr>`;
-      rows = L.n.map(([ar, pl, fr, note]) => `<tr><td class="ar" lang="ar">${esc(ar)}</td><td class="ar pl" lang="ar">${esc(pl || "—")}</td><td class="fr">${esc(fr)}${note ? `<span class="note">${note === "adjectif" || note === "adverbe" ? esc(note) : fmtNote(note)}</span>` : ""}</td></tr>`).join("");
+      rows = L.n.map(([ar, pl, fr, note]) => `<tr><td class="ar" lang="ar">${esc(ar)}</td>${pl || note === "adverbe" ? `<td class="ar pl" lang="ar">${esc(pl || "—")}</td>` : `<td class="nopl">pas de pluriel usuel</td>`}<td class="fr">${esc(fr)}${note ? `<span class="note">${note === "adjectif" || note === "adverbe" ? esc(note) : fmtNote(note)}</span>` : ""}</td></tr>`).join("");
     } else if (k === "adj") {
       head = `<tr><th class="r">Arabe</th><th>Français</th></tr>`;
       rows = L.a.map(([ar, fr]) => `<tr><td class="ar" lang="ar">${esc(ar)}</td><td class="fr">${esc(fr)}</td></tr>`).join("")
@@ -801,6 +802,7 @@ function faceHTML(c, side) {
   } else if (c.cat === "nom") {
     h += `<div class="big-ar" lang="ar">${esc(c.ar)}</div>`;
     if (c.pl) h += `<div class="forms"><span>pluriel (ج)</span>${arSpan(c.pl)}</div>`;
+    else if (c.note !== "adverbe") h += `<div class="hint">pas de pluriel usuel</div>`;
     if (side === "back" && c.note && c.note !== "adjectif" && c.note !== "adverbe") h += `<div class="hint">${fmtNote(c.note)}</div>`;
   } else {
     h += `<div class="big-ar" lang="ar" style="font-size:${c.ar.length > 22 ? 30 : 38}px">${esc(c.ar)}</div>`;
@@ -1026,7 +1028,7 @@ resto: [
  ["أَعْطاني النّادِلُ الْقائِمَةَ.","Le serveur m'a donné le menu.","الْقائِمَةَ"],
  ["آكُلُ الْخُبْزَ مَعَ الطَّعامِ.","Je mange du pain avec le repas.","الْخُبْزَ"],
  ["الشّايُ ساخِنٌ وَالْماءُ بارِدٌ.","Le thé est chaud et l'eau est froide.","بارِدٌ"],
- ["دَفَعْتُ الْمالَ إِلَى النّادِلِ.","J'ai payé le serveur.","الْمالَ"],
+ ["دَفَعْتُ الْمالَ إِلَى النّادِلِ.","J'ai remis l'argent au serveur.","الْمالَ"],
  ["ما رَأْيُكَ فِي هٰذا الْمَطْعَمِ؟","Quel est ton avis sur ce restaurant ?","رَأْيُكَ"],
  ["أُريدُ مِلْعَقَةً وَشَوْكَةً وَسِكّينًا.","Je veux une cuillère, une fourchette et un couteau.","وَشَوْكَةً"]],
 transport: [
@@ -1104,7 +1106,7 @@ maison: [
  ["الشُّقَقُ فِي هٰذِهِ الْمَدينَةِ غالِيَةٌ.","Les appartements dans cette ville sont chers.","الشُّقَقُ"],
  ["أَشْرَبُ الْقَهْوَةَ فِي الصَّباحِ وَالشّايَ فِي الْمَساءِ.","Je bois du café le matin et du thé le soir.","الْقَهْوَةَ"],
  ["وَضَعْتُ الْعَصائِرَ وَالْماءَ عَلَى الطّاوِلَةِ.","J'ai posé les jus et l'eau sur la table.","الْعَصائِرَ"],
- ["هَلْ تَشْرَبُ عَصيرًا أَمْ ماءً؟","Bois-tu du jus ou de l'eau ?","عَصيرًا"],
+ ["أَتَشْرَبُ عَصيرًا أَمْ ماءً؟","Bois-tu du jus ou de l'eau ?","عَصيرًا"],
  ["رَنَّ الْجَرَسُ مَرَّتَيْنِ.","La sonnette a sonné deux fois.","الْجَرَسُ"],
  ["دَعَوْتُ أَصْدِقائي إِلى شُقَّتي.","J'ai invité mes amis dans mon appartement.","دَعَوْتُ"],
  ["الْمَطْبَخُ صَغيرٌ وَالصّالَةُ كَبيرَةٌ.","La cuisine est petite et le salon est grand.","الْمَطْبَخُ"],
@@ -1133,11 +1135,11 @@ repas: [
  ["سَنَأْكُلُ الطّاجِنَ غَدًا فِي الْغَداءِ.","Nous mangerons le tajine demain au déjeuner.","الطّاجِنَ"],
  ["أُمّي تَطْبُخُ أَطْعِمَةً لَذيذَةً.","Ma mère cuisine des plats délicieux.","أَطْعِمَةً"],
  ["نَأْكُلُ الْكُسْكُسِيَّ يَوْمَ الْجُمُعَةِ.","Nous mangeons le couscous le vendredi.","يَوْمَ"],
- ["هٰذِهِ الْحَلاوى لَذيذَةٌ جِدًّا.","Ces pâtisseries sont très délicieuses.","الْحَلاوى"],
+ ["هٰذِهِ الْحَلاوى لَذيذَةٌ جِدًّا.","Ces pâtisseries sont vraiment délicieuses.","الْحَلاوى"],
  ["أَكَلْنا الدَّجاجَ وَالسَّمَكَ فِي الْعَشاءِ.","Nous avons mangé du poulet et du poisson au dîner.","الدَّجاجَ"],
  ["اِشْتَرَيْتُ سَمَكَتَيْنِ مِنَ السّوقِ.","J'ai acheté deux poissons au marché.","سَمَكَتَيْنِ"],
  ["صَبَبْتُ الشُّرْبَةَ فِي الْأَطْباقِ.","J'ai versé la soupe dans les assiettes.","صَبَبْتُ"],
- ["لا أَسْتَطيعُ أَنْ أَطْبُخَ الطّاجِنَ.","Je ne sais pas cuisiner le tajine.","أَطْبُخَ"],
+ ["لا أَسْتَطيعُ أَنْ أَطْبُخَ الطّاجِنَ.","Je ne peux pas cuisiner le tajine.","أَطْبُخَ"],
  ["اِغْسِلْ يَدَيْكَ قَبْلَ الطَّعامِ.","Lave tes mains avant le repas.","اِغْسِلْ"],
  ["نَأْكُلُ الْمُكَسَّراتِ فِي اللَّيالي الْبارِدَةِ.","Nous mangeons des fruits secs pendant les nuits froides.","الْمُكَسَّراتِ"],
  ["رَبِّ اغْفِرْ لي وَارْحَمْني.","Seigneur, pardonne-moi et fais-moi miséricorde.","اغْفِرْ"],
