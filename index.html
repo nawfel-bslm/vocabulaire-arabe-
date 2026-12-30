@@ -71,6 +71,8 @@ h1 { font-size: 28px; line-height: 1.3; margin: 0; display: flex; flex-wrap: wra
 h1 .ar { font-weight: 400; color: var(--accent); }
 h1 .ar { font-size: 24px; line-height: 1.6; }
 .eyebrow { font-size: 14px; color: var(--muted); }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.linkbtn { min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; }
 .lead { color: var(--ink-2); margin: 0; max-width: 65ch; }
 .hint, .legend, .note-save { font-size: 14px; color: var(--muted); }
 .legend { margin: 0; }
@@ -372,7 +374,7 @@ html.embed body.sheet-open { overflow: visible; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Centre Al Isbaah · Niveau 1</div>
+    <div class="topline"><span class="eyebrow">Centre Al Isbaah · Niveau 1</span><button class="linkbtn" id="toSync">Mes appareils</button></div>
     <h1>Vocabulaire des leçons <span class="ar" lang="ar">الْكَلِماتُ الْجَديدَةُ</span></h1>
     <p class="lead hide-sm">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
   </header>
@@ -453,10 +455,10 @@ html.embed body.sheet-open { overflow: visible; }
       </div>
     </div>
     <h4>Transfert à la main</h4>
-    <p class="hint">Sans synchronisation, pour passer ta progression d'un appareil ou d'une version de l'app à l'autre : copie ton code ici, puis colle-le dans l'autre version.</p>
-    <div class="row"><button class="btn small" id="xCopy">Copier mon code</button><span class="hint" id="xMsg" role="status"></span></div>
-    <textarea id="xCode" class="typed" rows="3" placeholder="Colle ici un code de progression" spellcheck="false" autocapitalize="off"></textarea>
-    <div class="row"><button class="btn ghost small" id="xImport">Importer ce code</button></div>
+    <p class="hint">Sans synchronisation, pour passer ta progression d'un appareil ou d'une version de l'app à l'autre : copie-la ici, puis colle-la dans l'autre version.</p>
+    <div class="row"><button class="btn ghost small" id="xCopy">Copier ma progression</button><span class="hint" id="xMsg" role="status"></span></div>
+    <textarea id="xCode" class="typed" rows="3" placeholder="Colle la progression ici" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="row"><button class="btn ghost small" id="xImport">Importer</button></div>
   </details>
 </div>
 
@@ -478,7 +480,7 @@ document.documentElement.classList.add(EMBED ? "embed" : "app");
 /* n: [arabe, pluriel, français, note?]   a: [arabe, français]   v: [passé, présent, impératif, masdar, préposition, français]   e: [arabe, français] */
 const LESSONS = [
 { id:"salut", title:"Salutations et présentations", ar:"التَّحِيَّةُ وَالتَّعارُفُ", src:"",
-  n:[["تَحِيَّةٌ","تَحِيّاتٌ","salutation"],["تَعارُفٌ","","fait de faire connaissance"],["كَلِمَةٌ","كَلِماتٌ","mot"],["عِبارَةٌ","عِباراتٌ","expression, phrase"],["دَرْسٌ","دُروسٌ","leçon, cours"],["طالِبٌ","طُلّابٌ","étudiant"],["جَديدٌ","جُدُدٌ","nouveau","adjectif"],["لُغَةٌ","لُغاتٌ","langue"],["مَرْكَزٌ","مَراكِزُ","centre"],["مَدينَةٌ","مُدُنٌ","ville"],["اِسْمٌ","أَسْماءٌ","nom, prénom"],["أَصْلٌ","أُصولٌ","origine"],["بَلَدٌ","بِلادٌ","pays"],["الْعُمُرُ","","l'âge"],["سَنَةٌ","سَنَواتٌ","année, an"]],
+  n:[["تَحِيَّةٌ","تَحِيّاتٌ","salutation"],["تَعارُفٌ","","fait de faire connaissance"],["كَلِمَةٌ","كَلِماتٌ","mot"],["عِبارَةٌ","عِباراتٌ","expression, phrase"],["دَرْسٌ","دُروسٌ","leçon, cours"],["طالِبٌ","طُلّابٌ","étudiant"],["جَديدٌ","جُدُدٌ","nouveau","adjectif"],["لُغَةٌ","لُغاتٌ","langue"],["مَرْكَزٌ","مَراكِزُ","centre"],["مَدينَةٌ","مُدُنٌ","ville"],["اِسْمٌ","أَسْماءٌ","nom, prénom"],["أَصْلٌ","أُصولٌ","origine"],["بَلَدٌ","بِلادٌ","pays"],["الْعُمُرُ","الْأَعْمارُ","l'âge"],["سَنَةٌ","سَنَواتٌ","année, an"]],
   a:[["جَديدٌ ≠ قَديمٌ","nouveau ≠ ancien"],["جَميلٌ ≠ قَبيحٌ","beau ≠ laid"],["صَحيحٌ ≠ خَطَأٌ","juste ≠ faux (une erreur)"],["كَبيرٌ ≠ صَغيرٌ","grand ≠ petit"],["مُتَزَوِّجٌ ≠ عازِبٌ","marié ≠ célibataire"]],
   v:[["دَرَسَ","يَدْرُسُ","اُدْرُسْ","دِراسَةٌ","","étudier"],["اِبْتَسَمَ","يَبْتَسِمُ","اِبْتَسِمْ","اِبْتِسامٌ","","sourire"],["صافَحَ","يُصافِحُ","صافِحْ","مُصافَحَةٌ","","serrer la main"],["سَلَّمَ","يُسَلِّمُ","سَلِّمْ","تَسْليمٌ","عَلى","saluer (quelqu'un)"]],
   e:[["مَرْحَبًا بِكَ!","Bienvenue à toi !"],["أَهْلًا وَسَهْلًا!","Bienvenue ! Sois le bienvenu !"],["كَيْفَ أَنْتَ؟","Comment vas-tu ?"],["كَيْفَ حالُكَ؟","Comment ça va ? (litt. comment est ton état ?)"]] },
@@ -498,7 +500,7 @@ const LESSONS = [
   v:[["اِتَّصَلَ","يَتَّصِلُ","اِتَّصِلْ","اِتِّصالٌ","بِـ","appeler (au téléphone), contacter"],["رَدَّ","يَرُدُّ","رُدَّ","رَدٌّ","عَلى","répondre (à)"],["طَبَخَ","يَطْبُخُ","اُطْبُخْ","طَبْخٌ","","cuisiner"],["اِسْتَطاعَ","يَسْتَطيعُ","اِسْتَطِعْ","اِسْتِطاعَةٌ","","pouvoir, être capable"],["صَبَّ","يَصُبُّ","صُبَّ","صَبٌّ","","verser"],["أَكَلَ","يَأْكُلُ","كُلْ","أَكْلٌ","","manger"],["غَسَلَ","يَغْسِلُ","اِغْسِلْ","غَسْلٌ","","laver"],["رَزَقَ","يَرْزُقُ","اُرْزُقْ","رِزْقٌ","","accorder la subsistance (pourvoir)"],["غَفَرَ","يَغْفِرُ","اِغْفِرْ","مَغْفِرَةٌ","","pardonner"],["رَحِمَ","يَرْحَمُ","اِرْحَمْ","رَحْمَةٌ","","faire miséricorde"]],
   e:[["أَيُّ خِدْمَةٍ؟","À ton service ! (litt. « quel service ? »)"],["شُكْرًا جَزيلًا","Merci beaucoup"],["عَفْوًا","De rien · pardon"],["بَعْدَ ذٰلِكَ","Après cela, ensuite"],["آمين","Amine (ainsi soit-il)"]] },
 { id:"resto", title:"Au restaurant", ar:"فِي الْمَطْعَمِ", src:"",
-  n:[["مَطْعَمٌ","مَطاعِمُ","restaurant"],["مُمْتازٌ","","excellent","adjectif"],["نادِلٌ","نُدُلٌ","serveur"],["إِناءٌ","آنِيَةٌ","récipient, ustensile","pluriel du pluriel : أَوانٍ"],["مِلْعَقَةٌ","مَلاعِقُ","cuillère"],["سِكّينٌ","سَكاكينُ","couteau","masculin ou féminin"],["شَوْكَةٌ","شَوْكٌ","fourchette"],["كوبٌ","أَكْوابٌ","verre, gobelet"],["طَبَقٌ","أَطْباقٌ","assiette, plat"],["مِنْشَفَةٌ","مَناشِفُ","serviette"],["قائِمَةٌ","قَوائِمُ","liste, menu (la carte)"],["شَيْءٌ","أَشْياءُ","chose"],["خُبْزَةٌ","خُبْزٌ","un pain · du pain"],["مالٌ","أَمْوالٌ","argent"]],
+  n:[["مَطْعَمٌ","مَطاعِمُ","restaurant"],["مُمْتازٌ","مُمْتازونَ","excellent","adjectif"],["نادِلٌ","نُدُلٌ","serveur"],["إِناءٌ","آنِيَةٌ","récipient, ustensile","pluriel du pluriel : أَوانٍ"],["مِلْعَقَةٌ","مَلاعِقُ","cuillère"],["سِكّينٌ","سَكاكينُ","couteau","masculin ou féminin"],["شَوْكَةٌ","شَوْكٌ","fourchette"],["كوبٌ","أَكْوابٌ","verre, gobelet"],["طَبَقٌ","أَطْباقٌ","assiette, plat"],["مِنْشَفَةٌ","مَناشِفُ","serviette"],["قائِمَةٌ","قَوائِمُ","liste, menu (la carte)"],["شَيْءٌ","أَشْياءُ","chose"],["خُبْزَةٌ","خُبْزٌ","un pain · du pain"],["مالٌ","أَمْوالٌ","argent"]],
   a:[["بارِدٌ ≠ ساخِنٌ","froid ≠ chaud"],["قَبْلَ ≠ بَعْدَ","avant ≠ après"],["مَعَ ≠ بِدونِ","avec ≠ sans"]],
   v:[["عَرَفَ","يَعْرِفُ","اِعْرِفْ","مَعْرِفَةٌ","","connaître, savoir"],["ناسَبَ","يُناسِبُ","ناسِبْ","مُناسَبَةٌ","","convenir (à)"],["اِسْتَقْبَلَ","يَسْتَقْبِلُ","اِسْتَقْبِلْ","اِسْتِقْبالٌ","","accueillir"],["أَعْطى","يُعْطي","أَعْطِ","إِعْطاءٌ","","donner"],["اِخْتارَ","يَخْتارُ","اِخْتَرْ","اِخْتِيارٌ","","choisir"],["طَلَبَ","يَطْلُبُ","اُطْلُبْ","طَلَبٌ","","demander, commander"],["أَطْعَمَ","يُطْعِمُ","أَطْعِمْ","إِطْعامٌ","","nourrir, donner à manger"],["دَفَعَ","يَدْفَعُ","اِدْفَعْ","دَفْعٌ","إِلى","payer, remettre (à)"],["شَكَرَ","يَشْكُرُ","اُشْكُرْ","شُكْرٌ","","remercier"]],
   e:[["أَحْسَنَ اللّهُ إِلَيْكَ","Qu'Allah te fasse du bien (pour remercier)"],["إِلى اللِّقاءِ غَدًا","À demain"],["حَسَنًا","D'accord, très bien"],["بَعْدَ قَليلٍ","Dans un instant, bientôt"],["ما رَأْيُكَ في…؟","Quel est ton avis sur… ?"]] },
@@ -513,7 +515,7 @@ const LESSONS = [
   v:[["نَزَلَ","يَنْزِلُ","اِنْزِلْ","نُزولٌ","","descendre"],["صَلّى","يُصَلّي","صَلِّ","صَلاةٌ","","prier"],["عادَ","يَعودُ","عُدْ","عَوْدَةٌ","","revenir, retourner"],["تَوَضَّأَ","يَتَوَضَّأُ","تَوَضَّأْ","وُضوءٌ","","faire ses ablutions"],["اِنْتَظَرَ","يَنْتَظِرُ","اِنْتَظِرْ","اِنْتِظارٌ","","attendre"],["حانَ","يَحينُ","—","حَيْنٌ","","arriver (le moment de…)"],["أَذَّنَ","يُؤَذِّنُ","أَذِّنْ","أَذانٌ","","appeler à la prière"],["أَتى","يَأْتي","اِئْتِ","إِتْيانٌ","","venir"],["أَقامَ","يُقيمُ","أَقِمْ","إِقامَةٌ","","établir, accomplir (faire l'iqama)"],["كَبَّرَ","يُكَبِّرُ","كَبِّرْ","تَكْبيرٌ","","dire « Allahu akbar »"],["ذَكَرَ","يَذْكُرُ","اُذْكُرْ","ذِكْرٌ","","mentionner, invoquer (Allah)"],["نَصَحَ","يَنْصَحُ","اِنْصَحْ","نُصْحٌ","بِـ","conseiller (de)"]],
   e:[["أَمّا أَنا فَـ…","Quant à moi, …"],["يَقولُ مِثْلَما يَقولُ…","Il dit comme dit… (répéter après le muezzin)"],["جَزاكَ اللّهُ خَيْرًا عَلى…","Qu'Allah te récompense en bien pour…"]] },
 { id:"voyage", title:"Le voyage", ar:"السَّفَرُ", src:"p. 211",
-  n:[["مُسْتَقْبَلٌ","","avenir, futur"],["مُواصَلَةٌ","","poursuite, continuation","مُواصَلَةُ الدِّراسَةِ : poursuivre ses études"],["سَفَرٌ","أَسْفارٌ","voyage"],["سَنَةٌ","سَنَواتٌ","année, an"],["مَعْهَدٌ","مَعاهِدُ","institut"],["جَيِّدٌ","","bon","adjectif"],["فِكْرَةٌ","فِكَرٌ","idée"],["مَطارٌ","مَطاراتٌ","aéroport"],["خِدْمَةٌ","خِدْماتٌ","service"],["مُوَظَّفٌ","مُوَظَّفونَ","employé, fonctionnaire"],["وَكالَةٌ","وَكالاتٌ","agence"],["حَقيبَةٌ","حَقائِبُ","valise, sac"],["جَوازٌ","جَوازاتٌ","passeport","جَوازُ السَّفَرِ"],["تَذْكِرَةٌ","تَذاكِرُ","billet, ticket"],["صَبْرٌ","","patience"],["إِجْراءٌ","إِجْراءاتٌ","démarche, formalité"],["خَطٌّ","خُطوطٌ","ligne","الْخُطوطُ الْجَوِّيَّةُ : la compagnie aérienne"],["مُناسِبٌ","","convenable, approprié","adjectif"],["قُنْصُلِيَّةٌ","قُنْصُلِيّاتٌ","consulat"],["مُباشَرَةً","","directement","adverbe"],["وُصولٌ","","arrivée"],["صَديقٌ","أَصْدِقاءُ","ami"],["صَديقَةٌ","صَديقاتٌ","amie"],["جِوارٌ","","voisinage","بِجِوارِ : à côté de"],["أَهْلٌ","أَهالٍ","famille, proches"]],
+  n:[["مُسْتَقْبَلٌ","","avenir, futur"],["مُواصَلَةٌ","","poursuite, continuation","مُواصَلَةُ الدِّراسَةِ : poursuivre ses études"],["سَفَرٌ","أَسْفارٌ","voyage"],["سَنَةٌ","سَنَواتٌ","année, an"],["مَعْهَدٌ","مَعاهِدُ","institut"],["جَيِّدٌ","جِيادٌ، جَيِّدونَ","bon","adjectif"],["فِكْرَةٌ","فِكَرٌ","idée"],["مَطارٌ","مَطاراتٌ","aéroport"],["خِدْمَةٌ","خِدْماتٌ","service"],["مُوَظَّفٌ","مُوَظَّفونَ","employé, fonctionnaire"],["وَكالَةٌ","وَكالاتٌ","agence"],["حَقيبَةٌ","حَقائِبُ","valise, sac"],["جَوازٌ","جَوازاتٌ","passeport","جَوازُ السَّفَرِ"],["تَذْكِرَةٌ","تَذاكِرُ","billet, ticket"],["صَبْرٌ","","patience"],["إِجْراءٌ","إِجْراءاتٌ","démarche, formalité"],["خَطٌّ","خُطوطٌ","ligne","الْخُطوطُ الْجَوِّيَّةُ : la compagnie aérienne"],["مُناسِبٌ","مُناسِبونَ","convenable, approprié","adjectif"],["قُنْصُلِيَّةٌ","قُنْصُلِيّاتٌ","consulat"],["مُباشَرَةً","","directement","adverbe"],["وُصولٌ","","arrivée"],["صَديقٌ","أَصْدِقاءُ","ami"],["صَديقَةٌ","صَديقاتٌ","amie"],["جِوارٌ","","voisinage","بِجِوارِ : à côté de"],["أَهْلٌ","أَهالٍ","famille, proches"]],
   a:[["قادِمٌ = تالٍ ≠ ماضٍ","prochain = suivant ≠ passé, dernier"],["جَيِّدٌ = طَيِّبٌ ≠ سَيِّئٌ","bon ≠ mauvais"],["مُبَكِّرًا ≠ مُتَأَخِّرًا","tôt ≠ tard (en retard)"],["صَباحٌ ≠ مَساءٌ","matin ≠ soir"],["غالٍ ≠ رَخيصٌ","cher ≠ bon marché"],["مُرْتَفِعٌ ≠ مُنْخَفِضٌ","élevé ≠ bas"]],
   v:[["وَصَّلَ","يُوَصِّلُ","وَصِّلْ","تَوْصيلٌ","إِلى","déposer, conduire quelqu'un (à)"],["تَكَلَّمَ","يَتَكَلَّمُ","تَكَلَّمْ","تَكَلُّمٌ","عَنْ","parler (de)"],["أَكْمَلَ","يُكْمِلُ","أَكْمِلْ","إِكْمالٌ","","compléter, poursuivre"],["سافَرَ","يُسافِرُ","سافِرْ","سَفَرٌ","إِلى","voyager (vers)"],["وَجَبَ","يَجِبُ","—","وُجوبٌ","عَلى","être obligatoire · يَجِبُ عَلى : il faut que"],["حَجَزَ","يَحْجِزُ","اِحْجِزْ","حَجْزٌ","","réserver"],["قالَ","يَقولُ","قُلْ","قَوْلٌ","","dire"],["سَجَّلَ","يُسَجِّلُ","سَجِّلْ","تَسْجيلٌ","","enregistrer, inscrire"],["وَضَعَ","يَضَعُ","ضَعْ","وَضْعٌ","","poser, mettre"],["أَعْطى","يُعْطي","أَعْطِ","إِعْطاءٌ","","donner"],["تَسَلَّمَ","يَتَسَلَّمُ","تَسَلَّمْ","تَسَلُّمٌ","","recevoir, réceptionner"],["وَصَلَ","يَصِلُ","صِلْ","وُصولٌ","إِلى","arriver (à)"],["اِلْتَقى","يَلْتَقي","اِلْتَقِ","اِلْتِقاءٌ","","se rencontrer, retrouver"],["وَدَّعَ","يُوَدِّعُ","وَدِّعْ","تَوْديعٌ","","dire au revoir, faire ses adieux"],["أَقْلَعَ","يُقْلِعُ","أَقْلِعْ","إِقْلاعٌ","","décoller (avion)"]],
   e:[["في أَحَدِ / في إِحْدى…","Dans l'un / l'une des…"],["لا بُدَّ مِنْ…","Il faut absolument…, il est indispensable de…"],["لَوْ تُريدُ","Si tu veux"],["جَزاكَ اللّهُ خَيْرَ الْجَزاءِ","Qu'Allah te donne la meilleure des récompenses"],["وَفَّقَكُمُ اللّهُ","Qu'Allah vous accorde la réussite"]] },
@@ -1815,6 +1817,7 @@ $("syncAgain").addEventListener("click", syncNow);
 $("syncStop").addEventListener("click", () => { sync = null; syncErr = ""; clearTimeout(syncTimer); syncTimer = 0; syncStore(); $("syncCopied").textContent = ""; renderSync(); });
 if (EMBED) $("syncBox").hidden = true;
 renderSync(); syncNow();
+$("toSync").addEventListener("click", () => { $("xfer").open = true; $("xfer").scrollIntoView({ block: "start" }); $("xfer").querySelector("summary").focus({ preventScroll: true }); });
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || syncTimer) syncNow(); });
 window.addEventListener("online", syncNow);
 /* ===================== Application installée ===================== */
