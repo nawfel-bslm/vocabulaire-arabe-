@@ -71,6 +71,8 @@ h1 { font-size: 28px; line-height: 1.3; margin: 0; display: flex; flex-wrap: wra
 h1 .ar { font-weight: 400; color: var(--accent); }
 h1 .ar { font-size: 24px; line-height: 1.6; }
 .eyebrow { font-size: 14px; color: var(--muted); }
+.topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.linkbtn { min-height: 44px; margin: -12px 0; padding: 0; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; }
 .lead { color: var(--ink-2); margin: 0; max-width: 65ch; }
 .hint, .legend, .note-save { font-size: 14px; color: var(--muted); }
 .legend { margin: 0; }
@@ -314,6 +316,11 @@ body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
 .xfer > :not(summary) { margin: 0 0 12px; }
 .xfer[open] { padding-bottom: 4px; }
 .xfer summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 48px; color: var(--ink-2); }
+.xfer h4 { font-size: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+#syncOff, #syncOn { display: flex; flex-direction: column; gap: 12px; padding-bottom: 4px; }
+#syncBox p { margin: 0; } #syncState { font-weight: 600; } #syncState:empty { display: none; } #syncState.err { color: var(--bad); }
+.steps { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 8px; }
+.steps a { color: var(--accent); font-weight: 600; }
 .xfer textarea { font-size: 16px; font-family: ui-monospace, monospace; word-break: break-all; }
 
 /* ===== Téléphone : menu en bas ===== */
@@ -367,7 +374,7 @@ html.embed body.sheet-open { overflow: visible; }
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Centre Al Isbaah · Niveau 1</div>
+    <div class="topline"><span class="eyebrow">Centre Al Isbaah · Niveau 1</span><button class="linkbtn" id="toSync">Mes appareils</button></div>
     <h1>Vocabulaire des leçons <span class="ar" lang="ar">الْكَلِماتُ الْجَديدَةُ</span></h1>
     <p class="lead hide-sm">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
   </header>
@@ -427,11 +434,31 @@ html.embed body.sheet-open { overflow: visible; }
   </section>
 
   <details class="xfer" id="xfer">
-    <summary>Transférer ma progression</summary>
-    <p class="hint">Pour passer ta progression d'un appareil ou d'une version de l'app à l'autre : copie ton code ici, puis colle-le dans l'autre version.</p>
-    <div class="row"><button class="btn small" id="xCopy">Copier mon code</button><span class="hint" id="xMsg" role="status"></span></div>
-    <textarea id="xCode" class="typed" rows="3" placeholder="Colle ici un code de progression" spellcheck="false" autocapitalize="off"></textarea>
-    <div class="row"><button class="btn ghost small" id="xImport">Importer ce code</button></div>
+    <summary>Ma progression sur mes appareils</summary>
+    <div id="syncBox">
+      <div id="syncOff">
+        <p class="hint">Active la synchronisation pour retrouver tes cartes, ton parcours et tes XP sur ton téléphone et ton PC. À faire une fois par appareil.</p>
+        <ol class="steps">
+          <li>Sur ton premier appareil, ouvre <a href="https://github.com/settings/personal-access-tokens/new?name=App+arabe&amp;description=Progression+de+l%27app+d%27arabe&amp;gists=write&amp;expires_in=none" target="_blank" rel="noopener">cette page GitHub</a>. Tout est déjà rempli.</li>
+          <li>Tout en bas, appuie sur « Generate token » (créer le code), puis confirme.</li>
+          <li>Copie le code affiché et colle-le ici.</li>
+        </ol>
+        <p class="hint">Sur les appareils suivants, colle seulement le code donné par le premier. Ce code est comme un mot de passe : ne l'envoie à personne.</p>
+        <input id="syncCode" class="typed" type="password" placeholder="Colle ton code ici" aria-label="Code de synchronisation" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="row"><button class="btn small" id="syncGo">Activer</button><span class="hint" id="syncMsg" role="status"></span></div>
+      </div>
+      <div id="syncOn" hidden>
+        <p class="hint">La synchronisation est activée sur cet appareil.</p>
+        <p id="syncState" role="status"></p>
+        <div class="row"><button class="btn small" id="syncCopy">Copier le code pour un autre appareil</button><button class="btn ghost small" id="syncAgain">Synchroniser maintenant</button><button class="btn ghost small" id="syncStop">Désactiver ici</button></div>
+        <span class="hint" id="syncCopied" role="status"></span>
+      </div>
+    </div>
+    <h4>Transfert à la main</h4>
+    <p class="hint">Sans synchronisation, pour passer ta progression d'un appareil ou d'une version de l'app à l'autre : copie-la ici, puis colle-la dans l'autre version.</p>
+    <div class="row"><button class="btn ghost small" id="xCopy">Copier ma progression</button><span class="hint" id="xMsg" role="status"></span></div>
+    <textarea id="xCode" class="typed" rows="3" placeholder="Colle la progression ici" spellcheck="false" autocapitalize="off"></textarea>
+    <div class="row"><button class="btn ghost small" id="xImport">Importer</button></div>
   </details>
 </div>
 
@@ -543,9 +570,11 @@ let state = { piles: { ar2fr: {}, fr2ar: {} }, lessons: LESSONS.map(l => l.id), 
 let store = null, saving = Promise.resolve(), pending = false;
 function lsLoad() { try { const r = localStorage.getItem(LS_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 function lsSave() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+/* Une carte effacée garde sa date d'effacement, pour ne pas revenir d'un autre appareil */
+function dropCard(dir, key) { delete state.piles[dir][key]; const d = state.del || (state.del = {}); (d[dir] || (d[dir] = {}))[key] = Date.now(); }
 function countPiles(s) { return Object.keys((s.piles||{}).ar2fr || {}).length + Object.keys((s.piles||{}).fr2ar || {}).length; }
 function save() {
-  lsSave();
+  lsSave(); syncSoon();
   if (!store || pending) return; pending = true;
   saving = saving.then(async () => { pending = false; try { await store.save(state); $("saveNote").textContent = ""; } catch (e) { $("saveNote").textContent = "Ta progression n'a pas pu être enregistrée en ligne. Elle reste gardée sur cet appareil."; } });
 }
@@ -735,7 +764,7 @@ function persistSession() {
   state.sess = session && session.i < session.queue.length
     ? { dir: session.dir, keys: session.queue.map(c => c.key), i: session.i, ok: session.ok, ko: session.ko, wrong: session.wrong.map(c => c.key), hist: session.hist.slice(-30) }
     : null;
-  save();
+  state.sessT = Date.now(); save();
 }
 function resumeSession() {
   const s = state.sess; if (!s) return;
@@ -747,7 +776,7 @@ function resumeSession() {
 function undo() {
   if (!session || !session.hist.length) return;
   const h = session.hist.pop();
-  if (h.prev) state.piles[session.dir][h.key] = h.prev; else delete state.piles[session.dir][h.key];
+  if (h.prev) state.piles[session.dir][h.key] = Object.assign({}, h.prev, { t: Date.now() }); else dropCard(session.dir, h.key);
   session.i--;
   if (h.good) session.ok--; else { session.ko--; const w = session.wrong.findIndex(c => c.key === h.key); if (w >= 0) session.wrong.splice(w, 1); }
   session.flipped = false;
@@ -792,7 +821,7 @@ function renderStage() {
     if (s && s.keys && s.i < s.keys.length) {
       st.insertAdjacentHTML("afterbegin", `<div class="resume"><span>Tu as une série en cours : <b>${s.i} / ${s.keys.length}</b> cartes faites (${s.dir === "ar2fr" ? "arabe → français" : "français → arabe"}).</span><div class="row"><button class="btn small" id="resume">Reprendre ma série</button><button class="btn ghost small" id="drop">Abandonner</button></div></div>`);
       $("resume").onclick = resumeSession;
-      $("drop").onclick = () => { state.sess = null; save(); renderStage(); };
+      $("drop").onclick = () => { state.sess = null; state.sessT = Date.now(); save(); renderStage(); };
     }
     const go = $("go"); if (go) go.onclick = () => startSession(pool);
     return;
@@ -831,7 +860,7 @@ function record(c, good, dir = state.dir, easy = false) {
   const old = state.piles[dir][c.key];
   const p = old ? Object.assign({}, old) : { ok: 0, ko: 0 };
   Object.assign(p, nextSched(old, good, easy));
-  p.s = good ? "ok" : "ko"; good ? p.ok++ : p.ko++; p.d = today();
+  p.s = good ? "ok" : "ko"; good ? p.ok++ : p.ko++; p.d = today(); p.t = Date.now();
   state.piles[dir][c.key] = p; save();
 }
 function answer(good, force) {
@@ -886,7 +915,7 @@ function renderPileLists() {
       ? `<div class="confirm">Remettre toutes les cartes affichées (${state.dir === "ar2fr" ? "arabe → français" : "français → arabe"}) dans « Nouvelles » ? <button class="btn bad small" id="rsYes">Oui, remettre à zéro</button><button class="btn ghost small" id="rsNo">Annuler</button></div>`
       : `<div class="row"><button class="btn ghost small" id="rs">Remettre ma progression à zéro</button></div>`);
   if (confirmReset) {
-    $("rsYes").onclick = () => { cards.forEach(c => delete state.piles[state.dir][c.key]); confirmReset = false; session = null; state.sess = null; save(); renderAll(); };
+    $("rsYes").onclick = () => { cards.forEach(c => dropCard(state.dir, c.key)); confirmReset = false; session = null; state.sess = null; state.sessT = Date.now(); save(); renderAll(); };
     $("rsNo").onclick = () => { confirmReset = false; renderPileLists(); };
   } else $("rs").onclick = () => { confirmReset = true; renderPileLists(); };
 }
@@ -1238,11 +1267,22 @@ const tokAr = s => s.split(/\s+/).map(t => t.replace(PUN_RE, "")).filter(Boolean
 const tokFr = s => s.split(/\s+/).map(t => t.replace(/[?!.,;:«»"]/g, "")).filter(Boolean);
 
 /* --- État du parcours --- */
-function P() {
-  if (!state.path) state.path = { lv: {}, xp: 0, days: {}, weak: {} };
-  ["lv","days","weak","used"].forEach(k => { if (!state.path[k]) state.path[k] = {}; });
-  return state.path;
+const num = x => Number.isFinite(+x) ? +x : 0;
+const DEV_ID = (() => { try { let d = localStorage.getItem("alisbaah-dev"); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem("alisbaah-dev", d); } return d; } catch (e) { return "local"; } })();
+/* led : registre des XP. old = avant la synchronisation ; dev = par appareil et par jour. xp et days en sont les totaux. */
+function pathReady(p) {
+  ["lv","days","weak","wt","used"].forEach(k => { if (!p[k]) p[k] = {}; });
+  if (!p.led) p.led = { old: { xp: num(p.xp), days: Object.assign({}, p.days) }, dev: {} };
+  return p;
 }
+function tallyXp(p) {
+  p.xp = p.led.old.xp; p.days = Object.assign({}, p.led.old.days);
+  for (const d in p.led.dev) for (const k in p.led.dev[d]) { p.xp += p.led.dev[d][k]; p.days[k] = num(p.days[k]) + p.led.dev[d][k]; }
+  return p;
+}
+function addXp(n) { const p = P(), m = p.led.dev[DEV_ID] || (p.led.dev[DEV_ID] = {}); m[today()] = num(m[today()]) + n; tallyXp(p); }
+function setWeak(key, n) { const p = P(); p.weak[key] = Math.max(0, n); p.wt[key] = Date.now(); }
+function P() { return pathReady(state.path || (state.path = {})); }
 function unitCards(uid, cats = ["nom","verbe","expr"]) { return CARDS.filter(c => c.lessons.includes(uid) && cats.includes(c.cat)); }
 function streakDays() {
   const days = P().days; let n = 0; const d = new Date();
@@ -1506,8 +1546,8 @@ function submit() {
 }
 function afterGrade(ex) {
   const p = P();
-  if (run.ok) { if (!ex.retry) run.firstOk++; if (p.weak[ex.key]) p.weak[ex.key] = Math.max(0, p.weak[ex.key] - 1); }
-  else { p.weak[ex.key] = (p.weak[ex.key] || 0) + 1; addError(ex); }
+  if (run.ok) { if (!ex.retry) run.firstOk++; if (p.weak[ex.key]) setWeak(ex.key, p.weak[ex.key] - 1); }
+  else { setWeak(ex.key, (p.weak[ex.key] || 0) + 1); addError(ex); }
   if (ex.key.startsWith("s|")) p.used[ex.key] = (p.used[ex.key] || 0) + 1;
 }
 function addError(ex) { if (!run.errors.includes(ex)) { run.errors.push(ex); if (!run.inReview) run.errTotal++; } }
@@ -1530,7 +1570,7 @@ function reviewIntro() {
 function nextEx() { run.i++; run.matchOrder = null; run.matchBad = null; resetEx(); if (run.i >= run.queue.length) { if (run.errors.length && run.review < 2) run.phase = "review"; else finishRun(); } renderPath(); }
 function finishRun() {
   const p = P(), gained = run.firstOk + (run.practice ? 5 : 10);
-  run.gained = gained; p.xp = (p.xp || 0) + gained; p.days[today()] = (p.days[today()] || 0) + gained;
+  run.gained = gained; addXp(gained);
   if (!run.practice && run.level + 1 > (p.lv[run.uid] || 0)) p.lv[run.uid] = run.level + 1;
   save();
 }
@@ -1546,7 +1586,7 @@ function bindEx(ex) {
   document.querySelectorAll("#pathStage .mcell").forEach(b => b.onclick = () => matchTap(ex, b.dataset.side, +b.dataset.k));
   const nx = $("next"); if (nx) { nx.onclick = nextEx; nx.focus({ preventScroll: true }); if (EMBED) nx.closest(".pfb").scrollIntoView({ block: "center", behavior: "smooth" }); }
   const ov = $("override"); if (ov) ov.onclick = () => {
-    const p = P(); run.ok = true; p.weak[ex.key] = Math.max(0, (p.weak[ex.key] || 1) - 1);
+    const p = P(); run.ok = true; setWeak(ex.key, (p.weak[ex.key] || 1) - 1);
     const ei = run.errors.indexOf(ex); if (ei >= 0) { run.errors.splice(ei, 1); if (!run.inReview) run.errTotal--; }
     if (!ex.retry) run.firstOk++;
     renderPath();
@@ -1557,7 +1597,7 @@ function matchTap(ex, side, k) {
   if (!run.matchSel || run.matchSel.side === side) { run.matchSel = { side, k }; renderPath(); return; }
   const a = run.matchSel; run.matchSel = null;
   if (a.k === k) { run.matchDone.push(k); }
-  else { run.matchErr++; run.matchBad = [a.side + a.k, side + k]; P().weak[ex.cards[a.side === "ar" ? a.k : k].key] = (P().weak[ex.cards[a.side === "ar" ? a.k : k].key] || 0) + 1; }
+  else { run.matchErr++; run.matchBad = [a.side + a.k, side + k]; const wk = ex.cards[a.side === "ar" ? a.k : k].key; setWeak(wk, (P().weak[wk] || 0) + 1); }
   if (run.matchDone.length === ex.cards.length) { run.ok = run.matchErr === 0; run.answered = true; if (run.ok && !ex.retry) run.firstOk++; if (!run.ok) addError(ex); save(); }
   renderPath();
 }
@@ -1661,7 +1701,7 @@ $("xImport").addEventListener("click", () => {
   if (!d || !d.piles) { $("xMsg").textContent = "Ce code n'est pas valide."; return; }
   if (xPending !== $("xCode").value) { xPending = $("xCode").value; $("xMsg").textContent = "Ta progression ici sera remplacée. Appuie encore sur « Importer » pour confirmer."; return; }
   xPending = null;
-  state.piles = Object.assign({ ar2fr: {}, fr2ar: {} }, d.piles); state.sess = d.sess || null; if (d.path) state.path = d.path;
+  state.piles = Object.assign({ ar2fr: {}, fr2ar: {} }, d.piles); state.sess = d.sess || null; state.sessT = Date.now(); if (d.path) state.path = d.path;
   session = null; quiz = null; run = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
 });
 if (EMBED) $("lessonCtl").after($("lessonSheet")); // dans le lecteur, la liste s'ouvre dans la page
@@ -1671,6 +1711,115 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || shownDay === today()) return;
   shownDay = today(); if (!run && !session && !quiz) renderAll();
 });
+/* ===================== Synchronisation entre appareils =====================
+   La progression est gardée dans un gist non répertorié du compte GitHub de la personne. Le code d'accès reste sur
+   l'appareil (jamais dans l'export ni dans le dépôt). Chaque appareil fusionne au lieu d'écraser : la réponse la plus
+   récente gagne pour chaque carte, et les XP sont comptés par appareil et par jour, donc jamais perdus ni doublés. */
+const SYNC_KEY = "alisbaah-sync", SYNC_FILE = "alisbaah-progression.json", API = "https://api.github.com";
+let sync = null, syncBusy = false, syncAgain = false, syncTimer = 0, syncErr = "";
+try { sync = JSON.parse(localStorage.getItem(SYNC_KEY)); } catch (e) {}
+function syncStore() { try { sync ? localStorage.setItem(SYNC_KEY, JSON.stringify(sync)) : localStorage.removeItem(SYNC_KEY); } catch (e) {} }
+const stable = v => Array.isArray(v) ? "[" + v.map(stable).join(",") + "]" : v && typeof v === "object"
+  ? "{" + Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => JSON.stringify(k) + ":" + stable(v[k])).join(",") + "}" : JSON.stringify(v);
+const progNow = () => ({ piles: state.piles, del: state.del, path: P(), sess: state.sess || null, sessT: state.sessT || 0 });
+const cardTime = p => p.t || (isDay(p.d) ? dayNum(p.d) * 864e5 : 0);
+function maxOf(a, b) { const o = Object.assign({}, a); for (const k in b || {}) o[k] = Math.max(num(o[k]), num(b[k])); return o; }
+function mergeProg(a, b) {
+  const out = { piles: {}, del: {} };
+  for (const d of ["ar2fr", "fr2ar"]) {
+    const x = (a.piles || {})[d] || {}, y = (b.piles || {})[d] || {}, del = out.del[d] = maxOf((a.del || {})[d], (b.del || {})[d]), o = out.piles[d] = {};
+    for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) {
+      const p = x[k], q = y[k];
+      const w = !p ? q : !q ? p : (cardTime(p) - cardTime(q) || (num(p.ok) + num(p.ko)) - (num(q.ok) + num(q.ko)) || (stable(p) > stable(q) ? 1 : -1)) >= 0 ? p : q;
+      if (!(del[k] >= cardTime(w))) o[k] = w;
+    }
+  }
+  const p = pathReady(JSON.parse(JSON.stringify(a.path || {}))), q = pathReady(JSON.parse(JSON.stringify(b.path || {})));
+  const path = { lv: maxOf(p.lv, q.lv), used: maxOf(p.used, q.used), weak: {}, wt: maxOf(p.wt, q.wt), led: { old: { xp: Math.max(num(p.led.old.xp), num(q.led.old.xp)), days: maxOf(p.led.old.days, q.led.old.days) }, dev: {} } };
+  for (const k in Object.assign({}, p.weak, q.weak)) {
+    const tp = num(p.wt[k]), tq = num(q.wt[k]);
+    path.weak[k] = tp === tq ? Math.max(num(p.weak[k]), num(q.weak[k])) : num((tp > tq ? p : q).weak[k]);
+  }
+  for (const k in Object.assign({}, p.led.dev, q.led.dev)) path.led.dev[k] = maxOf(p.led.dev[k], q.led.dev[k]);
+  out.path = tallyXp(path);
+  const s = num(a.sessT) >= num(b.sessT) ? a : b;
+  out.sess = s.sess || null; out.sessT = num(s.sessT);
+  return out;
+}
+async function gh(path, method = "GET", body) {
+  const r = await fetch(API + path, { method, cache: "no-store", headers: { Authorization: "Bearer " + sync.token, Accept: "application/vnd.github+json" }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+  if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
+  return r.json();
+}
+const gistBody = prog => ({ files: { [SYNC_FILE]: { content: stable(Object.assign({ v: 2 }, prog)) } } });
+async function syncOnce() {
+  const cfg = sync;
+  if (!cfg.id) {
+    const found = (await gh("/gists?per_page=100")).filter(g => g.files && g.files[SYNC_FILE]).sort((a, b) => a.created_at < b.created_at ? -1 : 1)[0];
+    if (sync !== cfg) return;
+    if (!found) {
+      const made = await gh("/gists", "POST", Object.assign({ description: "Progression Vocabulaire Al Isbaah", public: false }, gistBody(progNow())));
+      if (sync === cfg) { cfg.id = made.id; syncStore(); }
+      return;
+    }
+    cfg.id = found.id; syncStore();
+  }
+  let g;
+  try { g = await gh("/gists/" + cfg.id); }
+  catch (e) { if (e.status === 404 && sync === cfg && !cfg.retried) { cfg.retried = true; cfg.id = null; return syncOnce(); } throw e; }
+  if (sync !== cfg) return;
+  const file = g.files && g.files[SYNC_FILE];
+  if (file && file.truncated) throw new Error("fichier trop grand");
+  const remote = file ? JSON.parse(file.content) : {};
+  const before = stable(progNow()), merged = mergeProg(progNow(), remote);
+  if (session) { merged.sess = state.sess || null; merged.sessT = state.sessT || 0; } // une série ouverte ici reste ici
+  if (stable(merged) !== before) {
+    Object.assign(state, merged); lsSave();
+    if (!run && !session && !quiz) renderAll();
+  }
+  if (stable(Object.assign({ v: 2 }, merged)) !== (file ? file.content : "")) await gh("/gists/" + cfg.id, "PATCH", gistBody(merged));
+}
+async function syncNow() {
+  if (!sync || EMBED) return;
+  clearTimeout(syncTimer); syncTimer = 0;
+  if (syncBusy) { syncAgain = true; return; }
+  const cfg = sync;
+  syncBusy = true; renderSync();
+  try { await syncOnce(); syncErr = ""; if (sync === cfg) { cfg.at = Date.now(); delete cfg.retried; syncStore(); } }
+  catch (e) {
+    syncErr = e.status === 401 ? "Le code GitHub n'est pas valable ou n'existe plus. Désactive la synchronisation, puis recommence avec un nouveau code."
+      : e.status === 403 || e.status === 404 ? "GitHub refuse l'enregistrement : le code doit autoriser « Gists » en écriture."
+      : e.status || e instanceof SyntaxError || e.message === "fichier trop grand" ? "GitHub n'a pas pu enregistrer. Ta progression reste gardée sur cet appareil."
+      : "Pas de connexion. La synchronisation reprendra toute seule.";
+  }
+  syncBusy = false; renderSync();
+  if (syncAgain) { syncAgain = false; syncSoon(); }
+}
+/* Au plus un envoi toutes les 10 secondes pendant une série ; tout de suite quand on quitte l'app */
+function syncSoon() { if (sync && !EMBED && !syncTimer) syncTimer = setTimeout(syncNow, 10000); }
+function renderSync() {
+  $("syncOff").hidden = !!sync; $("syncOn").hidden = !sync;
+  $("syncState").textContent = !sync ? "" : syncBusy ? "Synchronisation…" : syncErr || (sync.at ? "Synchronisé à " + new Date(sync.at).toLocaleTimeString("fr", { hour: "2-digit", minute: "2-digit" }) + (dayOf(sync.at) === today() ? "" : " le " + new Date(sync.at).toLocaleDateString("fr")) : "");
+  $("syncState").classList.toggle("err", !!syncErr && !syncBusy);
+}
+const dayOf = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+$("syncGo").addEventListener("click", () => {
+  const m = $("syncCode").value.trim().match(/^((?:github_pat_|gh[a-z]_)\w+)(?:#([0-9a-f]+))?$/i);
+  if (!m) { $("syncMsg").textContent = "Ce code n'est pas complet. Il commence par « github_pat_ »."; return; }
+  sync = { token: m[1], id: m[2] || null, at: 0 }; syncErr = ""; syncStore(); $("syncCode").value = ""; $("syncMsg").textContent = ""; syncNow();
+});
+$("syncCopy").addEventListener("click", async () => {
+  const code = sync.token + (sync.id ? "#" + sync.id : "");
+  try { await navigator.clipboard.writeText(code); $("syncCopied").textContent = "Code copié. Colle-le dans l'app de ton autre appareil."; }
+  catch (e) { $("syncCopied").textContent = "La copie n'a pas marché. Réessaie."; }
+});
+$("syncAgain").addEventListener("click", syncNow);
+$("syncStop").addEventListener("click", () => { sync = null; syncErr = ""; clearTimeout(syncTimer); syncTimer = 0; syncStore(); $("syncCopied").textContent = ""; renderSync(); });
+if (EMBED) $("syncBox").hidden = true;
+renderSync(); syncNow();
+$("toSync").addEventListener("click", () => { $("xfer").open = true; $("xfer").scrollIntoView({ block: "start" }); $("xfer").querySelector("summary").focus({ preventScroll: true }); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" || syncTimer) syncNow(); });
+window.addEventListener("online", syncNow);
 /* ===================== Application installée ===================== */
 if (!EMBED && "serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
@@ -1686,7 +1835,7 @@ if (!EMBED && location.protocol.startsWith("http")) {
     lastCheck = Date.now();
     const t = await fetchPage(); if (!t) return;
     if (pageText === null) { pageText = t; return; }
-    if (t !== pageText && !run && !session && !quiz && !draft && !$("xCode").value) location.reload();
+    if (t !== pageText && !run && !session && !quiz && !draft && !syncBusy && !$("xCode").value && !$("syncCode").value) location.reload();
   });
 }
 </script>

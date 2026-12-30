@@ -9,6 +9,6 @@ Application de révision du vocabulaire arabe (niveau 1) : fiches, flashcards, q
 
 Révisions programmées : chaque flashcard a sa prochaine date (répétition espacée, d'après [autonomous-learning-os](https://github.com/gquthier/autonomous-learning-os), licence MIT, © 2026 Gauthier Thiry).
 
-La progression est gardée sur l'appareil. « Transférer ma progression » permet de la passer d'un appareil à l'autre.
+La progression est gardée sur l'appareil. En option, elle se synchronise entre appareils par un gist non répertorié du compte GitHub de la personne (jeton personnel limité aux gists, gardé sur l'appareil). Ne jamais mettre ce jeton ni la progression dans ce dépôt.
 
 Contrôle automatique : à chaque modification proposée, GitHub ouvre l'app et vérifie les pluriels, les formes des verbes, les voyelles et les phrases (`.github/controle/controle.cjs`). Un mot sans pluriel usuel s'ajoute à la liste `SANS_PLURIEL` de ce fichier.
