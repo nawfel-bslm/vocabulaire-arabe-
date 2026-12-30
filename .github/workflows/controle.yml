@@ -1,0 +1,21 @@
+name: Contrôle de l'app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  controle:
+    name: Vocabulaire et ouverture de l'app
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Installer le pilote du navigateur
+        run: npm install --prefix .github/controle --no-save --no-audit --no-fund --ignore-scripts playwright-core@1.63.0
+      - name: Contrôler l'app
+        run: node .github/controle/controle.cjs
