@@ -157,6 +157,8 @@ td.ar.pl { color: var(--ink); }
 td.fr { min-width: 144px; line-height: 1.4; }
 td.nopl { font-size: 14px; color: var(--muted); }
 td .note { display: block; font-size: 14px; color: var(--muted); }
+td.ar .note { font-family: "Nunito", system-ui, sans-serif; line-height: 1.4; }
+td .plv { display: block; white-space: normal; font-size: 21px; color: var(--ink); }
 td .prep { font-size: 18px; color: var(--muted); }
 
 /* ===== Flashcards et quiz ===== */
@@ -478,11 +480,11 @@ html.embed body.sheet-open { overflow: visible; }
 const EMBED = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
 document.documentElement.classList.add(EMBED ? "embed" : "app");
 /* ===================== Données ===================== */
-/* n: [arabe, pluriel, français, note?]   a: [arabe, français]   v: [passé, présent, impératif, masdar, préposition, français]   e: [arabe, français] */
+/* n: [arabe, pluriel, français, note?]   a: [arabe, français, pluriel, 1 si adjectif de choses]   v: [passé, présent, impératif, masdar, préposition, français]   e: [arabe, français] */
 const LESSONS = [
 { id:"salut", title:"Salutations et présentations", ar:"التَّحِيَّةُ وَالتَّعارُفُ", src:"",
   n:[["تَحِيَّةٌ","تَحِيّاتٌ","salutation"],["تَعارُفٌ","","fait de faire connaissance"],["كَلِمَةٌ","كَلِماتٌ","mot"],["عِبارَةٌ","عِباراتٌ","expression, phrase"],["دَرْسٌ","دُروسٌ","leçon, cours"],["طالِبٌ","طُلّابٌ","étudiant"],["جَديدٌ","جُدُدٌ","nouveau","adjectif"],["لُغَةٌ","لُغاتٌ","langue"],["مَرْكَزٌ","مَراكِزُ","centre"],["مَدينَةٌ","مُدُنٌ","ville"],["اِسْمٌ","أَسْماءٌ","nom, prénom"],["أَصْلٌ","أُصولٌ","origine"],["بَلَدٌ","بِلادٌ","pays"],["الْعُمُرُ","الْأَعْمارُ","l'âge"],["سَنَةٌ","سَنَواتٌ","année, an"]],
-  a:[["جَديدٌ ≠ قَديمٌ","nouveau ≠ ancien"],["جَميلٌ ≠ قَبيحٌ","beau ≠ laid"],["صَحيحٌ ≠ خَطَأٌ","juste ≠ faux (une erreur)"],["كَبيرٌ ≠ صَغيرٌ","grand ≠ petit"],["مُتَزَوِّجٌ ≠ عازِبٌ","marié ≠ célibataire"]],
+  a:[["جَديدٌ ≠ قَديمٌ","nouveau ≠ ancien","جُدُدٌ ≠ قُدَماءُ"],["جَميلٌ ≠ قَبيحٌ","beau ≠ laid","جَميلونَ ≠ قِباحٌ"],["صَحيحٌ ≠ خَطَأٌ","juste ≠ faux (une erreur)","صِحاحٌ ≠ أَخْطاءٌ"],["كَبيرٌ ≠ صَغيرٌ","grand ≠ petit","كِبارٌ ≠ صِغارٌ"],["مُتَزَوِّجٌ ≠ عازِبٌ","marié ≠ célibataire","مُتَزَوِّجونَ ≠ عُزّابٌ"]],
   v:[["دَرَسَ","يَدْرُسُ","اُدْرُسْ","دِراسَةٌ","","étudier"],["اِبْتَسَمَ","يَبْتَسِمُ","اِبْتَسِمْ","اِبْتِسامٌ","","sourire"],["صافَحَ","يُصافِحُ","صافِحْ","مُصافَحَةٌ","","serrer la main"],["سَلَّمَ","يُسَلِّمُ","سَلِّمْ","تَسْليمٌ","عَلى","saluer (quelqu'un)"]],
   e:[["مَرْحَبًا بِكَ!","Bienvenue à toi !"],["أَهْلًا وَسَهْلًا!","Bienvenue ! Sois le bienvenu !"],["كَيْفَ أَنْتَ؟","Comment vas-tu ?"],["كَيْفَ حالُكَ؟","Comment ça va ? (litt. comment est ton état ?)"]] },
 { id:"maison", title:"La visite à la maison", ar:"فِي الْبَيْتِ", src:"",
@@ -492,37 +494,37 @@ const LESSONS = [
   e:[["تَفَضَّلْ / تَفَضَّلي","Je t'en prie (entre, assieds-toi, sers-toi) · masc. / fém."],["أَ… أَمْ…؟","Est-ce … ou … ? (choix entre deux)"],["الْحَمْدُ لِلّهِ عَلى كُلِّ حالٍ","Louange à Allah en toute circonstance"],["هٰذا بِفَضْلِ اللّهِ!","C'est par la grâce d'Allah !"]] },
 { id:"marche", title:"Au marché", ar:"فِي السّوقِ", src:"",
   n:[["سوقٌ","أَسْواقٌ","marché"],["دُكّانٌ","دَكاكينُ","boutique, petit magasin"],["شارِعٌ","شَوارِعُ","rue"],["خَضْراءُ","خَضْراواتٌ","légume"],["فاكِهَةٌ","فَواكِهُ","fruit"],["بائِعٌ","بائِعونَ","vendeur"],["بائِعَةٌ","بائِعاتٌ","vendeuse"],["كيلو","كيلوات","kilo"],["كيلوجْرامٌ","كيلوجْراماتٌ","kilogramme"],["دِرْهَمٌ","دَراهِمُ","dirham"],["دينارٌ","دَنانيرُ","dinar"],["سِعْرٌ","أَسْعارٌ","prix"]],
-  a:[["غالٍ ≠ رَخيصٌ","cher ≠ bon marché"],["بَعْضٌ ≠ كُلٌّ","une partie, quelques ≠ tout"],["يَمينٌ ≠ شِمالٌ","droite ≠ gauche"],["مَعْروفٌ، مَشْهورٌ ≠ مَجْهولٌ","connu, célèbre ≠ inconnu"]],
+  a:[["غالٍ ≠ رَخيصٌ","cher ≠ bon marché","غالِيَةٌ ≠ رَخيصَةٌ",1],["بَعْضٌ ≠ كُلٌّ","une partie, quelques ≠ tout"],["يَمينٌ ≠ شِمالٌ","droite ≠ gauche"],["مَعْروفٌ، مَشْهورٌ ≠ مَجْهولٌ","connu, célèbre ≠ inconnu","مَعْروفونَ، مَشْهورونَ ≠ مَجْهولونَ"]],
   v:[["قابَلَ","يُقابِلُ","قابِلْ","مُقابَلَةٌ","","rencontrer"],["فَعَلَ","يَفْعَلُ","اِفْعَلْ","فِعْلٌ","","faire"],["أَرادَ","يُريدُ","أَرِدْ","إِرادَةٌ","","vouloir"],["تَكَلَّمَ","يَتَكَلَّمُ","تَكَلَّمْ","تَكَلُّمٌ","مَعَ","parler (avec)"]],
   e:[["ماذا تَفْعَلُ / تَفْعَلينَ الْآنَ؟","Que fais-tu maintenant ? · masc. / fém."],["بِكُلِّ سُرورٍ!","Avec plaisir !"],["هَيّا بِنا!","Allons-y !"],["مِنْ فَضْلِكَ / فَضْلِكِ","S'il te plaît · masc. / fém."]] },
 { id:"repas", title:"Les repas", ar:"الطَّعامُ", src:"leçon 5, p. 98",
   n:[["هاتِفٌ","هَواتِفُ","téléphone"],["غَداءٌ","أَغْدِيَةٌ","déjeuner (repas de midi)"],["عَشاءٌ","أَعْشِيَةٌ","dîner (repas du soir)"],["غَدًا","","demain","adverbe"],["الْيَوْمَ","","aujourd'hui","adverbe"],["يَوْمٌ","أَيّامٌ","jour"],["طَعامٌ","أَطْعِمَةٌ","nourriture, plat"],["نَهارٌ","أَنْهُرٌ، نُهُرٌ","journée (le jour, opposé à la nuit)"],["لَيْلٌ","لَيالٍ","nuit"],["وَجْبَةٌ","وَجَباتٌ","repas"],["مُكَسَّرٌ","مُكَسَّراتٌ","fruit sec (noix, amandes…)"],["شُرْبَةٌ","شُرُباتٌ","soupe (chorba)"],["طاجِنٌ","طَواجِنُ","tajine"],["كُسْكُسِيٌّ","","couscous"],["دَجاجَةٌ","دَجاجٌ","poule, poulet"],["سَمَكَةٌ","سَمَكٌ","poisson"],["حَلْوى","حَلاوى","sucrerie, pâtisserie"],["كَعْبٌ","كِعابٌ، أَكْعُبٌ","talon","كَعْبُ الْغَزالِ : corne de gazelle (pâtisserie)"],["قَرْنٌ","قُرونٌ","corne"],["غَزالٌ","غِزْلانٌ، غِزْلَةٌ","gazelle"]],
-  a:[["لَذيذٌ ≠ مُسْتَكْرَهٌ","délicieux ≠ répugnant"],["النَّهارُ ≠ اللَّيْلُ","le jour ≠ la nuit"],["مَعْروفٌ، مَشْهورٌ ≠ مَجْهولٌ","connu, célèbre ≠ inconnu"]],
+  a:[["لَذيذٌ ≠ مُسْتَكْرَهٌ","délicieux ≠ répugnant","لَذيذَةٌ ≠ مُسْتَكْرَهَةٌ",1],["النَّهارُ ≠ اللَّيْلُ","le jour ≠ la nuit","الْأَنْهُرُ ≠ اللَّيالي"],["مَعْروفٌ، مَشْهورٌ ≠ مَجْهولٌ","connu, célèbre ≠ inconnu","مَعْروفونَ، مَشْهورونَ ≠ مَجْهولونَ"]],
   v:[["اِتَّصَلَ","يَتَّصِلُ","اِتَّصِلْ","اِتِّصالٌ","بِـ","appeler (au téléphone), contacter"],["رَدَّ","يَرُدُّ","رُدَّ","رَدٌّ","عَلى","répondre (à)"],["طَبَخَ","يَطْبُخُ","اُطْبُخْ","طَبْخٌ","","cuisiner"],["اِسْتَطاعَ","يَسْتَطيعُ","اِسْتَطِعْ","اِسْتِطاعَةٌ","","pouvoir, être capable"],["صَبَّ","يَصُبُّ","صُبَّ","صَبٌّ","","verser"],["أَكَلَ","يَأْكُلُ","كُلْ","أَكْلٌ","","manger"],["غَسَلَ","يَغْسِلُ","اِغْسِلْ","غَسْلٌ","","laver"],["رَزَقَ","يَرْزُقُ","اُرْزُقْ","رِزْقٌ","","accorder la subsistance (pourvoir)"],["غَفَرَ","يَغْفِرُ","اِغْفِرْ","مَغْفِرَةٌ","","pardonner"],["رَحِمَ","يَرْحَمُ","اِرْحَمْ","رَحْمَةٌ","","faire miséricorde"]],
   e:[["أَيُّ خِدْمَةٍ؟","À ton service ! (litt. « quel service ? »)"],["شُكْرًا جَزيلًا","Merci beaucoup"],["عَفْوًا","De rien · pardon"],["بَعْدَ ذٰلِكَ","Après cela, ensuite"],["آمين","Amine (ainsi soit-il)"]] },
 { id:"resto", title:"Au restaurant", ar:"فِي الْمَطْعَمِ", src:"",
   n:[["مَطْعَمٌ","مَطاعِمُ","restaurant"],["مُمْتازٌ","مُمْتازونَ","excellent","adjectif"],["نادِلٌ","نُدُلٌ","serveur"],["إِناءٌ","آنِيَةٌ","récipient, ustensile","pluriel du pluriel : أَوانٍ"],["مِلْعَقَةٌ","مَلاعِقُ","cuillère"],["سِكّينٌ","سَكاكينُ","couteau","masculin ou féminin"],["شَوْكَةٌ","شَوْكٌ","fourchette"],["كوبٌ","أَكْوابٌ","verre, gobelet"],["طَبَقٌ","أَطْباقٌ","assiette, plat"],["مِنْشَفَةٌ","مَناشِفُ","serviette"],["قائِمَةٌ","قَوائِمُ","liste, menu (la carte)"],["شَيْءٌ","أَشْياءُ","chose"],["خُبْزَةٌ","خُبْزٌ","un pain · du pain"],["مالٌ","أَمْوالٌ","argent"]],
-  a:[["بارِدٌ ≠ ساخِنٌ","froid ≠ chaud"],["قَبْلَ ≠ بَعْدَ","avant ≠ après"],["مَعَ ≠ بِدونِ","avec ≠ sans"]],
+  a:[["بارِدٌ ≠ ساخِنٌ","froid ≠ chaud","بارِدَةٌ ≠ ساخِنَةٌ",1],["قَبْلَ ≠ بَعْدَ","avant ≠ après"],["مَعَ ≠ بِدونِ","avec ≠ sans"]],
   v:[["عَرَفَ","يَعْرِفُ","اِعْرِفْ","مَعْرِفَةٌ","","connaître, savoir"],["ناسَبَ","يُناسِبُ","ناسِبْ","مُناسَبَةٌ","","convenir (à)"],["اِسْتَقْبَلَ","يَسْتَقْبِلُ","اِسْتَقْبِلْ","اِسْتِقْبالٌ","","accueillir"],["أَعْطى","يُعْطي","أَعْطِ","إِعْطاءٌ","","donner"],["اِخْتارَ","يَخْتارُ","اِخْتَرْ","اِخْتِيارٌ","","choisir"],["طَلَبَ","يَطْلُبُ","اُطْلُبْ","طَلَبٌ","","demander, commander"],["أَطْعَمَ","يُطْعِمُ","أَطْعِمْ","إِطْعامٌ","","nourrir, donner à manger"],["دَفَعَ","يَدْفَعُ","اِدْفَعْ","دَفْعٌ","إِلى","payer, remettre (à)"],["شَكَرَ","يَشْكُرُ","اُشْكُرْ","شُكْرٌ","","remercier"]],
   e:[["أَحْسَنَ اللّهُ إِلَيْكَ","Qu'Allah te fasse du bien (pour remercier)"],["إِلى اللِّقاءِ غَدًا","À demain"],["حَسَنًا","D'accord, très bien"],["بَعْدَ قَليلٍ","Dans un instant, bientôt"],["ما رَأْيُكَ في…؟","Quel est ton avis sur… ?"]] },
 { id:"transport", title:"Les transports", ar:"الْمُواصَلاتُ", src:"p. 170",
   n:[["مَسْجِدٌ","مَساجِدُ","mosquée"],["أَداءٌ","","accomplissement","أَداءُ الصَّلاةِ : accomplir la prière"],["صَلاةٌ","صَلَواتٌ","prière"],["جَماعَةٌ","جَماعاتٌ","groupe, assemblée","صَلاةُ الْجَماعَةِ : la prière en groupe"],["سَيّارَةٌ","سَيّاراتٌ","voiture"],["سَيّارَةُ أُجْرَةٍ","سَيّاراتُ أُجْرَةٍ","taxi"],["حافِلَةٌ","حافِلاتٌ، حَوافِلُ","bus"],["مَحَطَّةٌ","مَحَطّاتٌ","station, arrêt"],["مَشْيًا","","à pied","adverbe"],["طَريقٌ","طُرُقٌ","chemin, route"],["ميزانٌ","مَوازينُ","balance"],["حَسَنَةٌ","حَسَناتٌ","bonne action"],["مُحَرِّكٌ","مُحَرِّكاتٌ","moteur"],["اِخْتِلاطٌ","","mixité"],["اِزْدِحامٌ","","embouteillage, foule"],["رَجُلٌ","رِجالٌ","homme"],["اِمْرَأَةٌ","نِساءٌ","femme","avec l'article : الْمَرْأَةُ"],["مُواصَلَةٌ","مُواصَلاتٌ","moyen de transport","الْمُواصَلاتُ : les transports"],["مَوْقِفٌ","مَواقِفُ","parking, arrêt (stationnement)"]],
-  a:[["قَريبٌ ≠ بَعيدٌ","proche ≠ loin"],["سَريعٌ ≠ بَطيءٌ","rapide ≠ lent"],["شَديدٌ ≠ خَفيفٌ","fort, intense ≠ léger"],["صَحيحٌ ≠ خَطَأٌ","juste ≠ faux (une erreur)"]],
+  a:[["قَريبٌ ≠ بَعيدٌ","proche ≠ loin","قَريبونَ ≠ بَعيدونَ"],["سَريعٌ ≠ بَطيءٌ","rapide ≠ lent","سَريعونَ، سِراعٌ ≠ بَطيئونَ"],["شَديدٌ ≠ خَفيفٌ","fort, intense ≠ léger","أَشِدّاءُ ≠ خِفافٌ"],["صَحيحٌ ≠ خَطَأٌ","juste ≠ faux (une erreur)","صِحاحٌ ≠ أَخْطاءٌ"]],
   v:[["تَكَلَّمَ","يَتَكَلَّمُ","تَكَلَّمْ","تَكَلُّمٌ","مَعَ","parler (avec)"],["رَجَعَ","يَرْجِعُ","اِرْجِعْ","رُجوعٌ","","revenir, rentrer"],["رَكِبَ","يَرْكَبُ","اِرْكَبْ","رُكوبٌ","","monter (dans un véhicule), prendre"],["وَصَّلَ","يُوَصِّلُ","وَصِّلْ","تَوْصيلٌ","إِلى","déposer, conduire quelqu'un (à)"],["أَدارَ","يُديرُ","أَدِرْ","إِدارَةٌ","","faire tourner, démarrer (le moteur)"],["اِنْطَلَقَ","يَنْطَلِقُ","اِنْطَلِقْ","اِنْطِلاقٌ","","partir, démarrer"],["اِشْتَرى","يَشْتَري","اِشْتَرِ","شِراءٌ","","acheter"],["رَكَنَ","يَرْكُنُ","اُرْكُنْ","رَكْنٌ","","garer"],["نَزَلَ","يَنْزِلُ","اِنْزِلْ","نُزولٌ","مِنْ","descendre (de)"]],
   e:[["تَعالَ / تَعالَيْ مَعي","Viens avec moi · masc. / fém."],["هٰكَذا","Ainsi, comme ça"],["جَعَلَهُ فِي ميزانِ حَسَناتِكَ","Qu'Allah le mette dans la balance de tes bonnes actions"],["وَإِيّاكَ","Et toi aussi (réponse à une invocation)"],["مَعَ الْأَسَفِ","Malheureusement"]] },
 { id:"mosquee", title:"À la mosquée", ar:"فِي الْمَسْجِدِ", src:"",
   n:[["وَجْهٌ","وُجوهٌ","visage"],["شَيْطانٌ","شَياطينُ","diable, Satan"],["صَفٌّ","صُفوفٌ","rang, rangée (aussi : classe)"],["وَقْتٌ","أَوْقاتٌ","temps, moment, heure"],["مُؤَذِّنٌ","مُؤَذِّنونَ","muezzin"],["صَلاةٌ","صَلَواتٌ","prière"],["رَكْعَةٌ","رَكَعاتٌ، رَكْعاتٌ","rak'a (unité de prière)"],["مَكانٌ","أَمْكِنَةٌ، أَماكِنُ","lieu, endroit"],["مُصَلٍّ","مُصَلّونَ","fidèle qui prie"],["رَأْيٌ","آراءٌ","avis, opinion"],["صَوْتٌ","أَصْواتٌ","voix, son"],["خُطْبَةٌ","خُطَبٌ","sermon (khutba)"],["نَصيحَةٌ","نَصائِحُ","conseil"],["دَرْسٌ","دُروسٌ","leçon, cours"],["حِفْظٌ","","mémorisation","حِفْظُ الْقُرْآنِ : la mémorisation du Coran"],["حُضورٌ","","présence"]],
-  a:[["جَديدٌ ≠ قَديمٌ","nouveau ≠ ancien"],["فارِغٌ ≠ مُمْتَلِئٌ","vide ≠ plein"],["جَميلٌ ≠ قَبيحٌ","beau ≠ laid"]],
+  a:[["جَديدٌ ≠ قَديمٌ","nouveau ≠ ancien","جُدُدٌ ≠ قُدَماءُ"],["فارِغٌ ≠ مُمْتَلِئٌ","vide ≠ plein","فارِغَةٌ ≠ مُمْتَلِئَةٌ",1],["جَميلٌ ≠ قَبيحٌ","beau ≠ laid","جَميلونَ ≠ قِباحٌ"]],
   v:[["نَزَلَ","يَنْزِلُ","اِنْزِلْ","نُزولٌ","","descendre"],["صَلّى","يُصَلّي","صَلِّ","صَلاةٌ","","prier"],["عادَ","يَعودُ","عُدْ","عَوْدَةٌ","","revenir, retourner"],["تَوَضَّأَ","يَتَوَضَّأُ","تَوَضَّأْ","وُضوءٌ","","faire ses ablutions"],["اِنْتَظَرَ","يَنْتَظِرُ","اِنْتَظِرْ","اِنْتِظارٌ","","attendre"],["حانَ","يَحينُ","—","حَيْنٌ","","arriver (le moment de…)"],["أَذَّنَ","يُؤَذِّنُ","أَذِّنْ","أَذانٌ","","appeler à la prière"],["أَتى","يَأْتي","اِئْتِ","إِتْيانٌ","","venir"],["أَقامَ","يُقيمُ","أَقِمْ","إِقامَةٌ","","établir, accomplir (faire l'iqama)"],["كَبَّرَ","يُكَبِّرُ","كَبِّرْ","تَكْبيرٌ","","dire « Allahu akbar »"],["ذَكَرَ","يَذْكُرُ","اُذْكُرْ","ذِكْرٌ","","mentionner, invoquer (Allah)"],["نَصَحَ","يَنْصَحُ","اِنْصَحْ","نُصْحٌ","بِـ","conseiller (de)"]],
   e:[["أَمّا أَنا فَـ…","Quant à moi, …"],["يَقولُ مِثْلَما يَقولُ…","Il dit comme dit… (répéter après le muezzin)"],["جَزاكَ اللّهُ خَيْرًا عَلى…","Qu'Allah te récompense en bien pour…"]] },
 { id:"voyage", title:"Le voyage", ar:"السَّفَرُ", src:"p. 211",
   n:[["مُسْتَقْبَلٌ","","avenir, futur"],["مُواصَلَةٌ","","poursuite, continuation","مُواصَلَةُ الدِّراسَةِ : poursuivre ses études"],["سَفَرٌ","أَسْفارٌ","voyage"],["سَنَةٌ","سَنَواتٌ","année, an"],["مَعْهَدٌ","مَعاهِدُ","institut"],["جَيِّدٌ","جِيادٌ، جَيِّدونَ","bon","adjectif"],["فِكْرَةٌ","فِكَرٌ","idée"],["مَطارٌ","مَطاراتٌ","aéroport"],["خِدْمَةٌ","خِدْماتٌ","service"],["مُوَظَّفٌ","مُوَظَّفونَ","employé, fonctionnaire"],["وَكالَةٌ","وَكالاتٌ","agence"],["حَقيبَةٌ","حَقائِبُ","valise, sac"],["جَوازٌ","جَوازاتٌ","passeport","جَوازُ السَّفَرِ"],["تَذْكِرَةٌ","تَذاكِرُ","billet, ticket"],["صَبْرٌ","","patience"],["إِجْراءٌ","إِجْراءاتٌ","démarche, formalité"],["خَطٌّ","خُطوطٌ","ligne","الْخُطوطُ الْجَوِّيَّةُ : la compagnie aérienne"],["مُناسِبٌ","مُناسِبونَ","convenable, approprié","adjectif"],["قُنْصُلِيَّةٌ","قُنْصُلِيّاتٌ","consulat"],["مُباشَرَةً","","directement","adverbe"],["وُصولٌ","","arrivée"],["صَديقٌ","أَصْدِقاءُ","ami"],["صَديقَةٌ","صَديقاتٌ","amie"],["جِوارٌ","","voisinage","بِجِوارِ : à côté de"],["أَهْلٌ","أَهالٍ","famille, proches"]],
-  a:[["قادِمٌ = تالٍ ≠ ماضٍ","prochain = suivant ≠ passé, dernier"],["جَيِّدٌ = طَيِّبٌ ≠ سَيِّئٌ","bon ≠ mauvais"],["مُبَكِّرًا ≠ مُتَأَخِّرًا","tôt ≠ tard (en retard)"],["صَباحٌ ≠ مَساءٌ","matin ≠ soir"],["غالٍ ≠ رَخيصٌ","cher ≠ bon marché"],["مُرْتَفِعٌ ≠ مُنْخَفِضٌ","élevé ≠ bas"]],
+  a:[["قادِمٌ = تالٍ ≠ ماضٍ","prochain = suivant ≠ passé, dernier","قادِمَةٌ = تالِيَةٌ ≠ ماضِيَةٌ",1],["جَيِّدٌ = طَيِّبٌ ≠ سَيِّئٌ","bon ≠ mauvais","جِيادٌ، جَيِّدونَ = طَيِّبونَ ≠ سَيِّئونَ"],["مُبَكِّرًا ≠ مُتَأَخِّرًا","tôt ≠ tard (en retard)"],["صَباحٌ ≠ مَساءٌ","matin ≠ soir"],["غالٍ ≠ رَخيصٌ","cher ≠ bon marché","غالِيَةٌ ≠ رَخيصَةٌ",1],["مُرْتَفِعٌ ≠ مُنْخَفِضٌ","élevé ≠ bas","مُرْتَفِعَةٌ ≠ مُنْخَفِضَةٌ",1]],
   v:[["وَصَّلَ","يُوَصِّلُ","وَصِّلْ","تَوْصيلٌ","إِلى","déposer, conduire quelqu'un (à)"],["تَكَلَّمَ","يَتَكَلَّمُ","تَكَلَّمْ","تَكَلُّمٌ","عَنْ","parler (de)"],["أَكْمَلَ","يُكْمِلُ","أَكْمِلْ","إِكْمالٌ","","compléter, poursuivre"],["سافَرَ","يُسافِرُ","سافِرْ","سَفَرٌ","إِلى","voyager (vers)"],["وَجَبَ","يَجِبُ","—","وُجوبٌ","عَلى","être obligatoire · يَجِبُ عَلى : il faut que"],["حَجَزَ","يَحْجِزُ","اِحْجِزْ","حَجْزٌ","","réserver"],["قالَ","يَقولُ","قُلْ","قَوْلٌ","","dire"],["سَجَّلَ","يُسَجِّلُ","سَجِّلْ","تَسْجيلٌ","","enregistrer, inscrire"],["وَضَعَ","يَضَعُ","ضَعْ","وَضْعٌ","","poser, mettre"],["أَعْطى","يُعْطي","أَعْطِ","إِعْطاءٌ","","donner"],["تَسَلَّمَ","يَتَسَلَّمُ","تَسَلَّمْ","تَسَلُّمٌ","","recevoir, réceptionner"],["وَصَلَ","يَصِلُ","صِلْ","وُصولٌ","إِلى","arriver (à)"],["اِلْتَقى","يَلْتَقي","اِلْتَقِ","اِلْتِقاءٌ","","se rencontrer, retrouver"],["وَدَّعَ","يُوَدِّعُ","وَدِّعْ","تَوْديعٌ","","dire au revoir, faire ses adieux"],["أَقْلَعَ","يُقْلِعُ","أَقْلِعْ","إِقْلاعٌ","","décoller (avion)"]],
   e:[["في أَحَدِ / في إِحْدى…","Dans l'un / l'une des…"],["لا بُدَّ مِنْ…","Il faut absolument…, il est indispensable de…"],["لَوْ تُريدُ","Si tu veux"],["جَزاكَ اللّهُ خَيْرَ الْجَزاءِ","Qu'Allah te donne la meilleure des récompenses"],["وَفَّقَكُمُ اللّهُ","Qu'Allah vous accorde la réussite"]] },
 { id:"etudes", title:"Les études", ar:"الدِّراسَةُ", src:"",
   n:[["دَفْتَرٌ","دَفاتِرُ","cahier"],["واجِبٌ","واجِباتٌ","devoir (travail à faire)"],["رُبَّما","","peut-être","adverbe"],["مَجَلَّةٌ","مَجَلّاتٌ","revue, magazine"],["قَلَمٌ","أَقْلامٌ","stylo, crayon"],["مُلاحَظَةٌ","مُلاحَظاتٌ","remarque, note"],["تَعْليقٌ","تَعْليقاتٌ","commentaire"],["رُبْعٌ","أَرْباعٌ","quart"],["ثُلُثٌ","أَثْلاثٌ","tiers"],["فَصْلٌ","فُصولٌ","classe (salle de classe)","aussi : saison, chapitre"],["كُرْسِيٌّ","كَراسٍ، كَراسِيُّ","chaise"]],
-  a:[["مُبَعْثَرٌ ≠ مُرَتَّبٌ = مُنَظَّمٌ","en désordre ≠ rangé = organisé"],["بِدايَةٌ ≠ نِهايَةٌ","début ≠ fin"],["تَقْريبًا ≠ بِالضَّبْطِ","environ ≠ exactement"]],
+  a:[["مُبَعْثَرٌ ≠ مُرَتَّبٌ = مُنَظَّمٌ","en désordre ≠ rangé = organisé","مُبَعْثَرَةٌ ≠ مُرَتَّبَةٌ = مُنَظَّمَةٌ",1],["بِدايَةٌ ≠ نِهايَةٌ","début ≠ fin","بِداياتٌ ≠ نِهاياتٌ"],["تَقْريبًا ≠ بِالضَّبْطِ","environ ≠ exactement"]],
   v:[["جَهَّزَ","يُجَهِّزُ","جَهِّزْ","تَجْهيزٌ","","préparer"],["وَجَدَ","يَجِدُ","جِدْ","وُجودٌ","","trouver"],["سَأَلَ","يَسْأَلُ","اِسْأَلْ","سُؤالٌ","عَنْ","demander, interroger (au sujet de)"],["رَأى","يَرى","رَ","رُؤْيَةٌ","","voir"],["ظَنَّ","يَظُنُّ","ظُنَّ","ظَنٌّ","","penser, croire, supposer"],["اِعْتَذَرَ","يَعْتَذِرُ","اِعْتَذِرْ","اِعْتِذارٌ","إِلى","s'excuser (auprès de)"],["نَسِيَ","يَنْسى","اِنْسَ","نِسْيانٌ","","oublier"],["اِحْتاجَ","يَحْتاجُ","اِحْتَجْ","اِحْتِياجٌ","إِلى","avoir besoin (de)"],["أَعانَ","يُعينُ","أَعِنْ","إِعانَةٌ","","aider"],["تَأَخَّرَ","يَتَأَخَّرُ","تَأَخَّرْ","تَأَخُّرٌ","","être en retard, tarder"],["رَجا","يَرْجو","اُرْجُ","رَجاءٌ","","espérer ; prier (quelqu'un de)"],["سامَحَ","يُسامِحُ","سامِحْ","مُسامَحَةٌ","","pardonner"],["وَقَفَ","يَقِفُ","قِفْ","وُقوفٌ","","se lever, se tenir debout ; s'arrêter"],["دَقَّ","يَدُقُّ","دُقَّ","دَقٌّ","","frapper (à la porte), sonner"]],
   e:[["ها هُوَ ذا","Le voici !"],["قَدَرُ اللّهِ وَما شاءَ فَعَلَ","C'est le décret d'Allah, et ce qu'Il veut, Il le fait (après un contretemps)"],["أَعانَكَ اللّهُ","Qu'Allah t'aide"],["بَلى","Si ! (oui, en réponse à une question négative)"],["ما وَراءَكَ؟","Quelles nouvelles apportes-tu ? Qu'est-ce qui se passe ?"],["مَعَ الْأَسَفِ","Malheureusement"],["لا بَأْسَ","Ce n'est pas grave, pas de problème"],["لا عَلَيْكَ","Ne t'en fais pas, ce n'est rien"]] }
 ];
@@ -539,7 +541,7 @@ const CARDS = []; const BYKEY = {};
 LESSONS.forEach(L => {
   const add = c => { c.lessons = [L.id]; if (BYKEY[c.key]) { if (!BYKEY[c.key].lessons.includes(L.id)) BYKEY[c.key].lessons.push(L.id); return; } BYKEY[c.key] = c; CARDS.push(c); };
   L.n.forEach(([ar, pl, fr, note]) => add({ cat:"nom", key:"n|"+ar+"|"+fr, ar, pl, fr, note: note || "" }));
-  L.a.forEach(([ar, fr]) => add({ cat:"adj", key:"a|"+ar, ar, fr }));
+  L.a.forEach(([ar, fr, pl, things]) => add({ cat:"adj", key:"a|"+ar, ar, fr, pl: pl || "", things: !!things }));
   L.v.forEach(([pa, pr, imp, msd, prep, fr]) => add({ cat:"verbe", key:"v|"+pa+"|"+prep, ar: pa + " / " + pr, pa, pr, imp, msd, prep, fr }));
   L.e.forEach(([ar, fr]) => add({ cat:"expr", key:"e|"+ar, ar, fr }));
 });
@@ -649,6 +651,10 @@ document.querySelector(".tabs").addEventListener("click", e => {
 });
 
 /* ===================== Fiches ===================== */
+function plLine(pl, things) { // pluriel sous une paire de contraires ou un adjectif
+  if (!pl) return `<span class="note" lang="fr" dir="ltr">pas de pluriel usuel</span>`;
+  return `<span class="note" lang="fr" dir="ltr">${things ? "pour des choses au pluriel" : "pluriel (ج)"}</span><span class="plv" dir="rtl">${esc(pl)}</span>`;
+}
 function renderSheet() {
   const lessons = LESSONS.filter(L => state.lessons.includes(L.id));
   const cnt = { nom:0, adj:0, verbe:0, expr:0 };
@@ -657,7 +663,7 @@ function renderSheet() {
   const k = state.sheetCat, C = CATS[k];
   let h = "";
   if (k === "verbe") h += `<p class="legend">Pour chaque verbe : passé, présent, impératif (2<sup>e</sup> pers. masc. sing.) et masdar (nom d'action). Le livre donne le passé, le présent et la préposition ; l'impératif et le masdar sont ajoutés pour la révision.</p>`;
-  if (k === "adj") h += `<p class="legend">Les paires de contraires du livre (≠), plus les adjectifs rangés parmi les noms.</p>`;
+  if (k === "adj") h += `<p class="legend">Les paires de contraires du livre (≠), plus les adjectifs rangés parmi les noms. Le pluriel indiqué sert pour des personnes. Pour des choses au pluriel, l'adjectif se met au féminin singulier : ${arSpan("كَلِماتٌ جَديدَةٌ")}, de nouveaux mots.</p>`;
   lessons.forEach(L => {
     let rows = "", head = "";
     if (k === "nom") {
@@ -665,8 +671,8 @@ function renderSheet() {
       rows = L.n.map(([ar, pl, fr, note]) => `<tr><td class="ar" lang="ar">${esc(ar)}</td>${pl || note === "adverbe" ? `<td class="ar pl" lang="ar">${esc(pl || "—")}</td>` : `<td class="nopl">pas de pluriel usuel</td>`}<td class="fr">${esc(fr)}${note ? `<span class="note">${note === "adjectif" || note === "adverbe" ? esc(note) : fmtNote(note)}</span>` : ""}</td></tr>`).join("");
     } else if (k === "adj") {
       head = `<tr><th class="r">Arabe</th><th>Français</th></tr>`;
-      rows = L.a.map(([ar, fr]) => `<tr><td class="ar" lang="ar">${esc(ar)}</td><td class="fr">${esc(fr)}</td></tr>`).join("")
-        + L.n.filter(x => x[3] === "adjectif").map(([ar, pl, fr]) => `<tr><td class="ar" lang="ar">${esc(ar)}${pl ? " · " + esc(pl) : ""}</td><td class="fr">${esc(fr)}<span class="note">adjectif seul</span></td></tr>`).join("");
+      rows = L.a.map(([ar, fr, pl, things]) => `<tr><td class="ar" lang="ar">${esc(ar)}${plLine(pl, things)}</td><td class="fr">${esc(fr)}</td></tr>`).join("")
+        + L.n.filter(x => x[3] === "adjectif").map(([ar, pl, fr]) => `<tr><td class="ar" lang="ar">${esc(ar)}${plLine(pl)}</td><td class="fr">${esc(fr)}<span class="note">adjectif seul</span></td></tr>`).join("");
     } else if (k === "verbe") {
       head = `<tr><th class="r">Passé</th><th class="r">Présent</th><th class="r">Impératif</th><th class="r">Masdar</th><th>Français</th></tr>`;
       rows = L.v.map(([pa, pr, imp, msd, prep, fr]) => `<tr><td class="ar" lang="ar">${esc(pa)}</td><td class="ar pl" lang="ar">${esc(pr)}${prep ? ` <span class="prep">(${esc(prep)})</span>` : ""}</td><td class="ar pl" lang="ar">${esc(imp)}</td><td class="ar pl" lang="ar">${esc(msd)}</td><td class="fr">${esc(fr)}</td></tr>`).join("");
@@ -806,6 +812,7 @@ function faceHTML(c, side) {
     if (side === "back" && c.note && c.note !== "adjectif" && c.note !== "adverbe") h += `<div class="hint">${fmtNote(c.note)}</div>`;
   } else {
     h += `<div class="big-ar" lang="ar" style="font-size:${c.ar.length > 22 ? 30 : 38}px">${esc(c.ar)}</div>`;
+    if (c.cat === "adj") h += c.pl ? `<div class="hint">${c.things ? "pour des choses au pluriel" : "pluriel (ج)"}</div><div class="sub-ar" lang="ar" dir="rtl">${esc(c.pl)}</div>` : `<div class="hint">pas de pluriel usuel</div>`;
   }
   if (side === "front") h += `<span class="hint">Touche la carte pour voir la réponse</span>`;
   return h;
