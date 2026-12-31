@@ -8,23 +8,52 @@ const root = path.resolve(__dirname, "../..");
 const SANS_PLURIEL = ["تَعارُفٌ", "جُلوسٌ", "شايٌ", "غَدًا", "الْيَوْمَ", "كُسْكُسِيٌّ", "أَداءٌ", "مَشْيًا", "اِخْتِلاطٌ",
   "اِزْدِحامٌ", "حِفْظٌ", "حُضورٌ", "مُسْتَقْبَلٌ", "مُواصَلَةٌ", "صَبْرٌ", "مُباشَرَةً", "وُصولٌ", "جِوارٌ", "رُبَّما",
   "بَعْضٌ ≠ كُلٌّ", "يَمينٌ ≠ شِمالٌ", "قَبْلَ ≠ بَعْدَ", "مَعَ ≠ بِدونِ", "مُبَكِّرًا ≠ مُتَأَخِّرًا", "صَباحٌ ≠ مَساءٌ", "تَقْريبًا ≠ بِالضَّبْطِ",
-  "الرَّحْمٰنُ", "حَمْدٌ"];
+  "الرَّحْمٰنُ", "حَمْدٌ", "عَذابٌ"];
 
 // Onglet Coran : empreinte de chaque verset (texte Tanzil | traduction Hamidullah), copiés de la source.
 // Si l'une change, le texte a été modifié : le recopier de la source, ne jamais adapter l'empreinte sans cette vérification.
 const EMPREINTES = {
   "1:1": "c930c2aceb9cc761",
   "1:2": "654cc003799cea9e",
-  "1:3": "2ee9f368bff65592",
   "1:4": "3f94f1db49a35485",
   "1:5": "31edea70a9974ccb",
   "1:6": "6a96688a72d94b7b",
   "1:7": "a531e5e7a25edca8",
-  "37:182": "ba40711cc4581733",
-  "37:118": "d534be70d85b7155",
+  "10:63": "2c7c905be3c5ad60",
+  "17:50": "4fa39e198249af1d",
+  "20:19": "b3a261a525c96631",
+  "23:1": "8e4423f3f31dfa83",
+  "26:105": "3056eb9734092590",
+  "26:107": "e31ad5a9b1fe2de5",
+  "26:135": "6f2d062392b31eb7",
   "36:61": "1d94cf4d614caca4",
-  "83:6": "b9d3872cb36a17ab",
-  "82:17": "b8aced7aa92f25d7"
+  "54:15": "f41cd6485cdebf51",
+  "54:49": "dc7980742d2cb14b",
+  "55:26": "8f66856f42a74576",
+  "71:17": "9930766d891d0cf0",
+  "71:19": "9835131df71b88a0",
+  "80:20": "3ad457f117c36ec8",
+  "81:14": "ac1cc6ac8d9fec2a",
+  "81:27": "ef92c7de460b010b",
+  "81:28": "a033f0118f9e965c",
+  "82:12": "3183702c11de4d61",
+  "84:13": "b168c6a7567460c8",
+  "85:19": "7928de987c454cac",
+  "87:14": "425dc314206b9123",
+  "88:18": "25f67b4d6e457fe4",
+  "93:2": "53541b4b64ab559b",
+  "94:6": "9bf38e7fae797005",
+  "96:8": "8710e0c9886ef53d",
+  "96:11": "89be37f1fb358182",
+  "96:14": "a5b11854957c22dd",
+  "99:2": "15f5cda3662d04fc",
+  "99:7": "f18ae1a4a2ac8a47",
+  "100:7": "fb953d1bfd12d627",
+  "100:10": "4349b0355f841fb8",
+  "102:8": "921b4797909f75d6",
+  "109:2": "e4c01c2e7977f30b",
+  "110:1": "28bcac9304f7a538",
+  "112:3": "1f6888df3630ea26"
 };
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".webmanifest": "application/manifest+json", ".png": "image/png", ".woff2": "font/woff2" };
@@ -77,22 +106,18 @@ function verifierDonnees(sansPluriel) {
       }
     }
   }
-  for (const L of CORAN) {
-    const ou = `Coran, ${L.title}`;
-    for (const ref of [...L.verses, ...L.ailleurs]) {
-      if (!VERSES[ref]) { out.push(`${ou} : verset ${ref} absent`); continue; }
-      const g = VERSES[ref][2];
-      if (qToks(ref).length !== g.length) out.push(`${ou} : mot à mot du verset ${ref} incomplet`);
-      for (const [fr, id] of g) { if (vide(fr)) out.push(`${ou} : mot sans sens dans ${ref}`); if (id && !QBY[id]) out.push(`${ou} : mot « ${id} » inconnu dans ${ref}`); }
-    }
-    for (const w of L.words) {
-      ar(w.ar, ou);
-      if (vide(w.fr)) out.push(`${ou} : « ${w.ar} » sans traduction`);
-      if (w.cat === "nom") { if (!vide(w.pl)) ar(w.pl, ou); else if (!sansPluriel.includes(w.ar)) out.push(`${ou} : « ${w.ar} » sans pluriel`); }
-      if (w.cat === "verbe") ["pa", "pr", "imp", "msd"].forEach(k => vide(w[k]) ? out.push(`${ou} : verbe « ${w.fr} » incomplet`) : ar(w[k], ou));
-      if (((VERSES[w.at[0]] || [])[2] || [])[w.at[1]]?.[1] !== w.id) out.push(`${ou} : « ${w.ar} » mal placé dans son verset`);
-    }
+  const ids2 = new Set();
+  for (const w of QWORDS) {
+    const ou = "Onglet Coran", v = VERSES[w.at[0]];
+    if (ids2.has(w.id)) out.push(`${ou} : identifiant « ${w.id} » en double`);
+    ids2.add(w.id);
+    ar(w.ar, ou);
+    if (vide(w.fr)) out.push(`${ou} : « ${w.ar} » sans traduction`);
+    if (w.cat === "nom") { if (!vide(w.pl)) ar(w.pl, ou); else if (!sansPluriel.includes(w.ar)) out.push(`${ou} : « ${w.ar} » sans pluriel`); }
+    if (w.cat === "verbe") ["pa", "pr", "imp", "msd"].forEach(k => vide(w[k]) ? out.push(`${ou} : verbe « ${w.fr} » incomplet`) : ar(w[k], ou));
+    if (!v || w.at[1] >= qToks(w.at[0]).length) out.push(`${ou} : « ${w.ar} » sans verset d'exemple`);
   }
+  FREQ.forEach(([id, n], k) => { if (!QBY[id]) out.push(`Mots fréquents : « ${id} » inconnu`); if (k && n > FREQ[k - 1][1]) out.push(`Mots fréquents : « ${id} » mal classé`); });
   const versets = Object.fromEntries(Object.entries(VERSES).map(([k, v]) => [k, v[0] + "|" + v[1]]));
   return { versets, out: [...new Set(out)], lecons: LESSONS.length, cartes: CARDS.length };
 }
