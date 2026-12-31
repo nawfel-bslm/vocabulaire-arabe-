@@ -5,8 +5,8 @@
 <title>Vocabulaire Al Isbaah</title>
 <meta name="description" content="Révision du vocabulaire arabe, niveau 1 : fiches, flashcards, quiz et parcours.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f5f0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,30 +25,31 @@
 @font-face { font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/amiri-arabic-700-normal.woff2") format("woff2"); unicode-range: U+20, U+A0, U+600-604, U+606-6FF, U+750-77F, U+890-891, U+8A0, U+8AC, U+8B6-8BD, U+8D1, U+8E4-8FE, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FBC1, U+FBD3-FD3F, U+FD50-FD8F, U+FD92-FDC7, U+FDF0-FDFD, U+FE70-FE72, U+FE74, U+FE76-FEFC; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* ===== Direction =====
-   Monde : le cahier d'arabe, l'encre verte et le calame.
+   Monde : le cahier d'arabe, l'encre bleue et le calame, sur des fonds neutres.
+   Vert et rouge ne servent qu'à dire juste et à revoir, par petites touches.
    Signature : la nuqta, le point en losange du calame (étapes du parcours, repère de catégorie).
    Règle de relief : seul ce qui se touche a du relief ; les cartes d'information restent plates.
    Couleurs de catégorie = code du livre : noms bleu, contraires rouge, verbes orange, expressions vert. */
 :root {
-  --bg: #f3f5f0; --surface: #ffffff; --relief: #e8ece5; --line: #dbe1d7; --line-d: #c3ccbf;
-  --ink: #18211b; --ink-2: #47534a; --muted: #5f6b62;
-  --accent: #1b7a43; --accent-d: #125a30; --accent-soft: #e0efe4; --on: #ffffff;
+  --bg: #f4f5f7; --surface: #ffffff; --relief: #e9ebef; --line: #dfe1e6; --line-d: #c6cad1;
+  --ink: #1a1d22; --ink-2: #4a4f58; --muted: #5f6570;
+  --accent: #2a5db0; --accent-d: #1d4485; --accent-soft: #e4ecf8; --on: #ffffff;
   --good: #1b7a43; --good-d: #125a30; --good-soft: #e0efe4;
   --bad: #b83a31; --bad-d: #8a2820; --bad-soft: #f8e5e2;
   --c-nom: #2562a3; --c-adj: #b83a31; --c-verbe: #a8540c; --c-expr: #4b7320;
-  --u0: #1b7a43; --u1: #2562a3; --u2: #98560f;
+  --u0: #2a5db0; --u1: #98560f; --u2: #7b4782;
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ar: "Amiri", "Geeza Pro", "Traditional Arabic", "Noto Naskh Arabic", serif;
   --r-btn: 12px; --r-card: 16px; --tabbar: 64px; --ease: cubic-bezier(.22, 1, .36, 1);
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg: #111512; --surface: #1a1f1b; --relief: #252b26; --line: #2e362f; --line-d: #414b43;
-  --ink: #e9eee8; --ink-2: #b9c3ba; --muted: #9ba69d;
-  --accent: #62bd84; --accent-d: #3c8157; --accent-soft: #1c3325; --on: #0e1510;
-  --good: #62bd84; --good-d: #3c8157; --good-soft: #1c3325;
+  --bg: #131416; --surface: #1c1d20; --relief: #282a2e; --line: #313338; --line-d: #474a50;
+  --ink: #ececee; --ink-2: #c0c2c7; --muted: #a0a3aa;
+  --accent: #8db1ee; --accent-d: #5677ad; --accent-soft: #232d3f; --on: #10141b;
+  --good: #62bd84; --good-d: #3c8157; --good-soft: #1d3026;
   --bad: #ee8a80; --bad-d: #a2554d; --bad-soft: #3a211f;
   --c-nom: #86b4e8; --c-adj: #ee8a80; --c-verbe: #e5a463; --c-expr: #a3c876;
-  --u0: #62bd84; --u1: #86b4e8; --u2: #dda662; color-scheme: dark;
+  --u0: #8db1ee; --u1: #dda662; --u2: #cf9bd6; color-scheme: dark;
 } }
 
 /* ===== Base ===== */
@@ -119,7 +120,7 @@ kbd { font: 600 12px/1 var(--font); padding: 4px; border-radius: 4px; border: 1p
 .lb-n { font-size: 14px; color: var(--muted); flex: none; font-variant-numeric: tabular-nums; }
 .lesson-btn svg { flex: none; color: var(--muted); }
 .sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
-.sheet-bg { position: absolute; inset: 0; background: rgba(12, 20, 14, .5); }
+.sheet-bg { position: absolute; inset: 0; background: rgba(12, 14, 18, .55); }
 .sheet-panel { position: relative; width: min(460px, calc(100% - 32px)); max-height: min(640px, 86vh); background: var(--surface); border-radius: 20px; display: flex; flex-direction: column; animation: rise .3s var(--ease); }
 @keyframes rise { from { transform: translateY(12px); opacity: 0; } }
 .sheet-grip { display: none; }
@@ -165,7 +166,7 @@ td .prep { font-size: 18px; color: var(--muted); }
 .controls { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; }
 .ctl { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ctl label { font-size: 14px; color: var(--muted); }
-select { font: inherit; font-weight: 600; color: var(--ink); min-height: 48px; width: 100%; padding: 8px 40px 8px 12px; border: 1px solid var(--line-d); border-radius: var(--r-btn); appearance: none; -webkit-appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b877d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; }
+select { font: inherit; font-weight: 600; color: var(--ink); min-height: 48px; width: 100%; padding: 8px 40px 8px 12px; border: 1px solid var(--line-d); border-radius: var(--r-btn); appearance: none; -webkit-appearance: none; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d828c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 18px; }
 .seg { display: flex; gap: 4px; padding: 4px; background: var(--relief); border-radius: var(--r-btn); }
 .seg button { flex: 1; min-height: 40px; border: 1px solid transparent; border-radius: 8px; background: none; padding: 4px; font-size: 15px; font-weight: 600; color: var(--ink-2); }
 .seg button[aria-pressed="true"] { background: var(--surface); border-color: var(--line-d); color: var(--accent); }
@@ -179,9 +180,15 @@ select { font: inherit; font-weight: 600; color: var(--ink); min-height: 48px; w
 .piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .pile { padding: 12px; text-align: start; display: flex; flex-direction: column; gap: 4px; }
 .pile b { font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
-.pile span { font-size: 14px; color: var(--muted); }
+/* Repère : petite croix rouge (à revoir) ou coche verte (juste), jamais toute la case */
+.mark { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 8px; }
+.mark .ic { width: 16px; height: 16px; stroke-width: 2.5; }
+.mark.ko { color: var(--bad); background: var(--bad-soft); } .mark.ok { color: var(--good); background: var(--good-soft); }
+.pile-n { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
+.tally .ko { color: var(--bad); } .tally .ok { color: var(--good); }
+.pile > span { font-size: 14px; color: var(--muted); }
 .pile[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 3px 0 var(--accent); }
-.pile[aria-pressed="true"] span { color: var(--ink-2); }
+.pile[aria-pressed="true"] > span { color: var(--ink-2); }
 .meta { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tally { display: inline-flex; gap: 12px; } .tally span { display: inline-flex; align-items: center; gap: 4px; }
 .flash-wrap { position: relative; }
@@ -203,6 +210,7 @@ select { font: inherit; font-weight: 600; color: var(--ink); min-height: 48px; w
 .forms { display: grid; grid-template-columns: auto auto; gap: 0 16px; align-items: baseline; font-size: 14px; color: var(--muted); }
 .forms .ar { font-size: 26px; line-height: 1.8; color: var(--ink); text-align: right; }
 .answer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.answer .btn small { color: var(--muted); } .answer .btn:not(:disabled) { color: var(--ink); } .answer .btn:disabled .mark { opacity: .6; }
 .answer .btn { min-height: 64px; flex-direction: column; gap: 0; padding: 8px; }
 .lab { display: inline-flex; align-items: center; gap: 8px; }
 .qcard { padding: 20px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
@@ -248,6 +256,7 @@ body.in-quiz header, body.in-quiz #panel-quiz > .lead, body.in-quiz .xfer { disp
 .units { display: flex; flex-direction: column; gap: 32px; margin-top: 16px; }
 .unit { display: flex; flex-direction: column; gap: 24px; }
 .unit-h { background: var(--u); color: var(--on); border-radius: var(--r-card); padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+@media (prefers-color-scheme: dark) { .unit-h { background: color-mix(in srgb, var(--u) 20%, var(--surface)); color: var(--ink); } .unit-h small, .unit-h > .ar { color: var(--u); } }
 .unit-h > div { display: flex; flex-direction: column; }
 .unit-h small { font-size: 14px; font-weight: 500; }
 .unit-h .ut { font-size: 20px; font-weight: 600; line-height: 1.3; }
@@ -563,6 +572,7 @@ const ICONS = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   book: '<path d="M12 7v14"/><path d="M3 18V4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'
 };
+const mark = p => `<i class="mark ${p}">${ic(p === "ok" ? "check" : "x")}</i>`;
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
@@ -707,7 +717,7 @@ function renderControls() {
   $("mastery").innerHTML = `<div class="mastery-top"><div><div class="eyebrow">Ma progression · ${state.dir === "ar2fr" ? "arabe → français" : "français → arabe"}</div></div><b>${pct} %</b></div>
     <div class="mbar" role="img" aria-label="${n.ok} justes, ${n.ko} à revoir, ${n.new} nouvelles">${n.ok ? `<i style="flex:${n.ok};background:var(--good)"></i>` : ""}${n.ko ? `<i style="flex:${n.ko};background:var(--bad)"></i>` : ""}${n.new ? `<i style="flex:${n.new};background:var(--line)"></i>` : ""}</div>
     <div class="mastery-top"><span>${n.ok} / ${cards.length} mots connus</span><span>${n.ko} à revoir · ${n.new} jamais vus</span></div>`;
-  $("piles").innerHTML = ["new","ko","ok"].map(p => `<button class="pile ${p}" aria-pressed="${state.pile === p}" data-p="${p}"><b>${n[p]}</b><span>${PILES[p]}</span></button>`).join("");
+  $("piles").innerHTML = ["new","ko","ok"].map(p => `<button class="pile ${p}" aria-pressed="${state.pile === p}" data-p="${p}"><div class="pile-n"><b>${n[p]}</b>${p === "new" ? "" : mark(p)}</div><span>${PILES[p]}</span></button>`).join("");
 }
 $("dirSeg").addEventListener("click", e => { const b = e.target.closest("[data-dir]"); if (!b) return; state.dir = b.dataset.dir; session = null; quiz = null; lsSave(); renderAll(); });
 $("catSel").addEventListener("change", e => { state.cat = e.target.value; session = null; quiz = null; lsSave(); renderAll(); });
@@ -750,7 +760,7 @@ function dueHTML() {
   const a = dueCards("ar2fr").length, f = dueCards("fr2ar").length, n = a + f;
   if (n) {
     const part = [a ? `${a} arabe → français` : "", f ? `${f} français → arabe` : ""].filter(Boolean).join(" · ");
-    return `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${n} carte${n > 1 ? "s" : ""}</div><span class="hint">${part}</span><button class="btn good dueGo">Réviser${n > DUE_MAX ? " par séries de " + DUE_MAX : " maintenant"}</button></div>`;
+    return `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${n} carte${n > 1 ? "s" : ""}</div><span class="hint">${part}</span><button class="btn dueGo">Réviser${n > DUE_MAX ? " par séries de " + DUE_MAX : " maintenant"}</button></div>`;
   }
   const all = ["ar2fr", "fr2ar"].flatMap(d => CARDS.map(c => sched(state.piles[d][c.key])).filter(Boolean).map(x => x.due)).sort();
   if (!all.length) return `<div class="due"><div class="due-t">Révisions programmées</div><span class="hint">Étudie des flashcards : chaque mot vu reviendra ici au bon moment.</span></div>`;
@@ -840,7 +850,7 @@ function renderStage() {
     const tot = session.ok + session.ko, left = dueTotal();
     st.innerHTML = `<div class="result"><div class="eyebrow">${session.due ? "Révision du jour" : "Série terminée"}</div><div class="score">${session.ok}/${tot}</div>
       <div>${session.ok} juste${session.ok > 1 ? "s" : ""}, ${session.ko} à revoir.${session.due ? (left ? ` Il reste ${left} carte${left > 1 ? "s" : ""} pour aujourd'hui.` : " Tu es à jour pour aujourd'hui.") : ""}</div>
-      <div class="row">${session.due && left ? `<button class="btn good dueGo">Continuer les révisions</button>` : ""}${session.wrong.length ? `<button class="btn" id="redo">Revoir mes ${session.wrong.length} erreur${session.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ghost" id="back">Retour aux piles</button>${session.hist.length ? `<button class="btn ghost" id="undoEnd">${ic("undo")}Annuler la dernière carte</button>` : ""}</div></div>`;
+      <div class="row">${session.due && left ? `<button class="btn dueGo">Continuer les révisions</button>` : ""}${session.wrong.length ? `<button class="btn" id="redo">Revoir mes ${session.wrong.length} erreur${session.wrong.length > 1 ? "s" : ""}</button>` : ""}<button class="btn ghost" id="back">Retour aux piles</button>${session.hist.length ? `<button class="btn ghost" id="undoEnd">${ic("undo")}Annuler la dernière carte</button>` : ""}</div></div>`;
     bindDue(st);
     const u = $("undoEnd"); if (u) u.onclick = undo;
     const r = $("redo"); if (r) r.onclick = () => startSession(session.wrong, session.due);
@@ -848,13 +858,13 @@ function renderStage() {
     return;
   }
   const c = queue[i], cur = state.piles[session.dir][c.key];
-  st.innerHTML = `<div class="meta"><span>${session.due ? "Révision du jour · " : ""}Carte ${i + 1} / ${queue.length}</span><span class="tally"><span aria-label="${session.ok} justes">${ic("check")}${session.ok}</span><span aria-label="${session.ko} à revoir">${ic("x")}${session.ko}</span></span></div>
+  st.innerHTML = `<div class="meta"><span>${session.due ? "Révision du jour · " : ""}Carte ${i + 1} / ${queue.length}</span><span class="tally"><span class="ok" aria-label="${session.ok} justes">${ic("check")}${session.ok}</span><span class="ko" aria-label="${session.ko} à revoir">${ic("x")}${session.ko}</span></span></div>
     <div class="bar"><i style="width:${(i / queue.length) * 100}%"></i></div>
     <div class="flash-wrap"><span class="swipe-tag l" id="tagL">${ic("x")}À revoir</span><span class="swipe-tag r" id="tagR">${ic("check")}Je savais</span>
     <button class="flash ${session.flipped ? "flipped" : ""}" id="flash" style="--cat:${CATS[c.cat].color}" aria-label="Retourner la carte">
       <div class="flash-inner"><div class="face front">${faceHTML(c, "front")}</div><div class="face back">${faceHTML(c, "back")}</div></div>
     </button></div>
-    <div class="answer"><button class="btn bad" id="ko" ${session.flipped ? "" : "disabled"}><span class="lab">${ic("x")}À revoir</span><small>${inDays(nextSched(cur, false).due)}</small></button><button class="btn good" id="ok" ${session.flipped ? "" : "disabled"}><span class="lab">${ic("check")}Je savais</span><small>${inDays(nextSched(cur, true).due)}</small></button></div>
+    <div class="answer"><button class="btn ghost" id="ko" ${session.flipped ? "" : "disabled"}><span class="lab">${mark("ko")}À revoir</span><small>${inDays(nextSched(cur, false).due)}</small></button><button class="btn ghost" id="ok" ${session.flipped ? "" : "disabled"}><span class="lab">${mark("ok")}Je savais</span><small>${inDays(nextSched(cur, true).due)}</small></button></div>
     <div class="row"><button class="btn ghost small" id="undo" ${session.hist.length ? "" : "disabled"}>${ic("undo")}Carte précédente</button><button class="btn ghost small" id="stop">Arrêter la série</button></div>
     <span class="hint only-touch">Touche la carte pour la retourner, glisse-la à droite si tu savais, à gauche si c'est à revoir.</span>
     <span class="hint only-mouse"><kbd>Espace</kbd> retourner · <kbd>→</kbd> je savais · <kbd>←</kbd> à revoir · <kbd>Retour arrière</kbd> carte précédente</span>`;
@@ -919,7 +929,7 @@ function renderPileLists() {
     const rows = list.map(c => `<div class="li" style="--cat:${CATS[c.cat].color}"><span class="fr">${esc(c.fr)}</span>${arSpan(c.ar)}</div>`).join("");
     return `<div class="list"><div class="list-head"><h4>${title}<span class="n">${list.length} carte${list.length > 1 ? "s" : ""}</span></h4></div>${rows || `<div class="empty">Vide pour l'instant.</div>`}</div>`;
   };
-  $("pileLists").innerHTML = block("ko", ic("x") + "À revoir") + block("ok", ic("check") + "Justes") +
+  $("pileLists").innerHTML = block("ko", mark("ko") + "À revoir") + block("ok", mark("ok") + "Justes") +
     (confirmReset
       ? `<div class="confirm">Remettre toutes les cartes affichées (${state.dir === "ar2fr" ? "arabe → français" : "français → arabe"}) dans « Nouvelles » ? <button class="btn bad small" id="rsYes">Oui, remettre à zéro</button><button class="btn ghost small" id="rsNo">Annuler</button></div>`
       : `<div class="row"><button class="btn ghost small" id="rs">Remettre ma progression à zéro</button></div>`);
