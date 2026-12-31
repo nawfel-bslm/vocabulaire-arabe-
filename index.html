@@ -244,7 +244,7 @@ body.in-series header, body.in-series #lessonCtl, body.in-series #panel-cartes >
 body.in-quiz header, body.in-quiz #panel-quiz > .lead, body.in-quiz .xfer { display: none; }
 
 /* ===== Parcours ===== */
-#pathStage { max-width: 620px; width: 100%; margin-inline: auto; }
+#pathStage, #coranStage { max-width: 620px; width: 100%; margin-inline: auto; }
 #pathLead { max-width: 620px; margin-inline: auto; }
 .phead { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
 .pstat { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); min-width: 0; line-height: 1.25; }
@@ -284,7 +284,7 @@ button.lvl:active:not(:disabled) .dot::before { box-shadow: 0 0 0 transparent; }
 
 /* ===== Exercice du parcours ===== */
 .ptop { display: flex; align-items: center; gap: 12px; }
-.ptop #quitRun { background: none; box-shadow: none; color: var(--muted); padding: 8px; margin-inline-start: -8px; }
+.ptop #quitRun, .ptop .q-quit { background: none; box-shadow: none; color: var(--muted); padding: 8px; margin-inline-start: -8px; }
 .ptop .hint { font-variant-numeric: tabular-nums; }
 .pbar { flex: 1; height: 12px; border-radius: 6px; }
 .pbar > i { border-radius: 6px; min-width: 12px; }
@@ -320,8 +320,22 @@ button.lvl:active:not(:disabled) .dot::before { box-shadow: 0 0 0 transparent; }
 .exfoot { background: var(--bg); border-top: 1px solid var(--line); }
 .exfoot:not(:has(.btn)) { display: none; }
 .exfoot #check, .pfb #next { min-width: 200px; min-height: 52px; }
-body.in-run #pathStage { padding-bottom: 200px; }
+body.in-run #pathStage, body.in-run #coranStage { padding-bottom: 200px; }
 body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
+
+/* ===== Coran ===== */
+#coranStage .xfer { margin-top: 16px; } #coranStage .xfer a { color: var(--accent); font-weight: 600; } #coranStage .hint .ar { font-size: 20px; line-height: 1.7; }
+.q-verse { font-family: var(--font-ar); direction: rtl; font-size: 32px; line-height: 2.1; text-align: center; color: var(--ink); }
+.q-hit { color: var(--accent); font-weight: 700; }
+.q-tok { font: inherit; line-height: 1.8; border: 0; background: none; padding: 0 4px; min-height: 48px; border-radius: 8px; border-bottom: 2px dotted var(--line-d); }
+.q-tok[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--accent); }
+.q-trad { line-height: 1.45; } .q-trad .hint { display: block; margin-top: 4px; }
+.q-word { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 0 12px; }
+.q-word > .q-w { font-size: 30px; line-height: 1.7; color: var(--accent); } .q-word > b { font-size: 20px; line-height: 1.3; }
+.q-base { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; margin-top: 8px; color: var(--ink-2); } .q-b { font-size: 26px; line-height: 1.7; color: var(--cat); }
+.q-flash { --h: clamp(340px, 50vh, 420px); } .q-flash .q-verse { font-size: 24px; line-height: 1.9; }
+.q-forms { grid-template-columns: repeat(4, auto); gap: 0 12px; } .q-forms .ar { font-size: 24px; }
+.q-gloss { display: flex; flex-wrap: wrap; gap: 4px 16px; max-height: 32vh; overflow-y: auto; } .q-gloss > span { display: flex; flex-direction: column; align-items: center; } .q-gloss small { font-size: 14px; color: var(--ink-2); max-width: 128px; text-align: center; line-height: 1.3; }
 
 /* ===== Transfert ===== */
 .xfer { padding: 0 16px; }
@@ -341,9 +355,10 @@ body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
   .hide-sm, #pathLead { display: none; }
   h1 { font-size: 22px; } h1 .ar { font-size: 20px; }
   .lesson-btn { max-width: none; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
   .tab { flex-direction: column; justify-content: center; gap: 4px; min-height: 56px; padding: 4px; font-size: 13px; line-height: 1.2; }
   .ti { width: 22px; height: 22px; }
+  @media (max-width: 360px) { .tabs { padding-inline: 2px; gap: 0; } .tab { font-size: 12px; padding-inline: 0; } }
   body.in-run .tabs { display: none; }
   .subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; }
   .controls { grid-template-columns: 1fr; }
@@ -368,12 +383,12 @@ body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
 @media (min-width: 721px) { #cardStage, #quizStage { max-width: 640px; } }
 
 /* ===== Dans le lecteur claude.ai : rien de fixé à l'écran ===== */
-html.embed .tabs { position: static; width: auto; display: grid; grid-template-columns: repeat(4, 1fr); order: -1; align-self: stretch; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-card); }
+html.embed .tabs { position: static; width: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); order: -1; align-self: stretch; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-card); }
 html.embed .tabs::before { display: none; }
 html.embed body { padding-left: 16px; padding-bottom: 180px; }
 html.embed .pfb, html.embed .exfoot { position: static; padding: 16px; border-radius: var(--r-card); animation: none; }
 html.embed .exfoot { background: none; border: 0; padding: 0; }
-html.embed body.in-run #pathStage { padding-bottom: 24px; }
+html.embed body.in-run #pathStage, html.embed body.in-run #coranStage { padding-bottom: 24px; }
 html.embed .sheet { position: static; display: block; }
 html.embed .sheet-bg, html.embed .sheet-grip { display: none; }
 html.embed .sheet-panel { width: 100%; max-height: none; border: 1px solid var(--line); border-radius: var(--r-card); animation: none; }
@@ -386,9 +401,9 @@ html.embed body.sheet-open { overflow: visible; }
 
 <div class="wrap">
   <header>
-    <div class="topline"><span class="eyebrow">Centre Al Isbaah · Niveau 1</span><button class="linkbtn" id="toSync">Mes appareils</button></div>
-    <h1>Vocabulaire des leçons <span class="ar" lang="ar">الْكَلِماتُ الْجَديدَةُ</span></h1>
-    <p class="lead hide-sm">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
+    <div class="topline"><span class="eyebrow" id="hEye"></span><button class="linkbtn" id="toSync">Mes appareils</button></div>
+    <h1 id="hTitle"></h1>
+    <p class="lead hide-sm" id="hLead">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
   </header>
 
   <div class="ctl" id="lessonCtl">
@@ -400,6 +415,7 @@ html.embed body.sheet-open { overflow: visible; }
     <button class="tab" role="tab" id="tab-cartes" aria-selected="false" data-tab="cartes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg><span class="tl">Flashcards</span></button>
     <button class="tab" role="tab" id="tab-quiz" aria-selected="false" data-tab="quiz"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="tl">Quiz</span></button>
     <button class="tab" role="tab" id="tab-parcours" aria-selected="false" data-tab="parcours"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-5 4 3 7-9"/><circle cx="20" cy="9" r="1.5"/><circle cx="4" cy="20" r="1.5"/></svg><span class="tl">Parcours</span></button>
+    <button class="tab" role="tab" id="tab-coran" aria-selected="false" data-tab="coran"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="tl">Coran</span></button>
   </div>
 
   <section class="panel" id="panel-fiches">
@@ -443,6 +459,10 @@ html.embed body.sheet-open { overflow: visible; }
   <section class="panel" id="panel-parcours" hidden>
     <p class="lead" id="pathLead">Des leçons courtes par niveaux : d'abord les mots, puis les mots dans la phrase, puis construire et traduire des phrases liées au thème. Par défaut tu choisis les mots ; « Écrire moi-même » te laisse taper ta réponse.</p>
     <div id="pathStage" class="stage"></div>
+  </section>
+
+  <section class="panel" id="panel-coran" hidden>
+    <div id="coranStage" class="stage"></div>
   </section>
 
   <details class="xfer" id="xfer">
@@ -596,7 +616,7 @@ async function initStore() {
   const known = state.known || ["salut","maison","marche","repas","resto","transport","mosquee","voyage"];
   LESSONS.forEach(L => { if (!known.includes(L.id) && !state.lessons.includes(L.id)) state.lessons.push(L.id); });
   state.known = LESSONS.map(L => L.id);
-  if (state.tab && state.tab !== tab && ["fiches","cartes","quiz","parcours"].includes(state.tab)) setTab(state.tab); else renderAll();
+  if (state.tab && state.tab !== tab && ["fiches","cartes","quiz","parcours","coran"].includes(state.tab)) setTab(state.tab); else renderAll();
   try {
     if (!window.claude || !window.claude.use) return;
     const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
@@ -653,7 +673,7 @@ let tab = "fiches";
 function setTab(t) {
   tab = t; state.tab = t; lsSave();
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === tab));
-  ["fiches","cartes","quiz","parcours"].forEach(x => $("panel-" + x).hidden = x !== tab);
+  ["fiches","cartes","quiz","parcours","coran"].forEach(x => $("panel-" + x).hidden = x !== tab);
   renderAll();
 }
 document.querySelector(".tabs").addEventListener("click", e => {
@@ -892,10 +912,10 @@ function answer(good, force) {
   persistSession();
   renderControls(); renderStage(); renderPileLists();
 }
-function bindSwipe(el) {
+function bindSwipe(el, on = { flipped: () => session.flipped, answer: g => answer(g, true), flip }) {
   let x0 = null, y0 = 0, dx = 0, moved = false;
   const inner = el.querySelector(".flash-inner"), tl = $("tagL"), tr = $("tagR");
-  const setT = d => { const rot = session.flipped ? 180 : 0; inner.style.transform = `translateX(${d}px) rotateZ(${d / 25}deg) rotateY(${rot}deg)`; tr.style.opacity = Math.max(0, Math.min(1, d / 90)); tl.style.opacity = Math.max(0, Math.min(1, -d / 90)); };
+  const setT = d => { const rot = on.flipped() ? 180 : 0; inner.style.transform = `translateX(${d}px) rotateZ(${d / 25}deg) rotateY(${rot}deg)`; tr.style.opacity = Math.max(0, Math.min(1, d / 90)); tl.style.opacity = Math.max(0, Math.min(1, -d / 90)); };
   el.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; dx = 0; moved = false; });
   el.addEventListener("pointermove", e => {
     if (x0 === null) return; dx = e.clientX - x0;
@@ -906,11 +926,11 @@ function bindSwipe(el) {
     if (x0 === null) return; x0 = null;
     if (!moved) return;
     el.classList.remove("dragging");
-    if (Math.abs(dx) > 80) answer(dx > 0, true);
+    if (Math.abs(dx) > 80) on.answer(dx > 0);
     else { inner.style.transform = ""; tl.style.opacity = tr.style.opacity = 0; }
   };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
-  el.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; return; } flip(); });
+  el.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; return; } on.flip(); });
 }
 document.addEventListener("keydown", e => {
   if (tab !== "cartes" || !session) return;
@@ -1694,16 +1714,209 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ===================== Coran =====================
+   VERSES : [texte coranique, traduction, mot à mot]. Ne jamais taper ni corriger un verset à la main :
+   le copier de Tanzil, puis mettre à jour son empreinte dans .github/controle/controle.cjs.
+   Texte : Tanzil Quran Text (Uthmani, Version 1.1), Copyright (C) 2007-2024 Tanzil Project, CC BY 3.0, https://tanzil.net
+   (copie exacte, aucune modification permise). Traduction : Muhammad Hamidullah, version diffusée par Tanzil.
+   Le mot à mot et les notes sont des explications de l'app, relues avec le Quranic Arabic Corpus. */
+const VERSES = {
+"1:1": ["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux",[["au nom","ism"],["d'Allah",""],["le Tout Miséricordieux","rahman"],["le Très Miséricordieux","rahim"]]],
+"1:2": ["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","Louange à Allah, Seigneur de l'univers",[["la louange","hamd"],["[est] à Allah","li"],["Seigneur","rabb"],["des mondes","alam"]]],
+"1:3": ["ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Le Tout Miséricordieux, le Très Miséricordieux",[["le Tout Miséricordieux","rahman"],["le Très Miséricordieux","rahim"]]],
+"1:4": ["مَـٰلِكِ يَوْمِ ٱلدِّينِ","Maître du Jour de la rétribution",[["Maître","malik"],["du Jour","yawm"],["de la rétribution","din"]]],
+"1:5": ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours",[["c'est Toi que","iyyaka"],["nous adorons","abada"],["et c'est Toi que","iyyaka"],["nous appelons à l'aide","istaana"]]],
+"1:6": ["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Guide-nous dans le droit chemin",[["guide-nous","hada"],["[vers] le chemin","sirat"],["droit","mustaqim"]]],
+"1:7": ["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés",[["le chemin","sirat"],["de ceux [à qui]","alladhi"],["Tu as accordé des bienfaits","anama"],["à eux (littéralement : sur eux)","ala"],["non pas (littéralement : autres que)","ghayr"],["ceux qui ont encouru la colère","maghdub"],["contre eux (littéralement : sur eux)","ala"],["et non, ni",""],["les égarés","dall"]]],
+"37:182": ["وَٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","et louange à Allah, Seigneur de l'univers",[["et la louange","hamd"],["[est] à Allah","li"],["Seigneur","rabb"],["des mondes","alam"]]],
+"37:118": ["وَهَدَيْنَـٰهُمَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","et les guidâmes vers le droit chemin",[["et Nous les avons guidés tous les deux","hada"],["[vers] le chemin","sirat"],["droit","mustaqim"]]],
+"36:61": ["وَأَنِ ٱعْبُدُونِى ۚ هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ","et [ne vous ai-Je pas engagés] à M'adorer? Voilà un chemin bien droit",[["et que",""],["adorez-Moi","abada"],["ceci [est]",""],["un chemin","sirat"],["droit","mustaqim"]]],
+"83:6": ["يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ","le jour où les gens se tiendront debout devant le Seigneur de l'Univers",[["le jour [où]","yawm"],["se tiendront debout",""],["les gens",""],["devant le Seigneur","rabb"],["des mondes","alam"]]],
+"82:17": ["وَمَآ أَدْرَىٰكَ مَا يَوْمُ ٱلدِّينِ","Et qui te dira ce qu'est le jour de la Rétribution",[["et qu'est-ce qui",""],["t'a fait savoir",""],["ce qu'est",""],["le Jour","yawm"],["de la rétribution","din"]]]
+};
+/* mots : { id, cat, ar, pl, fr, note, racine, at: [verset, rang du mot] } ; verbes : pa, pr, imp, msd, prep. cat "mot" = petit mot, sans pluriel. */
+const CORAN = [
+{ id:"fatiha", title:"Al-Fatiha", ar:"سورَةُ الْفاتِحَةِ", no:1, verses:["1:1","1:2","1:3","1:4","1:5","1:6","1:7"], ailleurs:["37:182","37:118","36:61","83:6","82:17"],
+  words:[
+  { id:"ism", cat:"nom", ar:"اِسْمٌ", pl:"أَسْماءٌ", fr:"nom", root:"س م و", at:["1:1",0], note:"بِسْمِ = بِـ (avec, par) + اِسْم (nom)." },
+  { id:"rahman", cat:"nom", ar:"الرَّحْمٰنُ", pl:"", fr:"le Tout Miséricordieux", root:"ر ح م", at:["1:1",2], near:["rahim"], note:"Nom réservé à Allah : il n'a pas de pluriel." },
+  { id:"rahim", cat:"nom", ar:"رَحيمٌ", pl:"رُحَماءُ", fr:"très miséricordieux", root:"ر ح م", at:["1:1",3], near:["rahman"], note:"Même racine que الرَّحْمٰنُ : la miséricorde." },
+  { id:"hamd", cat:"nom", ar:"حَمْدٌ", pl:"", fr:"louange", root:"ح م د", at:["1:2",0], note:"Tu connais déjà الْحَمْدُ لِلّهِ : c'est le début de ce verset." },
+  { id:"li", cat:"mot", ar:"لِـ", fr:"à, pour", at:["1:2",1], note:"Se colle au mot suivant : لِـ + اللّهُ devient لِلّهِ." },
+  { id:"rabb", cat:"nom", ar:"رَبٌّ", pl:"أَرْبابٌ", fr:"Seigneur", root:"ر ب ب", at:["1:2",2] },
+  { id:"alam", cat:"nom", ar:"عالَمٌ", pl:"عالَمونَ، عَوالِمُ", fr:"monde", root:"ع ل م", at:["1:2",3], note:"Au pluriel dans ce verset : « les mondes ». Hamidullah traduit par « l'univers »." },
+  { id:"malik", cat:"nom", ar:"مالِكٌ", pl:"مالِكونَ، مُلّاكٌ", fr:"maître, possesseur", root:"م ل ك", at:["1:4",0] },
+  { id:"yawm", cat:"nom", ar:"يَوْمٌ", pl:"أَيّامٌ", fr:"jour", root:"ي و م", at:["1:4",1], note:"Le même mot que dans الْيَوْمَ (aujourd'hui)." },
+  { id:"din", cat:"nom", ar:"دينٌ", pl:"أَدْيانٌ", fr:"rétribution (ici) ; ailleurs, religion", root:"د ي ن", at:["1:4",2], note:"Le sens dépend du verset : يَوْمُ الدِّينِ est le Jour de la rétribution." },
+  { id:"iyyaka", cat:"mot", ar:"إِيّاكَ", fr:"c'est toi que…", at:["1:5",0], note:"Placé avant le verbe, il insiste : toi, et personne d'autre." },
+  { id:"abada", cat:"verbe", pa:"عَبَدَ", pr:"يَعْبُدُ", imp:"اُعْبُدْ", msd:"عِبادَةٌ", prep:"", fr:"adorer", root:"ع ب د", at:["1:5",1], note:"نَعْبُدُ : nous adorons. Le نَـ du début veut dire « nous »." },
+  { id:"istaana", cat:"verbe", pa:"اِسْتَعانَ", pr:"يَسْتَعينُ", imp:"اِسْتَعِنْ", msd:"اِسْتِعانَةٌ", prep:"بِـ", fr:"demander l'aide (de)", root:"ع و ن", at:["1:5",3], note:"نَسْتَعينُ : nous demandons l'aide. Ce verbe s'emploie aussi sans بِـ, comme ici avec إِيّاكَ." },
+  { id:"hada", cat:"verbe", pa:"هَدى", pr:"يَهْدي", imp:"اِهْدِ", msd:"هِدايَةٌ، هُدًى", prep:"", fr:"guider", root:"ه د ي", at:["1:6",0], note:"اِهْدِنا = اِهْدِ (guide) + ـنا (nous)." },
+  { id:"sirat", cat:"nom", ar:"صِراطٌ", pl:"صُرُطٌ", fr:"chemin", root:"ص ر ط", at:["1:6",1] },
+  { id:"mustaqim", cat:"nom", ar:"مُسْتَقيمٌ", pl:"مُسْتَقيمونَ", fr:"droit", root:"ق و م", at:["1:6",2], note:"Adjectif : il suit le nom et s'accorde avec lui." },
+  { id:"alladhi", cat:"mot", ar:"الَّذي / الَّذينَ", fr:"celui qui / ceux qui", at:["1:7",1], note:"Le verset emploie le pluriel." },
+  { id:"anama", cat:"verbe", pa:"أَنْعَمَ", pr:"يُنْعِمُ", imp:"أَنْعِمْ", msd:"إِنْعامٌ", prep:"عَلى", fr:"combler de bienfaits", root:"ن ع م", at:["1:7",2], note:"أَنْعَمْتَ : Tu as comblé de bienfaits. Le ـتَ de la fin veut dire « tu »." },
+  { id:"ala", cat:"mot", ar:"عَلى", fr:"sur", at:["1:7",3], note:"عَلَيْهِمْ = عَلى (sur) + هُمْ (eux)." },
+  { id:"ghayr", cat:"mot", ar:"غَيْرُ", fr:"autre que, non", at:["1:7",4] },
+  { id:"maghdub", cat:"nom", ar:"مَغْضوبٌ عَلَيْهِ", pl:"مَغْضوبٌ عَلَيْهِمْ", fr:"qui a encouru la colère", root:"غ ض ب", at:["1:7",5], note:"Le pluriel se voit dans عَلَيْهِمْ (sur eux)." },
+  { id:"dall", cat:"nom", ar:"ضالٌّ", pl:"ضالّونَ، ضُلّالٌ", fr:"égaré", root:"ض ل ل", at:["1:7",8] }
+  ] }
+];
+const QBY = {};
+CORAN.forEach(L => L.words.forEach(w => { w.key = "q|" + w.id; if (w.cat === "verbe") w.ar = w.pa + " / " + w.pr; QBY[w.id] = w; }));
+const QCAT = { nom: ["Nom ou adjectif", "var(--c-nom)"], verbe: ["Verbe", "var(--c-verbe)"], mot: ["Petit mot", "var(--c-expr)"] };
+const QSTEPS = [
+  { t:"lire", name:"Lire mot à mot" }, { t:"cartes", name:"Les mots, versets 1 à 4", cut:[0, 10] }, { t:"cartes", name:"Les mots, versets 5 à 7", cut:[10] },
+  { t:"mot", name:"Le mot dans le verset" }, { t:"verset", name:"Le sens du verset" }, { t:"ailleurs", name:"Ailleurs dans le Coran" }
+];
+/* Un signe de pause (waqf) reste attaché au mot qui le précède */
+const qToks = ref => VERSES[ref][0].split(/\s+(?![\u06D6-\u06DC])/);
+const qShort = s => s.replace(/ \(litt.*\)/, "");
+const qRef = ref => "Sourate " + ref.split(":")[0] + ", verset " + ref.split(":")[1];
+/* Une note mêle français et arabe : chaque passage arabe est isolé pour garder le bon sens de lecture */
+const qNote = s => esc(s).replace(/[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*/g, m => arSpan(m));
+const qVerse = (ref, hit) => `<div class="q-verse" lang="ar" dir="rtl">${qToks(ref).map((t, k) => hit && hit(k) ? `<span class="q-hit">${esc(t)}</span>` : esc(t)).join(" ")}</div>`;
+const qTrad = ref => `<div class="q-trad">« ${esc(VERSES[ref][1])} »<span class="hint">${qRef(ref)} · traduction de Muhammad Hamidullah</span></div>`;
+function qForms(w) {
+  if (w.cat === "verbe") return `<div class="forms q-forms"><span>passé</span>${arSpan(w.pa)}<span>présent</span>${arSpan(w.pr)}<span>impératif</span>${arSpan(w.imp)}<span>masdar</span>${arSpan(w.msd)}${w.prep ? `<span>préposition</span>${arSpan(w.prep)}` : ""}</div>`;
+  if (w.cat === "mot") return "";
+  return w.pl ? `<div class="forms"><span>pluriel (ج)</span>${arSpan(w.pl)}</div>` : `<div class="hint">pas de pluriel usuel</div>`;
+}
+const qRoot = w => w.root ? `<div class="hint">Racine ${arSpan(w.root)}</div>` : "";
+
+let crun = null; // { L, step, t, items, i, ok, ko, sel, picked, flipped, due, end }
+const qDue = () => Object.values(QBY).filter(w => { const s = sched(state.piles.ar2fr[w.key]); return s && s.due <= today(); });
+function qStart(L, step) {
+  const S = QSTEPS[step], base = { L, step, t: S.t, i: 0, ok: 0, ko: 0, sel: 0, picked: null, flipped: false };
+  if (S.t === "lire") base.items = L.verses;
+  else if (S.t === "cartes") base.items = L.words.slice(...S.cut);
+  else if (S.t === "mot") {
+    const rank = w => ({ ko: 0, new: 1, ok: 2 })[(state.piles.ar2fr[w.key] || { s: "new" }).s] + Math.random();
+    base.items = shuffle(L.words.slice().sort((a, b) => rank(a) - rank(b)).slice(0, 10)).map(w => {
+      const sens = x => qShort(VERSES[x.at[0]][2][x.at[1]][0]), good = sens(w);
+      const others = shuffle(L.words.filter(x => x !== w && !(w.near || []).includes(x.id))).map(sens).slice(0, 3);
+      return { w, ref: w.at[0], good, opts: shuffle([good, ...others]) };
+    });
+  } else {
+    // Les mauvais choix sont toujours de vraies traductions d'autres versets : aucun faux verset n'est affiché.
+    const refs = S.t === "verset" ? L.verses.filter(r => r !== "1:3") : L.ailleurs;
+    base.items = shuffle(refs).map(ref => ({ ref, good: VERSES[ref][1], opts: shuffle([ref, ...shuffle(refs.filter(r => r !== ref)).slice(0, 3)]).map(r => VERSES[r][1]) }));
+  }
+  crun = base; renderCoran(); window.scrollTo(0, 0);
+}
+function qReview() { crun = { L: CORAN[0], step: -1, due: true, t: "cartes", items: shuffle(qDue()).slice(0, DUE_MAX), i: 0, ok: 0, ko: 0, flipped: false }; renderCoran(); window.scrollTo(0, 0); }
+function qNext() {
+  crun.i++; crun.sel = 0; crun.picked = null; crun.flipped = false;
+  if (crun.i >= crun.items.length) {
+    const p = P(), k = "coran-" + crun.L.id + "-" + crun.step;
+    crun.end = true; crun.gained = crun.t === "lire" ? 5 : crun.ok + 5; addXp(crun.gained);
+    if (!crun.due) p.lv[k] = 1;
+    save();
+  }
+  renderCoran(); window.scrollTo(0, 0);
+}
+function qCard(good) { record(crun.items[crun.i], good, "ar2fr"); good ? crun.ok++ : crun.ko++; qNext(); }
+function qPick(k) {
+  const it = crun.items[crun.i]; if (crun.picked !== null) return;
+  crun.picked = k; const good = it.opts[k] === it.good; good ? crun.ok++ : crun.ko++;
+  if (it.w) record(it.w, good, "ar2fr", true);
+  renderCoran();
+}
+function qQuit() { crun = null; renderCoran(); window.scrollTo(0, 0); }
+
+function coranHome() {
+  const p = P(), n = qDue().length;
+  let h = `<p class="lead">Apprends les mots du Coran dans leurs versets, sourate par sourate, pour comprendre ce que tu lis et récites.</p>`;
+  if (n) h += `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${n} mot${n > 1 ? "s" : ""} du Coran</div><button class="btn" id="qDue">Réviser maintenant</button></div>`;
+  h += `<div class="units">` + CORAN.map((L, u) => {
+    const done = QSTEPS.map((s, k) => !!p.lv["coran-" + L.id + "-" + k]), cur = done.indexOf(false), d = done.filter(Boolean).length;
+    return `<section class="unit" style="--u:var(--u${u % UNIT_INKS})"><div class="unit-h"><div><small>Sourate ${L.no} · ${L.words.length} mots · ${d} / ${QSTEPS.length} étapes</small><span class="ut">${esc(L.title)}</span></div>${arSpan(L.ar)}</div><div class="trail">`
+      + QSTEPS.map((s, k) => `<button class="lvl ${done[k] ? "done" : k === cur ? "cur" : ""}" style="--x:${ZIG[k]}px" data-l="${u}" data-s="${k}" aria-label="Étape ${k + 1} : ${esc(s.name)}${done[k] ? " (terminée)" : ""}"><span class="dot">${done[k] ? ic("check") : k + 1}</span><span class="lname">${k === cur ? `<span class="start">${d ? "Continuer" : "Commencer"}</span>` : ""}${esc(s.name)}</span></button>`).join("")
+      + `</div></section>`;
+  }).join("") + `</div>`;
+  return h + `<details class="xfer" id="qSrc"><summary>D'où viennent les textes ?</summary>
+    <p class="hint"><b>Versets</b> : copie exacte du texte de <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (écriture othmanienne, version 1.1).</p>
+    <p class="hint"><b>Traduction des versets</b> : Muhammad Hamidullah, version diffusée par Tanzil. Elle est toujours entre guillemets, sans changement. Une traduction rend le sens, elle ne remplace pas le texte arabe.</p>
+    <p class="hint"><b>Mot à mot, pluriels et notes</b> : explications de l'app pour apprendre la langue, relues avec le <a href="https://corpus.quran.com" target="_blank" rel="noopener">Quranic Arabic Corpus</a>. Ce n'est pas un commentaire religieux (tafsir) : pour le sens profond, demande à ton professeur.</p></details>`;
+}
+function coranStep() {
+  const { items, i, t } = crun, it = items[i];
+  let h = `<div class="ptop"><button class="btn ghost small q-quit" id="qQuit">${ic("x")}Quitter</button><div class="bar pbar"><i style="width:${Math.round(i / items.length * 100)}%"></i></div><span class="hint">${i + 1}/${items.length}</span></div>`;
+  if (t === "lire") {
+    const [, , g] = VERSES[it], w = QBY[g[crun.sel][1]];
+    return h + `<div class="ex"><div class="ask">Touche chaque mot pour voir son sens</div>
+      <div class="qcard"><div class="q-verse" dir="rtl">${qToks(it).map((x, k) => `<button class="q-tok" lang="ar" data-k="${k}" aria-pressed="${k === crun.sel}">${esc(x)}</button>`).join(" ")}</div>${qTrad(it)}</div>
+      <div class="q-word" aria-live="polite" ${w ? `style="--cat:${QCAT[w.cat][1]}"` : ""}>${arSpan(qToks(it)[crun.sel], "q-w")}<b>${esc(g[crun.sel][0])}</b>
+        ${w ? `<div class="q-base"><span class="kind">${QCAT[w.cat][0]}</span>${w.cat === "verbe" ? "" : arSpan(w.ar, "q-b")}<span>${esc(w.fr)}</span></div>${qForms(w)}${w.note ? `<div class="hint">${qNote(w.note)}</div>` : ""}${qRoot(w)}` : ""}</div></div>
+      <div class="row exfoot"><span style="flex:1"></span><button class="btn" id="check">${i + 1 < items.length ? "Verset suivant" : "Terminer"}</button></div>`;
+  }
+  if (t === "cartes") {
+    const cur = state.piles.ar2fr[it.key], [ref, k] = it.at, kind = `<span class="kind">${QCAT[it.cat][0]}</span>`;
+    return h + `<div class="flash-wrap"><span class="swipe-tag l" id="tagL">${ic("x")}À revoir</span><span class="swipe-tag r" id="tagR">${ic("check")}Je savais</span>
+      <button class="flash q-flash ${crun.flipped ? "flipped" : ""}" id="qFlash" style="--cat:${QCAT[it.cat][1]}" aria-label="Retourner la carte"><div class="flash-inner">
+        <div class="face front">${kind}<div class="big-ar" lang="ar">${esc(it.ar)}</div>${qVerse(ref, x => x === k)}<span class="hint">Touche la carte pour voir la réponse</span></div>
+        <div class="face back">${kind}<div class="big-fr">${esc(it.fr)}</div>${it.cat === "verbe" ? "" : `<div class="sub-ar" lang="ar">${esc(it.ar)}</div>`}${qForms(it)}${it.note ? `<div class="hint">${qNote(it.note)}</div>` : ""}${qRoot(it)}</div></div></button></div>
+      <div class="answer"><button class="btn ghost" id="qKo" ${crun.flipped ? "" : "disabled"}><span class="lab">${mark("ko")}À revoir</span><small>${inDays(nextSched(cur, false).due)}</small></button><button class="btn ghost" id="qOk" ${crun.flipped ? "" : "disabled"}><span class="lab">${mark("ok")}Je savais</span><small>${inDays(nextSched(cur, true).due)}</small></button></div>`;
+  }
+  const ans = crun.picked !== null, good = ans && it.opts[crun.picked] === it.good, g = VERSES[it.ref][2];
+  const hit = it.w ? k => k === it.w.at[1] : t === "ailleurs" ? k => !!g[k][1] : null;
+  h += `<div class="ex"><div class="ask">${it.w ? "Que veut dire le mot en bleu ?" : "Que veut dire ce verset ?"}</div>
+    <div class="qcard">${qVerse(it.ref, hit)}<div class="hint">${qRef(it.ref)}${t === "ailleurs" ? " · en bleu, les mots que tu as appris" : ""}</div></div>
+    <div class="opts">${it.opts.map((o, k) => { const c = !ans ? "" : o === it.good ? "right" : k === crun.picked ? "wrong" : ""; return `<button class="opt ${c}" data-k="${k}" ${ans ? "disabled" : ""}><span>${esc(o)}</span>${c ? ic(c === "right" ? "check" : "x") : ""}</button>`; }).join("")}</div>
+    ${it.w ? "" : `<div class="hint">Traductions de Muhammad Hamidullah</div>`}</div>`;
+  if (ans) h += `<div class="pfb ${good ? "ok" : "ko"}" role="status"><strong>${ic(good ? "check" : "x")}${good ? pickPraise() : "Pas tout à fait"}</strong>
+    ${it.w ? `<div>${good ? "" : "Bonne réponse : "}<b>${esc(it.good)}</b></div>${it.w.note ? `<div class="hint">${qNote(it.w.note)}</div>` : ""}` : `${good ? "" : `<div>Bonne réponse : « ${esc(it.good)} »</div>`}<div class="q-gloss" dir="rtl">${qToks(it.ref).map((x, k) => `<span>${arSpan(x)}<small dir="ltr">${esc(qShort(g[k][0]))}</small></span>`).join("")}</div>`}
+    <div class="row"><span style="flex:1"></span><button class="btn ${good ? "good" : "bad"}" id="next">Continuer</button></div></div>`;
+  return h;
+}
+function coranEnd() {
+  const n = crun.items.length, next = !crun.due && crun.step + 1 < QSTEPS.length;
+  const txt = crun.t === "lire" ? "Tu as lu toute la sourate mot à mot." : crun.t === "cartes" ? `${crun.ok} mot${crun.ok > 1 ? "s" : ""} su${crun.ok > 1 ? "s" : ""} sur ${n}. Chaque mot reviendra au bon moment.` : `${crun.ok} bonne${crun.ok > 1 ? "s" : ""} réponse${crun.ok > 1 ? "s" : ""} sur ${n}.`;
+  return `<div class="result"><div class="eyebrow">${crun.due ? "Révision du jour" : "Étape terminée · " + esc(crun.L.title)}</div><div class="score">+${crun.gained} XP</div><div>${txt}</div>
+    <div class="row">${next ? `<button class="btn" id="qGo">Continuer : ${esc(QSTEPS[crun.step + 1].name)}</button>` : ""}<button class="btn ghost" id="qQuit">Retour au Coran</button></div></div>`;
+}
+function renderCoran() {
+  const st = $("coranStage");
+  document.body.classList.toggle("in-run", tab === "coran" && !!crun || tab === "parcours" && !!run);
+  st.innerHTML = !crun ? coranHome() : crun.end ? coranEnd() : coranStep();
+  const on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  on("qQuit", qQuit); on("qDue", qReview); on("check", qNext); on("next", qNext); on("qKo", () => qCard(false)); on("qOk", () => qCard(true));
+  on("qGo", () => qStart(crun.L, crun.step + 1));
+  st.querySelectorAll(".lvl").forEach(b => b.onclick = () => qStart(CORAN[+b.dataset.l], +b.dataset.s));
+  st.querySelectorAll(".q-tok").forEach(b => b.onclick = () => { crun.sel = +b.dataset.k; renderCoran(); st.querySelector('.q-tok[aria-pressed="true"]').focus({ preventScroll: true }); });
+  st.querySelectorAll(".opt").forEach(b => b.onclick = () => qPick(+b.dataset.k));
+  if ($("qFlash")) bindSwipe($("qFlash"), { flipped: () => crun.flipped, answer: qCard, flip: qFlip });
+  const nx = $("next"); if (nx) { nx.focus({ preventScroll: true }); if (EMBED && tab === "coran") nx.closest(".pfb").scrollIntoView({ block: "center", behavior: "smooth" }); }
+}
+function qFlip() { crun.flipped = !crun.flipped; $("qFlash").classList.toggle("flipped", crun.flipped); $("qOk").disabled = $("qKo").disabled = !crun.flipped; }
+document.addEventListener("keydown", e => {
+  if (tab !== "coran" || !crun || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Escape") { qQuit(); return; }
+  if (crun.end) return;
+  if (crun.t === "cartes") {
+    if (e.key === " " || e.key === "Enter") { if (e.target.closest("#qQuit, #qOk, #qKo")) return; e.preventDefault(); qFlip(); }
+    else if (crun.flipped && e.key === "ArrowRight") qCard(true); else if (crun.flipped && e.key === "ArrowLeft") qCard(false);
+  } else if (/^[1-4]$/.test(e.key) && crun.picked === null && crun.t !== "lire") qPick(+e.key - 1);
+});
+
 /* ===================== Rendu ===================== */
+function renderHead() {
+  const q = tab === "coran";
+  $("hEye").textContent = q ? "Arabe du Coran" : "Centre Al Isbaah · Niveau 1";
+  $("hTitle").innerHTML = q ? "Vocabulaire du Coran " + arSpan("مُفْرَداتُ الْقُرْآنِ") : "Vocabulaire des leçons " + arSpan("الْكَلِماتُ الْجَديدَةُ");
+  $("hLead").textContent = q ? "" : "Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.";
+}
 function renderAll() {
+  renderHead();
   renderChips();
   if (tab === "fiches") renderSheet();
   if (tab === "cartes") { renderControls(); renderStage(); renderPileLists(); }
   if (tab === "quiz") renderQuiz(); else document.body.classList.remove("in-quiz");
   document.body.classList.toggle("in-series", !!session && tab === "cartes");
-  $("lessonCtl").hidden = tab === "parcours";
+  $("lessonCtl").hidden = tab === "parcours" || tab === "coran";
   document.body.classList.toggle("in-run", !!run && tab === "parcours");
   if (tab === "parcours" && !run) renderPath();
+  if (tab === "coran") renderCoran();
 }
 renderAll();
 initStore();
@@ -1721,14 +1934,14 @@ $("xImport").addEventListener("click", () => {
   if (xPending !== $("xCode").value) { xPending = $("xCode").value; $("xMsg").textContent = "Ta progression ici sera remplacée. Appuie encore sur « Importer » pour confirmer."; return; }
   xPending = null;
   state.piles = Object.assign({ ar2fr: {}, fr2ar: {} }, d.piles); state.sess = d.sess || null; state.sessT = Date.now(); if (d.path) state.path = d.path;
-  session = null; quiz = null; run = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
+  session = null; quiz = null; run = null; crun = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
 });
 if (EMBED) $("lessonCtl").after($("lessonSheet")); // dans le lecteur, la liste s'ouvre dans la page
 /* Nouveau jour alors que l'app est restée ouverte : on met à jour les cartes à réviser */
 let shownDay = today();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || shownDay === today()) return;
-  shownDay = today(); if (!run && !session && !quiz) renderAll();
+  shownDay = today(); if (!run && !session && !quiz && !crun) renderAll();
 });
 /* ===================== Synchronisation entre appareils =====================
    La progression est gardée dans un gist non répertorié du compte GitHub de la personne. Le code d'accès reste sur
@@ -1794,7 +2007,7 @@ async function syncOnce() {
   if (session) { merged.sess = state.sess || null; merged.sessT = state.sessT || 0; } // une série ouverte ici reste ici
   if (stable(merged) !== before) {
     Object.assign(state, merged); lsSave();
-    if (!run && !session && !quiz) renderAll();
+    if (!run && !session && !quiz && !crun) renderAll();
   }
   if (stable(Object.assign({ v: 2 }, merged)) !== (file ? file.content : "")) await gh("/gists/" + cfg.id, "PATCH", gistBody(merged));
 }
@@ -1854,7 +2067,7 @@ if (!EMBED && location.protocol.startsWith("http")) {
     lastCheck = Date.now();
     const t = await fetchPage(); if (!t) return;
     if (pageText === null) { pageText = t; return; }
-    if (t !== pageText && !run && !session && !quiz && !draft && !syncBusy && !$("xCode").value && !$("syncCode").value) location.reload();
+    if (t !== pageText && !run && !session && !quiz && !crun && !draft && !syncBusy && !$("xCode").value && !$("syncCode").value) location.reload();
   });
 }
 </script>

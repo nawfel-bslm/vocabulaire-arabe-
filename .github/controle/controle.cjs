@@ -1,13 +1,31 @@
 // Contrôle automatique : ouvre l'app dans un navigateur, puis vérifie le vocabulaire et les écrans.
 // Il ne juge pas le sens ni la grammaire : la relecture des phrases reste à faire.
-const fs = require("fs"), path = require("path"), http = require("http");
+const fs = require("fs"), path = require("path"), http = require("http"), crypto = require("crypto");
 const root = path.resolve(__dirname, "../..");
 
 // Mots sans pluriel usuel (adverbes, masdars, noms de matière). Un mot nouveau sans pluriel fait échouer
 // le contrôle : ajouter son pluriel, ou l'inscrire ici après vérification.
 const SANS_PLURIEL = ["تَعارُفٌ", "جُلوسٌ", "شايٌ", "غَدًا", "الْيَوْمَ", "كُسْكُسِيٌّ", "أَداءٌ", "مَشْيًا", "اِخْتِلاطٌ",
   "اِزْدِحامٌ", "حِفْظٌ", "حُضورٌ", "مُسْتَقْبَلٌ", "مُواصَلَةٌ", "صَبْرٌ", "مُباشَرَةً", "وُصولٌ", "جِوارٌ", "رُبَّما",
-  "بَعْضٌ ≠ كُلٌّ", "يَمينٌ ≠ شِمالٌ", "قَبْلَ ≠ بَعْدَ", "مَعَ ≠ بِدونِ", "مُبَكِّرًا ≠ مُتَأَخِّرًا", "صَباحٌ ≠ مَساءٌ", "تَقْريبًا ≠ بِالضَّبْطِ"];
+  "بَعْضٌ ≠ كُلٌّ", "يَمينٌ ≠ شِمالٌ", "قَبْلَ ≠ بَعْدَ", "مَعَ ≠ بِدونِ", "مُبَكِّرًا ≠ مُتَأَخِّرًا", "صَباحٌ ≠ مَساءٌ", "تَقْريبًا ≠ بِالضَّبْطِ",
+  "الرَّحْمٰنُ", "حَمْدٌ"];
+
+// Onglet Coran : empreinte de chaque verset (texte Tanzil | traduction Hamidullah), copiés de la source.
+// Si l'une change, le texte a été modifié : le recopier de la source, ne jamais adapter l'empreinte sans cette vérification.
+const EMPREINTES = {
+  "1:1": "c930c2aceb9cc761",
+  "1:2": "654cc003799cea9e",
+  "1:3": "2ee9f368bff65592",
+  "1:4": "3f94f1db49a35485",
+  "1:5": "31edea70a9974ccb",
+  "1:6": "6a96688a72d94b7b",
+  "1:7": "a531e5e7a25edca8",
+  "37:182": "ba40711cc4581733",
+  "37:118": "d534be70d85b7155",
+  "36:61": "1d94cf4d614caca4",
+  "83:6": "b9d3872cb36a17ab",
+  "82:17": "b8aced7aa92f25d7"
+};
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".webmanifest": "application/manifest+json", ".png": "image/png", ".woff2": "font/woff2" };
 const erreurs = [];
@@ -59,7 +77,24 @@ function verifierDonnees(sansPluriel) {
       }
     }
   }
-  return { out: [...new Set(out)], lecons: LESSONS.length, cartes: CARDS.length };
+  for (const L of CORAN) {
+    const ou = `Coran, ${L.title}`;
+    for (const ref of [...L.verses, ...L.ailleurs]) {
+      if (!VERSES[ref]) { out.push(`${ou} : verset ${ref} absent`); continue; }
+      const g = VERSES[ref][2];
+      if (qToks(ref).length !== g.length) out.push(`${ou} : mot à mot du verset ${ref} incomplet`);
+      for (const [fr, id] of g) { if (vide(fr)) out.push(`${ou} : mot sans sens dans ${ref}`); if (id && !QBY[id]) out.push(`${ou} : mot « ${id} » inconnu dans ${ref}`); }
+    }
+    for (const w of L.words) {
+      ar(w.ar, ou);
+      if (vide(w.fr)) out.push(`${ou} : « ${w.ar} » sans traduction`);
+      if (w.cat === "nom") { if (!vide(w.pl)) ar(w.pl, ou); else if (!sansPluriel.includes(w.ar)) out.push(`${ou} : « ${w.ar} » sans pluriel`); }
+      if (w.cat === "verbe") ["pa", "pr", "imp", "msd"].forEach(k => vide(w[k]) ? out.push(`${ou} : verbe « ${w.fr} » incomplet`) : ar(w[k], ou));
+      if (((VERSES[w.at[0]] || [])[2] || [])[w.at[1]]?.[1] !== w.id) out.push(`${ou} : « ${w.ar} » mal placé dans son verset`);
+    }
+  }
+  const versets = Object.fromEntries(Object.entries(VERSES).map(([k, v]) => [k, v[0] + "|" + v[1]]));
+  return { versets, out: [...new Set(out)], lecons: LESSONS.length, cartes: CARDS.length };
 }
 
 async function main() {
@@ -80,7 +115,8 @@ async function main() {
     await page.goto(`http://127.0.0.1:${serveur.address().port}/`, { waitUntil: "load" });
     const d = await page.evaluate(verifierDonnees, SANS_PLURIEL);
     d.out.forEach(err);
-    for (const t of ["fiches", "cartes", "quiz", "parcours"]) {
+    for (const [k, v] of Object.entries(d.versets)) if (crypto.createHash("sha256").update(v).digest("hex").slice(0, 16) !== EMPREINTES[k]) err(`Coran : le verset ${k} ou sa traduction ne correspond pas à la source`);
+    for (const t of ["fiches", "cartes", "quiz", "parcours", "coran"]) {
       await page.click(`#tab-${t}`);
       const texte = await page.locator(`#panel-${t}`).innerText();
       if (texte.trim().length < 40) err(`Onglet « ${t} » vide`);
