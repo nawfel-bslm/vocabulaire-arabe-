@@ -324,7 +324,9 @@ body.in-run #pathStage { padding-bottom: 200px; }
 body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
 
 /* ===== Coran ===== */
-.q-lv button { font-size: 14px; white-space: nowrap; }
+.q-lv { display: grid; grid-template-columns: repeat(3, 1fr); }
+.q-lv button { white-space: nowrap; line-height: 1.25; }
+.q-lv small { display: block; font-size: 13px; font-weight: 500; color: var(--ink-2); }
 #coranStage .xfer a { color: var(--accent); font-weight: 600; } #coranStage .hint .ar { font-size: 20px; line-height: 1.7; }
 .q-flash { --h: clamp(440px, 62vh, 520px); } .q-flash .flash-inner { display: grid; } .q-flash .face { position: relative; inset: auto; grid-area: 1 / 1; gap: 8px; min-width: 0; }
 .q-ex { align-self: stretch; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; } .q-ex .hint { display: block; margin-top: 4px; }
@@ -1712,7 +1714,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* ===================== Coran =====================
-   Flashcards des mots les plus utilisés du Coran, par paquets, chacun avec un vrai verset au dos.
+   Flashcards des mots les plus utilisés du Coran, par niveaux de 20, chacun avec un vrai verset au dos.
    VERSES : [texte coranique, traduction]. Ne jamais taper ni corriger un verset à la main :
    le copier de Tanzil, puis mettre à jour son empreinte dans .github/controle/controle.cjs.
    Texte : Tanzil Quran Text (Uthmani, Version 1.1), Copyright (C) 2007-2024 Tanzil Project, CC BY 3.0, https://tanzil.net
@@ -1939,11 +1941,12 @@ const QWORDS = [
 const QBY = {};
 QWORDS.forEach(w => { w.key = "q|" + w.id; if (w.cat === "verbe") w.ar = w.pa + " / " + w.pr; QBY[w.id] = w; });
 const FNUM = Object.fromEntries(FREQ);
-/* Niveaux : du plus fréquent au moins fréquent, par paquets de 10. Un mot présent à deux endroits garde la même carte.
-   Nouveau niveau : ajouter ses mots à FREQ et QWORDS, puis ses bornes ici. */
+/* Niveaux : du plus fréquent au moins fréquent, 20 mots par niveau, étudiés en une série. Un mot présent à deux endroits garde la même carte.
+   Nouveau niveau : ajouter 20 mots à FREQ et QWORDS, il se crée tout seul. */
 const fWords = (a, b) => FREQ.slice(a, b).map(([id]) => QBY[id]);
+const LEVEL_N = 20;
 const QLEVELS = [
-  ...[[0, 40], [40, 70], [70, 100]].map(([a, b], k) => ({ name: "Niveau " + (k + 1), sub: `mots ${a + 1} à ${b}`, words: fWords(a, b), from: a })),
+  ...Array.from({ length: Math.ceil(FREQ.length / LEVEL_N) }, (_, k) => { const a = k * LEVEL_N, words = fWords(a, a + LEVEL_N); return { name: "Niveau " + (k + 1), sub: `mots ${a + 1} à ${a + words.length}`, words, from: a }; }),
   { name: "Al-Fatiha", sub: "les mots de la sourate", words: FATIHA }
 ];
 const LEVEL_OK = .8; // part de mots connus (arabe → français) pour proposer le niveau suivant
@@ -1992,31 +1995,29 @@ function qUndo() {
 function qQuit() { crun = null; renderCoran(); window.scrollTo(0, 0); }
 function qFlip() { crun.flipped = !crun.flipped; $("qFlash").classList.toggle("flipped", crun.flipped); $("qOk").disabled = $("qKo").disabled = !crun.flipped; }
 
-/* Paquets du niveau : 10 par 10 ; Al-Fatiha reste en un seul paquet */
-function qPacks(L) {
-  if (L.from === undefined) return [{ name: "Tous les mots", words: L.words }];
-  return Array.from({ length: L.words.length / 10 }, (_, k) => ({ name: `Mots ${L.from + k * 10 + 1} à ${L.from + k * 10 + 10}`, words: L.words.slice(k * 10, k * 10 + 10) }));
+/* Avant, il y avait 3 niveaux (40, 30 et 30 mots) en paquets de 10 : on rouvre le niveau qui contient le dernier paquet choisi */
+function qLevel() {
+  if (state.qLv === undefined) state.qLv = state.qLvl === 3 ? QLEVELS.length - 1 : Math.floor((([0, 40, 70][state.qLvl] || 0) + (state.qPk || 0) * 10) / LEVEL_N);
+  return QLEVELS[state.qLv] || QLEVELS[0];
 }
-const qLevel = () => QLEVELS[state.qLvl] || QLEVELS[0];
-const qPack = () => { const ps = qPacks(qLevel()); return ps[state.qPk] || ps[0]; };
 const nOk = (ws, dir) => ws.filter(w => qPile(w, dir) === "ok").length;
 function coranHome() {
   const dir = qDir(), due = { ar2fr: qDue("ar2fr").length, fr2ar: qDue("fr2ar").length }, dueN = due.ar2fr + due.fr2ar;
-  const L = qLevel(), li = QLEVELS.indexOf(L), packs = qPacks(L), pack = qPack(), n = { new: 0, ko: 0, ok: 0 };
-  pack.words.forEach(w => n[qPile(w)]++);
+  const L = qLevel(), li = QLEVELS.indexOf(L), n = { new: 0, ko: 0, ok: 0 };
+  L.words.forEach(w => n[qPile(w)]++);
   if (!n[state.qPile]) state.qPile = ["new", "ko", "ok"].find(p => n[p]);
   const pool = n[state.qPile], known = nOk(L.words), next = QLEVELS[li + 1];
   const ready = L.from !== undefined && next && next.from !== undefined && nOk(L.words, "ar2fr") >= L.words.length * LEVEL_OK;
   return `<p class="lead">Les ${FREQ.length} mots les plus utilisés du Coran, du plus fréquent au moins fréquent, chacun avec un verset en exemple.</p>
     ${dueN ? `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${dueN} carte${dueN > 1 ? "s" : ""} du Coran</div><span class="hint">${Object.keys(DIRS).filter(d => due[d]).map(d => due[d] + " " + DIRS[d]).join(" · ")}</span><button class="btn" id="qDue">Réviser${dueN > DUE_MAX ? " par séries de " + DUE_MAX : " maintenant"}</button></div>` : ""}
-    <div class="seg q-lv" id="qLv" role="group" aria-label="Niveau">${QLEVELS.map((x, k) => `<button data-k="${k}" aria-pressed="${k === li}">${esc(x.name)}</button>`).join("")}</div>
+    <div class="seg q-lv" id="qLv" role="group" aria-label="Niveau">${QLEVELS.map((x, k) => `<button data-k="${k}" aria-pressed="${k === li}">${esc(x.name)}<small>${nOk(x.words)} / ${x.words.length}</small></button>`).join("")}</div>
     <div class="seg" id="qDirSeg" role="group" aria-label="Sens"><button data-d="ar2fr" aria-pressed="${dir === "ar2fr"}">Arabe → Français</button><button data-d="fr2ar" aria-pressed="${dir === "fr2ar"}">Français → Arabe</button></div>
     <div class="mastery"><div class="mastery-top"><span>${esc(L.name)} : ${esc(L.sub)}</span><span>${known} / ${L.words.length} connus</span></div><div class="bar"><i style="width:${known / L.words.length * 100}%"></i></div>
       ${ready ? `<div class="row"><span>Tu connais bien ce niveau.</span><button class="btn small" id="qNextLv">Passer au ${next.name.toLowerCase()}</button></div>` : ""}</div>
-    ${packs.length > 1 ? `<div class="ctl"><label for="qSel">Paquet</label><select id="qSel">${packs.map((p, k) => `<option value="${k}" ${p.name === pack.name ? "selected" : ""}>${p.name} (${nOk(p.words)} / ${p.words.length} justes)</option>`).join("")}</select></div>` : ""}
     <div class="piles">${["new", "ko", "ok"].map(p => `<button class="pile ${p}" aria-pressed="${state.qPile === p}" data-qp="${p}" ${n[p] ? "" : "disabled"}><div class="pile-n"><b>${n[p]}</b>${p === "new" ? "" : mark(p)}</div><span>${PILES[p]}</span></button>`).join("")}</div>
     <button class="btn" id="qGo">Étudier ${pool} carte${pool > 1 ? "s" : ""}</button>
-    <div class="list"><div class="list-head"><h4>Les mots du paquet</h4></div>${pack.words.map(w => { const p = qPile(w), c = qCount(w); return `<div class="li q-li" style="--cat:${QCAT[w.cat][1]}"><span class="q-m">${p === "new" ? "" : mark(p)}</span><span class="fr">${esc(w.fr)}${c ? `<small>${c}</small>` : ""}</span>${arSpan(w.ar)}</div>`; }).join("")}</div>
+    ${pool < L.words.length ? `<button class="btn ghost" id="qAll">Étudier tout le niveau (${L.words.length} cartes)</button>` : ""}
+    <div class="list"><div class="list-head"><h4>Les mots du niveau</h4></div>${L.words.map(w => { const p = qPile(w), c = qCount(w); return `<div class="li q-li" style="--cat:${QCAT[w.cat][1]}"><span class="q-m">${p === "new" ? "" : mark(p)}</span><span class="fr">${esc(w.fr)}${c ? `<small>${c}</small>` : ""}</span>${arSpan(w.ar)}</div>`; }).join("")}</div>
     <details class="xfer" id="qSrc"><summary>D'où viennent les textes ?</summary>
     <p class="hint"><b>Versets</b> : copie exacte du texte de <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (écriture othmanienne, version 1.1).</p>
     <p class="hint"><b>Traduction des versets</b> : Muhammad Hamidullah, version diffusée par Tanzil. Elle est toujours entre guillemets, sans changement.</p>
@@ -2042,7 +2043,7 @@ function coranCard() {
 function coranEnd() {
   const k = crun.wrong.length, left = crun.due ? qDue("ar2fr").length + qDue("fr2ar").length : 0;
   return `<div class="result"><div class="eyebrow">${crun.due ? "Révision du jour" : "Série terminée"} · ${DIRS[crun.dir]}</div><div class="score">${crun.ok}/${crun.items.length}</div><div>${crun.ok} juste${crun.ok > 1 ? "s" : ""}, ${crun.ko} à revoir. Chaque mot reviendra au bon moment.</div>
-    <div class="row">${left ? `<button class="btn" id="qDue">Continuer les révisions</button>` : ""}${k ? `<button class="btn" id="qRedo">Revoir ${k > 1 ? `mes ${k} erreurs` : "mon erreur"}</button>` : ""}<button class="btn ghost" id="qQuit">Retour aux paquets</button><button class="btn ghost" id="qUndo">${ic("undo")}Annuler la dernière carte</button></div></div>`;
+    <div class="row">${left ? `<button class="btn" id="qDue">Continuer les révisions</button>` : ""}${k ? `<button class="btn" id="qRedo">Revoir ${k > 1 ? `mes ${k} erreurs` : "mon erreur"}</button>` : ""}<button class="btn ghost" id="qQuit">Retour aux niveaux</button><button class="btn ghost" id="qUndo">${ic("undo")}Annuler la dernière carte</button></div></div>`;
 }
 function renderCoran() {
   const st = $("coranStage"), on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
@@ -2050,11 +2051,11 @@ function renderCoran() {
   st.innerHTML = !crun ? coranHome() : crun.end ? coranEnd() : coranCard();
   on("qQuit", qQuit); on("qUndo", qUndo); on("qKo", () => qCard(false)); on("qOk", () => qCard(true));
   on("qDue", qStartDue); on("qRedo", () => qStart(crun.wrong, crun.due));
-  on("qGo", () => qStart(qPack().words.filter(w => qPile(w) === state.qPile)));
+  on("qGo", () => qStart(qLevel().words.filter(w => qPile(w) === state.qPile)));
+  on("qAll", () => qStart(qLevel().words));
   const set = o => { Object.assign(state, { qPile: null }, o); lsSave(); renderCoran(); };
-  on("qNextLv", () => set({ qLvl: QLEVELS.indexOf(qLevel()) + 1, qPk: 0 }));
-  if ($("qSel")) $("qSel").onchange = e => set({ qPk: +e.target.value });
-  st.querySelectorAll("#qLv button").forEach(b => b.onclick = () => set({ qLvl: +b.dataset.k, qPk: 0 }));
+  on("qNextLv", () => set({ qLv: QLEVELS.indexOf(qLevel()) + 1 }));
+  st.querySelectorAll("#qLv button").forEach(b => b.onclick = () => set({ qLv: +b.dataset.k }));
   st.querySelectorAll("#qDirSeg button").forEach(b => b.onclick = () => set({ qDir: b.dataset.d }));
   st.querySelectorAll("[data-qp]").forEach(b => b.onclick = () => { state.qPile = b.dataset.qp; lsSave(); renderCoran(); });
   if ($("qFlash")) bindSwipe($("qFlash"), { flipped: () => crun.flipped, answer: qCard, flip: qFlip });
