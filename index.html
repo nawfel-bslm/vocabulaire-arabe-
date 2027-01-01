@@ -244,7 +244,7 @@ body.in-series header, body.in-series #lessonCtl, body.in-series #panel-cartes >
 body.in-quiz header, body.in-quiz #panel-quiz > .lead, body.in-quiz .xfer { display: none; }
 
 /* ===== Parcours ===== */
-#pathStage { max-width: 620px; width: 100%; margin-inline: auto; }
+#pathStage, #coranStage { max-width: 620px; width: 100%; margin-inline: auto; }
 #pathLead { max-width: 620px; margin-inline: auto; }
 .phead { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
 .pstat { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); min-width: 0; line-height: 1.25; }
@@ -284,7 +284,7 @@ button.lvl:active:not(:disabled) .dot::before { box-shadow: 0 0 0 transparent; }
 
 /* ===== Exercice du parcours ===== */
 .ptop { display: flex; align-items: center; gap: 12px; }
-.ptop #quitRun { background: none; box-shadow: none; color: var(--muted); padding: 8px; margin-inline-start: -8px; }
+.ptop #quitRun, .ptop .q-quit { background: none; box-shadow: none; color: var(--muted); padding: 8px; margin-inline-start: -8px; }
 .ptop .hint { font-variant-numeric: tabular-nums; }
 .pbar { flex: 1; height: 12px; border-radius: 6px; }
 .pbar > i { border-radius: 6px; min-width: 12px; }
@@ -323,6 +323,17 @@ button.lvl:active:not(:disabled) .dot::before { box-shadow: 0 0 0 transparent; }
 body.in-run #pathStage { padding-bottom: 200px; }
 body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
 
+/* ===== Coran ===== */
+.q-lv button { font-size: 14px; white-space: nowrap; }
+#coranStage .xfer a { color: var(--accent); font-weight: 600; } #coranStage .hint .ar { font-size: 20px; line-height: 1.7; }
+.q-flash { --h: clamp(440px, 62vh, 520px); } .q-flash .flash-inner { display: grid; } .q-flash .face { position: relative; inset: auto; grid-area: 1 / 1; gap: 8px; min-width: 0; }
+.q-ex { align-self: stretch; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.4; } .q-ex .hint { display: block; margin-top: 4px; }
+.q-verse { font-family: var(--font-ar); direction: rtl; font-size: 26px; line-height: 1.9; }
+.q-hit { color: var(--accent); font-weight: 700; }
+.q-forms { grid-template-columns: repeat(4, auto); gap: 0 12px; } .q-forms .ar { font-size: 24px; }
+@media (max-width: 360px) { .q-forms { gap: 0 8px; } .q-forms .ar { font-size: 21px; } }
+.q-li .fr { flex: 1; color: var(--ink); } .q-li small { display: block; font-size: 14px; color: var(--muted); } .q-m { width: 24px; flex: none; } .pile:disabled { opacity: .55; box-shadow: none; cursor: default; }
+
 /* ===== Transfert ===== */
 .xfer { padding: 0 16px; }
 .xfer > :not(summary) { margin: 0 0 12px; }
@@ -341,9 +352,10 @@ body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
   .hide-sm, #pathLead { display: none; }
   h1 { font-size: 22px; } h1 .ar { font-size: 20px; }
   .lesson-btn { max-width: none; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 4px max(8px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
   .tab { flex-direction: column; justify-content: center; gap: 4px; min-height: 56px; padding: 4px; font-size: 13px; line-height: 1.2; }
   .ti { width: 22px; height: 22px; }
+  @media (max-width: 360px) { .tabs { padding-inline: 2px; gap: 0; } .tab { font-size: 12px; padding-inline: 0; } }
   body.in-run .tabs { display: none; }
   .subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; }
   .controls { grid-template-columns: 1fr; }
@@ -368,7 +380,7 @@ body.in-run header, body.in-run #pathLead, body.in-run .xfer { display: none; }
 @media (min-width: 721px) { #cardStage, #quizStage { max-width: 640px; } }
 
 /* ===== Dans le lecteur claude.ai : rien de fixé à l'écran ===== */
-html.embed .tabs { position: static; width: auto; display: grid; grid-template-columns: repeat(4, 1fr); order: -1; align-self: stretch; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-card); }
+html.embed .tabs { position: static; width: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); order: -1; align-self: stretch; padding: 4px; border: 1px solid var(--line); border-radius: var(--r-card); }
 html.embed .tabs::before { display: none; }
 html.embed body { padding-left: 16px; padding-bottom: 180px; }
 html.embed .pfb, html.embed .exfoot { position: static; padding: 16px; border-radius: var(--r-card); animation: none; }
@@ -386,9 +398,9 @@ html.embed body.sheet-open { overflow: visible; }
 
 <div class="wrap">
   <header>
-    <div class="topline"><span class="eyebrow">Centre Al Isbaah · Niveau 1</span><button class="linkbtn" id="toSync">Mes appareils</button></div>
-    <h1>Vocabulaire des leçons <span class="ar" lang="ar">الْكَلِماتُ الْجَديدَةُ</span></h1>
-    <p class="lead hide-sm">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
+    <div class="topline"><span class="eyebrow" id="hEye"></span><button class="linkbtn" id="toSync">Mes appareils</button></div>
+    <h1 id="hTitle"></h1>
+    <p class="lead hide-sm" id="hLead">Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.</p>
   </header>
 
   <div class="ctl" id="lessonCtl">
@@ -400,6 +412,7 @@ html.embed body.sheet-open { overflow: visible; }
     <button class="tab" role="tab" id="tab-cartes" aria-selected="false" data-tab="cartes"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/></svg><span class="tl">Flashcards</span></button>
     <button class="tab" role="tab" id="tab-quiz" aria-selected="false" data-tab="quiz"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><span class="tl">Quiz</span></button>
     <button class="tab" role="tab" id="tab-parcours" aria-selected="false" data-tab="parcours"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-5 4 3 7-9"/><circle cx="20" cy="9" r="1.5"/><circle cx="4" cy="20" r="1.5"/></svg><span class="tl">Parcours</span></button>
+    <button class="tab" role="tab" id="tab-coran" aria-selected="false" data-tab="coran"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="tl">Coran</span></button>
   </div>
 
   <section class="panel" id="panel-fiches">
@@ -443,6 +456,10 @@ html.embed body.sheet-open { overflow: visible; }
   <section class="panel" id="panel-parcours" hidden>
     <p class="lead" id="pathLead">Des leçons courtes par niveaux : d'abord les mots, puis les mots dans la phrase, puis construire et traduire des phrases liées au thème. Par défaut tu choisis les mots ; « Écrire moi-même » te laisse taper ta réponse.</p>
     <div id="pathStage" class="stage"></div>
+  </section>
+
+  <section class="panel" id="panel-coran" hidden>
+    <div id="coranStage" class="stage"></div>
   </section>
 
   <details class="xfer" id="xfer">
@@ -596,7 +613,7 @@ async function initStore() {
   const known = state.known || ["salut","maison","marche","repas","resto","transport","mosquee","voyage"];
   LESSONS.forEach(L => { if (!known.includes(L.id) && !state.lessons.includes(L.id)) state.lessons.push(L.id); });
   state.known = LESSONS.map(L => L.id);
-  if (state.tab && state.tab !== tab && ["fiches","cartes","quiz","parcours"].includes(state.tab)) setTab(state.tab); else renderAll();
+  if (state.tab && state.tab !== tab && ["fiches","cartes","quiz","parcours","coran"].includes(state.tab)) setTab(state.tab); else renderAll();
   try {
     if (!window.claude || !window.claude.use) return;
     const [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
@@ -653,7 +670,7 @@ let tab = "fiches";
 function setTab(t) {
   tab = t; state.tab = t; lsSave();
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === tab));
-  ["fiches","cartes","quiz","parcours"].forEach(x => $("panel-" + x).hidden = x !== tab);
+  ["fiches","cartes","quiz","parcours","coran"].forEach(x => $("panel-" + x).hidden = x !== tab);
   renderAll();
 }
 document.querySelector(".tabs").addEventListener("click", e => {
@@ -892,10 +909,10 @@ function answer(good, force) {
   persistSession();
   renderControls(); renderStage(); renderPileLists();
 }
-function bindSwipe(el) {
+function bindSwipe(el, on = { flipped: () => session.flipped, answer: g => answer(g, true), flip }) {
   let x0 = null, y0 = 0, dx = 0, moved = false;
   const inner = el.querySelector(".flash-inner"), tl = $("tagL"), tr = $("tagR");
-  const setT = d => { const rot = session.flipped ? 180 : 0; inner.style.transform = `translateX(${d}px) rotateZ(${d / 25}deg) rotateY(${rot}deg)`; tr.style.opacity = Math.max(0, Math.min(1, d / 90)); tl.style.opacity = Math.max(0, Math.min(1, -d / 90)); };
+  const setT = d => { const rot = on.flipped() ? 180 : 0; inner.style.transform = `translateX(${d}px) rotateZ(${d / 25}deg) rotateY(${rot}deg)`; tr.style.opacity = Math.max(0, Math.min(1, d / 90)); tl.style.opacity = Math.max(0, Math.min(1, -d / 90)); };
   el.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; dx = 0; moved = false; });
   el.addEventListener("pointermove", e => {
     if (x0 === null) return; dx = e.clientX - x0;
@@ -906,11 +923,11 @@ function bindSwipe(el) {
     if (x0 === null) return; x0 = null;
     if (!moved) return;
     el.classList.remove("dragging");
-    if (Math.abs(dx) > 80) answer(dx > 0, true);
+    if (Math.abs(dx) > 80) on.answer(dx > 0);
     else { inner.style.transform = ""; tl.style.opacity = tr.style.opacity = 0; }
   };
   el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
-  el.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; return; } flip(); });
+  el.addEventListener("click", e => { if (moved) { e.preventDefault(); moved = false; return; } on.flip(); });
 }
 document.addEventListener("keydown", e => {
   if (tab !== "cartes" || !session) return;
@@ -1694,16 +1711,381 @@ document.addEventListener("keydown", e => {
   }
 });
 
+/* ===================== Coran =====================
+   Flashcards des mots les plus utilisés du Coran, par paquets, chacun avec un vrai verset au dos.
+   VERSES : [texte coranique, traduction]. Ne jamais taper ni corriger un verset à la main :
+   le copier de Tanzil, puis mettre à jour son empreinte dans .github/controle/controle.cjs.
+   Texte : Tanzil Quran Text (Uthmani, Version 1.1), Copyright (C) 2007-2024 Tanzil Project, CC BY 3.0, https://tanzil.net
+   (copie exacte, aucune modification permise). Traduction : Muhammad Hamidullah, version diffusée par Tanzil. */
+const VERSES = {
+"1:1": ["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux"],
+"1:2": ["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","Louange à Allah, Seigneur de l'univers"],
+"1:4": ["مَـٰلِكِ يَوْمِ ٱلدِّينِ","Maître du Jour de la rétribution"],
+"1:5": ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours"],
+"1:6": ["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","Guide-nous dans le droit chemin"],
+"1:7": ["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés"],
+"2:2": ["ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ","C'est le Livre au sujet duquel il n'y a aucun doute, c'est un guide pour les pieux"],
+"10:44": ["إِنَّ ٱللَّهَ لَا يَظْلِمُ ٱلنَّاسَ شَيْـًٔا وَلَـٰكِنَّ ٱلنَّاسَ أَنفُسَهُمْ يَظْلِمُونَ","En vérité, Allah n'est point injuste à l'égard des gens, mais ce sont les gens qui font du tort à eux-mêmes"],
+"10:63": ["ٱلَّذِينَ ءَامَنُوا۟ وَكَانُوا۟ يَتَّقُونَ","ceux qui croient et qui craignent [Allah]"],
+"12:2": ["إِنَّآ أَنزَلْنَـٰهُ قُرْءَٰنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ","Nous l'avons fait descendre, un Coran en [langue] arabe, afin que vous raisonniez"],
+"15:83": ["فَأَخَذَتْهُمُ ٱلصَّيْحَةُ مُصْبِحِينَ","Puis, au matin, le Cri les saisit"],
+"17:50": ["قُلْ كُونُوا۟ حِجَارَةً أَوْ حَدِيدًا","Dis: «Soyez pierre ou fer"],
+"20:11": ["فَلَمَّآ أَتَىٰهَا نُودِىَ يَـٰمُوسَىٰٓ","Puis, lorsqu'il y arriva, il fut interpellé: «Moïse"],
+"20:19": ["قَالَ أَلْقِهَا يَـٰمُوسَىٰ","[Allah lui] dit: «Jette-le, O Moïse»"],
+"21:107": ["وَمَآ أَرْسَلْنَـٰكَ إِلَّا رَحْمَةً لِّلْعَـٰلَمِينَ","Et Nous ne t'avons envoyé qu'en miséricorde pour l'univers"],
+"23:1": ["قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ","Bienheureux sont certes les croyants"],
+"23:10": ["أُو۟لَـٰٓئِكَ هُمُ ٱلْوَٰرِثُونَ","Ce sont eux les héritiers"],
+"23:94": ["رَبِّ فَلَا تَجْعَلْنِى فِى ٱلْقَوْمِ ٱلظَّـٰلِمِينَ","alors, Seigneur, ne me place pas parmi les gens injustes"],
+"25:28": ["يَـٰوَيْلَتَىٰ لَيْتَنِى لَمْ أَتَّخِذْ فُلَانًا خَلِيلًا","Malheur à moi! Hélas! Si seulement je n'avais pas pris «un tel» pour ami"],
+"26:33": ["وَنَزَعَ يَدَهُۥ فَإِذَا هِىَ بَيْضَآءُ لِلنَّـٰظِرِينَ","Et il tira sa main et voilà qu'elle était blanche (étincelante) à ceux qui regardaient"],
+"26:65": ["وَأَنجَيْنَا مُوسَىٰ وَمَن مَّعَهُۥٓ أَجْمَعِينَ","Et Nous sauvâmes Moïse et tous ceux qui étaient avec lui"],
+"26:89": ["إِلَّا مَنْ أَتَى ٱللَّهَ بِقَلْبٍ سَلِيمٍ","sauf celui qui vient à Allah avec un cœur sain»"],
+"26:105": ["كَذَّبَتْ قَوْمُ نُوحٍ ٱلْمُرْسَلِينَ","Le peuple de Noé traita de menteurs les Messagers"],
+"26:107": ["إِنِّى لَكُمْ رَسُولٌ أَمِينٌ","Je suis pour vous un messager digne de confiance"],
+"26:108": ["فَٱتَّقُوا۟ ٱللَّهَ وَأَطِيعُونِ","Craignez Allah donc et obéissez-moi"],
+"26:109": ["وَمَآ أَسْـَٔلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِىَ إِلَّا عَلَىٰ رَبِّ ٱلْعَـٰلَمِينَ","Et je ne vous demande pas de salaire pour cela; mon salaire n'incombe qu'au Seigneur de l'univers"],
+"26:135": ["إِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ عَظِيمٍ","Je crains pour vous le châtiment d'un Jour terrible»"],
+"36:61": ["وَأَنِ ٱعْبُدُونِى ۚ هَـٰذَا صِرَٰطٌ مُّسْتَقِيمٌ","et [ne vous ai-Je pas engagés] à M'adorer? Voilà un chemin bien droit"],
+"37:27": ["وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍ يَتَسَآءَلُونَ","et les uns se tourneront vers les autres s'interrogeant mutuellement"],
+"37:37": ["بَلْ جَآءَ بِٱلْحَقِّ وَصَدَّقَ ٱلْمُرْسَلِينَ","Il est plutôt venu avec la Vérité et il a confirmé les messagers (précédents)"],
+"37:81": ["إِنَّهُۥ مِنْ عِبَادِنَا ٱلْمُؤْمِنِينَ","Il était, certes, un de Nos serviteurs croyants"],
+"37:84": ["إِذْ جَآءَ رَبَّهُۥ بِقَلْبٍ سَلِيمٍ","Quand il vint à son Seigneur avec un cœur sain"],
+"44:4": ["فِيهَا يُفْرَقُ كُلُّ أَمْرٍ حَكِيمٍ","durant laquelle est décidé tout ordre sage"],
+"44:6": ["رَحْمَةً مِّن رَّبِّكَ ۚ إِنَّهُۥ هُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ","à titre de miséricorde de la part de ton Seigneur, car c'est Lui l'Audient, l'Omniscient"],
+"53:24": ["أَمْ لِلْإِنسَـٰنِ مَا تَمَنَّىٰ","Ou bien l'homme aura-t-il tout ce qu'il désire"],
+"53:35": ["أَعِندَهُۥ عِلْمُ ٱلْغَيْبِ فَهُوَ يَرَىٰٓ","Détient-il la science de l'Inconnaissable en sorte qu'il voit"],
+"53:58": ["لَيْسَ لَهَا مِن دُونِ ٱللَّهِ كَاشِفَةٌ","Rien d'autre en dehors d'Allah ne peut la dévoiler"],
+"54:10": ["فَدَعَا رَبَّهُۥٓ أَنِّى مَغْلُوبٌ فَٱنتَصِرْ","Il invoqua donc son Seigneur: «Moi, je suis vaincu. Fais triompher (Ta cause)»"],
+"54:15": ["وَلَقَد تَّرَكْنَـٰهَآ ءَايَةً فَهَلْ مِن مُّدَّكِرٍ","Et Nous la laissâmes, comme un signe [d'avertissement]. Y a-t-il quelqu'un pour réfléchir"],
+"54:49": ["إِنَّا كُلَّ شَىْءٍ خَلَقْنَـٰهُ بِقَدَرٍ","Nous avons créé toute chose avec mesure"],
+"55:3": ["خَلَقَ ٱلْإِنسَـٰنَ","Il a créé l'homme"],
+"55:20": ["بَيْنَهُمَا بَرْزَخٌ لَّا يَبْغِيَانِ","il y a entre elles une barrière qu'elles ne dépassent pas"],
+"55:26": ["كُلُّ مَنْ عَلَيْهَا فَانٍ","Tout ce qui est sur elle [la terre] doit disparaître"],
+"56:45": ["إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُتْرَفِينَ","Ils vivaient auparavant dans le luxe"],
+"68:34": ["إِنَّ لِلْمُتَّقِينَ عِندَ رَبِّهِمْ جَنَّـٰتِ ٱلنَّعِيمِ","Les pieux auront auprès de leur Seigneur les Jardins du délice"],
+"69:52": ["فَسَبِّحْ بِٱسْمِ رَبِّكَ ٱلْعَظِيمِ","Glorifie donc le nom de ton Seigneur, le Très Grand"],
+"71:17": ["وَٱللَّهُ أَنۢبَتَكُم مِّنَ ٱلْأَرْضِ نَبَاتًا","Et c'est Allah qui, de la terre, vous a fait croître comme des plantes"],
+"71:19": ["وَٱللَّهُ جَعَلَ لَكُمُ ٱلْأَرْضَ بِسَاطًا","Et c'est Allah qui vous a fait de la terre un tapis"],
+"75:18": ["فَإِذَا قَرَأْنَـٰهُ فَٱتَّبِعْ قُرْءَانَهُۥ","Quand donc Nous le récitons, suis sa récitation"],
+"76:3": ["إِنَّا هَدَيْنَـٰهُ ٱلسَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا","Nous l'avons guidé dans le chemin, - qu'il soit reconnaissant ou ingrat"],
+"79:30": ["وَٱلْأَرْضَ بَعْدَ ذَٰلِكَ دَحَىٰهَآ","Et quant à la terre, après cela, Il l'a étendue"],
+"80:12": ["فَمَن شَآءَ ذَكَرَهُۥ","quiconque veut, donc, s'en rappelle"],
+"80:20": ["ثُمَّ ٱلسَّبِيلَ يَسَّرَهُۥ","puis Il lui facilite le chemin"],
+"81:14": ["عَلِمَتْ نَفْسٌ مَّآ أَحْضَرَتْ","chaque âme saura ce qu'elle a présenté"],
+"81:27": ["إِنْ هُوَ إِلَّا ذِكْرٌ لِّلْعَـٰلَمِينَ","Ceci n'est qu'un rappel pour l'univers"],
+"81:28": ["لِمَن شَآءَ مِنكُمْ أَن يَسْتَقِيمَ","pour celui d'entre vous qui veut suivre le chemin droit"],
+"82:6": ["يَـٰٓأَيُّهَا ٱلْإِنسَـٰنُ مَا غَرَّكَ بِرَبِّكَ ٱلْكَرِيمِ","O homme! Qu'est-ce qui t'a trompé au sujet de ton Seigneur, le Noble"],
+"82:12": ["يَعْلَمُونَ مَا تَفْعَلُونَ","qui savent ce que vous faites"],
+"83:6": ["يَوْمَ يَقُومُ ٱلنَّاسُ لِرَبِّ ٱلْعَـٰلَمِينَ","le jour où les gens se tiendront debout devant le Seigneur de l'Univers"],
+"84:9": ["وَيَنقَلِبُ إِلَىٰٓ أَهْلِهِۦ مَسْرُورًا","et retournera réjoui auprès de sa famille"],
+"84:13": ["إِنَّهُۥ كَانَ فِىٓ أَهْلِهِۦ مَسْرُورًا","Car il était tout joyeux parmi les siens"],
+"84:14": ["إِنَّهُۥ ظَنَّ أَن لَّن يَحُورَ","et il pensait que jamais il ne ressusciterait"],
+"85:16": ["فَعَّالٌ لِّمَا يُرِيدُ","Il réalise parfaitement tout ce qu'Il veut"],
+"85:19": ["بَلِ ٱلَّذِينَ كَفَرُوا۟ فِى تَكْذِيبٍ","Mais ceux qui ne croient pas persistent à démentir"],
+"85:21": ["بَلْ هُوَ قُرْءَانٌ مَّجِيدٌ","Mais c'est plutôt un Coran glorifié"],
+"87:14": ["قَدْ أَفْلَحَ مَن تَزَكَّىٰ","Réussit, certes, celui qui se purifie"],
+"87:17": ["وَٱلْـَٔاخِرَةُ خَيْرٌ وَأَبْقَىٰٓ","alors que l'au-delà est meilleur et plus durable"],
+"88:18": ["وَإِلَى ٱلسَّمَآءِ كَيْفَ رُفِعَتْ","et le ciel comment il est élevé"],
+"89:29": ["فَٱدْخُلِى فِى عِبَـٰدِى","entre donc parmi Mes serviteurs"],
+"89:30": ["وَٱدْخُلِى جَنَّتِى","et entre dans Mon Paradis»"],
+"92:16": ["ٱلَّذِى كَذَّبَ وَتَوَلَّىٰ","qui dément et tourne le dos"],
+"92:18": ["ٱلَّذِى يُؤْتِى مَالَهُۥ يَتَزَكَّىٰ","qui donne ses biens pour se purifier"],
+"93:2": ["وَٱلَّيْلِ إِذَا سَجَىٰ","Et par la nuit quand elle couvre tout"],
+"93:7": ["وَوَجَدَكَ ضَآلًّا فَهَدَىٰ","Ne t'a-t-Il pas trouvé égaré? Alors Il t'a guidé"],
+"94:6": ["إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا","A côté de la difficulté est, certes, une facilité"],
+"96:8": ["إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ","Mais, c'est vers ton Seigneur qu'est le retour"],
+"96:11": ["أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ","Vois-tu s'il est sur la bonne voie"],
+"96:14": ["أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ","Ne sait-il pas que vraiment Allah voit"],
+"97:1": ["إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ","Nous l'avons certes, fait descendre (le Coran) pendant la nuit d'Al-Qadr"],
+"97:3": ["لَيْلَةُ ٱلْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ","La nuit d'Al-Qadr est meilleure que mille mois"],
+"99:2": ["وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا","et que la terre fera sortir ses fardeaux"],
+"99:7": ["فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ","Quiconque fait un bien fût-ce du poids d'un atome, le verra"],
+"100:7": ["وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌ","et pourtant, il est certes, témoin de cela"],
+"100:10": ["وَحُصِّلَ مَا فِى ٱلصُّدُورِ","et que sera dévoilé ce qui est dans les poitrines"],
+"101:11": ["نَارٌ حَامِيَةٌۢ","C'est un Feu ardent"],
+"102:5": ["كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ","Sûrement! Si vous saviez de science certaine"],
+"102:8": ["ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ","Puis, assurément, vous serez interrogés, ce jour-là, sur les délices"],
+"105:3": ["وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ","et envoyé sur eux des oiseaux par volées"],
+"109:1": ["قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ","Dis: «O vous les infidèles"],
+"109:2": ["لَآ أَعْبُدُ مَا تَعْبُدُونَ","Je n'adore pas ce que vous adorez"],
+"110:1": ["إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ","Lorsque vient le secours d'Allah ainsi que la victoire"],
+"112:3": ["لَمْ يَلِدْ وَلَمْ يُولَدْ","Il n'a jamais engendré, n'a pas été engendré non plus"],
+"114:3": ["إِلَـٰهِ ٱلنَّاسِ","Dieu des hommes"]
+};
+/* FREQ : [mot, nombre d'emplois dans le Coran], d'après le Quranic Arabic Corpus (corpus.quran.com, listes « lemmas » et « verbs »).
+   Les emplois d'un même mot que le Corpus sépare (ما, لا, إِنْ, إِلّا, مَنْ, يَوْمٌ) sont additionnés, d'après ses 100 premières lignes.
+   Les noms propres (Allah 2699, Moïse 136) sont laissés de côté. */
+const FREQ = [["min",3226],["ma",2141],["fi",1701],["la",1691],["inna",1682],["qala",1618],["ala",1445],["alladhi",1442],["kana",1358],["rabb",975],["man",790],["ila",742],["in",692],["illa",660],["an",578],["amana",537],["dhalika",520],["an_prep",465],["ard",461],["qad",406],["idha",405],["yawm",405],["qawm",383],["aya",382],["alima",382],["anna",362],["kull",358],["lam",353],["jaala",340],["thumma",338],["rasul",332],["adhab",322],["hadha",317],["sama",310],["nafs",295],["kafara",289],["shay",283],["aw",280],["jaa",278],["amila",276],["aata",271],["raa",271],["ata",264],["kitab",260],["bayna",243],["haqq",242],["nas",241],["idh",239],["shaa",236],["ulaika",204],["qabl",197],["mumin",195],["law",184],["khalaqa",184],["anzala",183],["sabil",176],["kadhdhaba",176],["daa",170],["amr",166],["ittaqa",166],["inda",160],["maa",159],["bad",157],["lamma",156],["ayyuha",153],["khayr",148],["ilah",147],["nar",145],["hada",144],["ghayr",144],["arada",139],["am",137],["ittabaa",136],["dun",135],["akhir",133],["bada",133],["qalb",132],["abd",131],["arsala",130],["ahl",127],["akhadha",127],["ittakhadha",124],["laalla",123],["bal",122],["abada",122],["yad",120],["kafir",119],["rahma",114],["rahim",112],["zalama",110],["saala",106],["wajada",106],["ajr",105],["zalim",105],["ilm",105],["azim",104],["lan",104],["alim",101],["akhraja",99],["janna",96]];
+/* { id, cat, ar, pl, fr, note, at: [verset, rang du mot] } ; verbes : pa, pr, imp, msd, prep. cat "mot" = petit mot, sans pluriel. */
+const FATIHA = [
+  { id:"ism", cat:"nom", ar:"اِسْمٌ", pl:"أَسْماءٌ", fr:"nom", at:["1:1",0], note:"بِسْمِ = بِـ (avec, par) + اِسْم (nom)." },
+  { id:"rahman", cat:"nom", ar:"الرَّحْمٰنُ", pl:"", fr:"le Tout Miséricordieux", at:["1:1",2], note:"Nom réservé à Allah : il n'a pas de pluriel." },
+  { id:"rahim", cat:"nom", ar:"رَحيمٌ", pl:"رُحَماءُ", fr:"très miséricordieux", at:["1:1",3], note:"Même racine que الرَّحْمٰنُ : la miséricorde." },
+  { id:"hamd", cat:"nom", ar:"حَمْدٌ", pl:"", fr:"louange", at:["1:2",0], note:"Tu connais déjà الْحَمْدُ لِلّهِ : c'est le début de ce verset." },
+  { id:"li", cat:"mot", ar:"لِـ", fr:"à, pour", at:["1:2",1], note:"Se colle au mot suivant : لِـ + اللّهُ devient لِلّهِ." },
+  { id:"rabb", cat:"nom", ar:"رَبٌّ", pl:"أَرْبابٌ", fr:"Seigneur", at:["1:2",2] },
+  { id:"alam", cat:"nom", ar:"عالَمٌ", pl:"عالَمونَ، عَوالِمُ", fr:"monde", at:["1:2",3], note:"Au pluriel dans ce verset : « les mondes ». Hamidullah traduit par « l'univers »." },
+  { id:"malik", cat:"nom", ar:"مالِكٌ", pl:"مالِكونَ، مُلّاكٌ", fr:"maître, possesseur", at:["1:4",0] },
+  { id:"yawm", cat:"nom", ar:"يَوْمٌ", pl:"أَيّامٌ", fr:"jour", at:["1:4",1], note:"Le même mot que dans الْيَوْمَ (aujourd'hui)." },
+  { id:"din", cat:"nom", ar:"دينٌ", pl:"أَدْيانٌ", fr:"rétribution (ici) ; ailleurs, religion", at:["1:4",2], note:"Le sens dépend du verset : يَوْمُ الدِّينِ est le Jour de la rétribution." },
+  { id:"iyyaka", cat:"mot", ar:"إِيّاكَ", fr:"c'est toi que…", at:["1:5",0], note:"Placé avant le verbe, il insiste : toi, et personne d'autre." },
+  { id:"abada", cat:"verbe", pa:"عَبَدَ", pr:"يَعْبُدُ", imp:"اُعْبُدْ", msd:"عِبادَةٌ", prep:"", fr:"adorer", at:["1:5",1], note:"نَعْبُدُ : nous adorons. Le نَـ du début veut dire « nous »." },
+  { id:"istaana", cat:"verbe", pa:"اِسْتَعانَ", pr:"يَسْتَعينُ", imp:"اِسْتَعِنْ", msd:"اِسْتِعانَةٌ", prep:"بِـ", fr:"demander l'aide (de)", at:["1:5",3], note:"نَسْتَعينُ : nous demandons l'aide. Ce verbe s'emploie aussi sans بِـ, comme ici avec إِيّاكَ." },
+  { id:"hada", cat:"verbe", pa:"هَدى", pr:"يَهْدي", imp:"اِهْدِ", msd:"هِدايَةٌ، هُدًى", prep:"", fr:"guider", at:["1:6",0], note:"اِهْدِنا = اِهْدِ (guide) + ـنا (nous)." },
+  { id:"sirat", cat:"nom", ar:"صِراطٌ", pl:"صُرُطٌ", fr:"chemin", at:["1:6",1] },
+  { id:"mustaqim", cat:"nom", ar:"مُسْتَقيمٌ", pl:"مُسْتَقيمونَ", fr:"droit", at:["1:6",2], note:"Adjectif : il suit le nom et s'accorde avec lui." },
+  { id:"alladhi", cat:"mot", ar:"الَّذي / الَّذينَ", fr:"celui qui / ceux qui", at:["1:7",1], note:"Le verset emploie le pluriel." },
+  { id:"anama", cat:"verbe", pa:"أَنْعَمَ", pr:"يُنْعِمُ", imp:"أَنْعِمْ", msd:"إِنْعامٌ", prep:"عَلى", fr:"combler de bienfaits", at:["1:7",2], note:"أَنْعَمْتَ : Tu as comblé de bienfaits. Le ـتَ de la fin veut dire « tu »." },
+  { id:"ala", cat:"mot", ar:"عَلى", fr:"sur", at:["1:7",3], note:"عَلَيْهِمْ = عَلى (sur) + هُمْ (eux)." },
+  { id:"ghayr", cat:"mot", ar:"غَيْرُ", fr:"autre que, non", at:["1:7",4] },
+  { id:"maghdub", cat:"nom", ar:"مَغْضوبٌ عَلَيْهِ", pl:"مَغْضوبٌ عَلَيْهِمْ", fr:"qui a encouru la colère", at:["1:7",5], note:"Le pluriel se voit dans عَلَيْهِمْ (sur eux)." },
+  { id:"dall", cat:"nom", ar:"ضالٌّ", pl:"ضالّونَ، ضُلّالٌ", fr:"égaré", at:["1:7",8] }
+];
+const QWORDS = [
+...FATIHA,
+  { id:"min", cat:"mot", ar:"مِنْ", fr:"de, parmi", at:["71:17",2], note:"Devant الـ on dit مِنَ : مِنَ الْأَرْضِ." },
+  { id:"ma", cat:"mot", ar:"ما", fr:"ce que ; ne… pas", at:["109:2",2], note:"Deux emplois : « ce que » (comme ici) ou la négation. Le contexte décide." },
+  { id:"fi", cat:"mot", ar:"في", fr:"dans", at:["100:10",2] },
+  { id:"la", cat:"mot", ar:"لا", fr:"non, ne… pas", at:["109:2",0], note:"Sert à nier (il ne fait pas) ou à interdire (ne fais pas)." },
+  { id:"inna", cat:"mot", ar:"إِنَّ", fr:"certes, vraiment", at:["94:6",0], note:"Placé en tête, il affirme avec force. Le nom qui suit se termine en -a." },
+  { id:"qala", cat:"verbe", pa:"قالَ", pr:"يَقولُ", imp:"قُلْ", msd:"قَوْلٌ", prep:"", fr:"dire", at:["20:19",0], note:"L'impératif قُلْ (dis) ouvre plusieurs sourates." },
+  { id:"kana", cat:"verbe", pa:"كانَ", pr:"يَكونُ", imp:"كُنْ", msd:"كَوْنٌ", prep:"", fr:"être", at:["84:13",1] },
+  { id:"man", cat:"mot", ar:"مَنْ", fr:"celui qui, quiconque", at:["87:14",2], note:"À ne pas confondre avec مِنْ (de)." },
+  { id:"ila", cat:"mot", ar:"إِلى", fr:"vers, à", at:["96:8",1] },
+  { id:"in", cat:"mot", ar:"إِنْ", fr:"si (c'est possible)", at:["96:11",1], note:"Sans chadda : إِنْ (si). Avec chadda : إِنَّ (certes)." },
+  { id:"an", cat:"mot", ar:"أَنْ", fr:"que, de (devant un verbe)", at:["81:28",3], note:"Le verbe qui suit se termine en -a : أَنْ يَسْتَقيمَ." },
+  { id:"illa", cat:"mot", ar:"إِلّا", fr:"sauf, excepté", at:["81:27",2], note:"Après une négation, il veut dire « ne… que »." },
+  { id:"amana", cat:"verbe", pa:"آمَنَ", pr:"يُؤْمِنُ", imp:"آمِنْ", msd:"إيمانٌ", prep:"بِـ", fr:"croire (en)", at:["10:63",1], note:"الَّذينَ آمَنوا : ceux qui ont cru." },
+  { id:"dhalika", cat:"mot", ar:"ذٰلِكَ", fr:"cela, ce…-là", at:["100:7",2], note:"Pour ce qui est loin. Au pluriel, pour des personnes : أُولٰئِكَ." },
+  { id:"an_prep", cat:"mot", ar:"عَنْ", fr:"au sujet de, loin de", at:["102:8",3] },
+  { id:"ard", cat:"nom", ar:"أَرْضٌ", pl:"أَراضٍ", fr:"terre", at:["99:2",1], note:"Féminin en arabe. Le Coran l'emploie seulement au singulier." },
+  { id:"qad", cat:"mot", ar:"قَدْ", fr:"certes, déjà", at:["23:1",0], note:"Devant un verbe au passé, il confirme que c'est fait." },
+  { id:"idha", cat:"mot", ar:"إِذا", fr:"quand (en général ou au futur)", at:["93:2",1] },
+  { id:"qawm", cat:"nom", ar:"قَوْمٌ", pl:"أَقْوامٌ", fr:"peuple, gens", at:["26:105",1] },
+  { id:"aya", cat:"nom", ar:"آيَةٌ", pl:"آياتٌ", fr:"signe ; verset", at:["54:15",2] },
+  { id:"alima", cat:"verbe", pa:"عَلِمَ", pr:"يَعْلَمُ", imp:"اِعْلَمْ", msd:"عِلْمٌ", prep:"", fr:"savoir", at:["82:12",0] },
+  { id:"anna", cat:"mot", ar:"أَنَّ", fr:"que (devant un nom)", at:["96:14",2], note:"بِأَنَّ = بِـ + أَنَّ. Le nom qui suit se termine en -a." },
+  { id:"kull", cat:"mot", ar:"كُلُّ", fr:"tout, chaque", at:["55:26",0] },
+  { id:"lam", cat:"mot", ar:"لَمْ", fr:"ne… pas (au passé)", at:["112:3",0], note:"Suivi du présent, il nie le passé : لَمْ يَلِدْ." },
+  { id:"jaala", cat:"verbe", pa:"جَعَلَ", pr:"يَجْعَلُ", imp:"اِجْعَلْ", msd:"جَعْلٌ", prep:"", fr:"faire, rendre", at:["71:19",1], note:"Faire de quelque chose autre chose, le rendre tel." },
+  { id:"thumma", cat:"mot", ar:"ثُمَّ", fr:"puis, ensuite", at:["80:20",0] },
+  { id:"rasul", cat:"nom", ar:"رَسولٌ", pl:"رُسُلٌ", fr:"messager", at:["26:107",2] },
+  { id:"adhab", cat:"nom", ar:"عَذابٌ", pl:"", fr:"châtiment", at:["26:135",3] },
+  { id:"hadha", cat:"mot", ar:"هٰذا", fr:"ceci, ce…-ci", at:["36:61",2], note:"Pour ce qui est proche. Au pluriel, pour des personnes : هٰؤُلاءِ." },
+  { id:"sama", cat:"nom", ar:"سَماءٌ", pl:"سَماواتٌ", fr:"ciel", at:["88:18",1] },
+  { id:"nafs", cat:"nom", ar:"نَفْسٌ", pl:"أَنْفُسٌ، نُفوسٌ", fr:"âme, soi-même", at:["81:14",1] },
+  { id:"kafara", cat:"verbe", pa:"كَفَرَ", pr:"يَكْفُرُ", imp:"اُكْفُرْ", msd:"كُفْرٌ", prep:"بِـ", fr:"ne pas croire, renier", at:["85:19",2], note:"الَّذينَ كَفَروا : ceux qui n'ont pas cru. C'est le contraire de آمَنَ." },
+  { id:"shay", cat:"nom", ar:"شَيْءٌ", pl:"أَشْياءُ", fr:"chose", at:["54:49",2] },
+  { id:"aw", cat:"mot", ar:"أَوْ", fr:"ou", at:["17:50",3] },
+  { id:"jaa", cat:"verbe", pa:"جاءَ", pr:"يَجيءُ", imp:"جِئْ", msd:"مَجيءٌ", prep:"", fr:"venir", at:["110:1",1] },
+  { id:"amila", cat:"verbe", pa:"عَمِلَ", pr:"يَعْمَلُ", imp:"اِعْمَلْ", msd:"عَمَلٌ", prep:"", fr:"faire, agir", at:["99:7",1] },
+  { id:"aata", cat:"verbe", pa:"آتى", pr:"يُؤْتي", imp:"آتِ", msd:"إيتاءٌ", prep:"", fr:"donner", at:["92:18",1], note:"Ne pas confondre avec أَتى (venir) : ici, la première lettre est آ." },
+  { id:"raa", cat:"verbe", pa:"رَأى", pr:"يَرى", imp:"رَ", msd:"رُؤْيَةٌ", prep:"", fr:"voir", at:["96:14",4], note:"L'impératif est très rare : pour dire « regarde », on emploie اُنْظُرْ." },
+  { id:"ata", cat:"verbe", pa:"أَتى", pr:"يَأْتي", imp:"اِئْتِ", msd:"إِتْيانٌ", prep:"", fr:"venir", at:["26:89",2], note:"أَتى بِـ : venir avec, donc apporter." },
+  { id:"kitab", cat:"nom", ar:"كِتابٌ", pl:"كُتُبٌ", fr:"livre, écrit", at:["2:2",1] },
+  { id:"bayna", cat:"mot", ar:"بَيْنَ", fr:"entre", at:["55:20",0], note:"بَيْنَهُما = بَيْنَ + هُما (eux deux, elles deux)." },
+  { id:"haqq", cat:"nom", ar:"حَقٌّ", pl:"حُقوقٌ", fr:"vérité ; droit", at:["37:37",2] },
+  { id:"nas", cat:"nom", ar:"ناسٌ", pl:"", fr:"gens, hommes", plTxt:"mot déjà au pluriel", at:["83:6",2], note:"Presque toujours avec الـ : النّاسُ. C'est le pluriel de إِنْسانٌ (être humain)." },
+  { id:"idh", cat:"mot", ar:"إِذْ", fr:"quand (dans le passé)", at:["37:84",0], note:"Rappelle un moment passé. إِذا parle surtout du futur ou du cas général." },
+  { id:"shaa", cat:"verbe", pa:"شاءَ", pr:"يَشاءُ", imp:"شَأْ", msd:"مَشيئَةٌ", prep:"", fr:"vouloir", at:["80:12",1], note:"Tu le connais dans إِنْ شاءَ اللّهُ (si Allah veut)." },
+  { id:"ulaika", cat:"mot", ar:"أُولٰئِكَ", fr:"ceux-là, celles-là", at:["23:10",0], note:"C'est le pluriel de ذٰلِكَ et de تِلْكَ. Le و écrit ne se prononce pas." },
+  { id:"qabl", cat:"mot", ar:"قَبْلَ", fr:"avant", at:["56:45",2], note:"Le contraire de بَعْدَ." },
+  { id:"mumin", cat:"nom", ar:"مُؤْمِنٌ", pl:"مُؤْمِنونَ", fr:"croyant", at:["37:81",3], note:"Vient de آمَنَ (croire)." },
+  { id:"law", cat:"mot", ar:"لَوْ", fr:"si (ce n'est pas le cas)", at:["102:5",1], note:"Pour une chose irréelle : « si vous saviez ». إِنْ est une condition possible." },
+  { id:"khalaqa", cat:"verbe", pa:"خَلَقَ", pr:"يَخْلُقُ", imp:"اُخْلُقْ", msd:"خَلْقٌ", prep:"", fr:"créer", at:["55:3",0] },
+  { id:"anzala", cat:"verbe", pa:"أَنْزَلَ", pr:"يُنْزِلُ", imp:"أَنْزِلْ", msd:"إِنْزالٌ", prep:"", fr:"faire descendre", at:["97:1",1], note:"Vient de نَزَلَ (descendre) : le أَ du début veut dire « faire »." },
+  { id:"sabil", cat:"nom", ar:"سَبيلٌ", pl:"سُبُلٌ", fr:"chemin, voie", at:["76:3",2], note:"Tu le connais dans في سَبيلِ اللّهِ (dans le chemin d'Allah)." },
+  { id:"kadhdhaba", cat:"verbe", pa:"كَذَّبَ", pr:"يُكَذِّبُ", imp:"كَذِّبْ", msd:"تَكْذيبٌ", prep:"بِـ", fr:"démentir, traiter de mensonge", at:["92:16",1] },
+  { id:"daa", cat:"verbe", pa:"دَعا", pr:"يَدْعو", imp:"اُدْعُ", msd:"دُعاءٌ", prep:"", fr:"appeler, invoquer", at:["54:10",0], note:"دُعاءٌ : l'invocation." },
+  { id:"amr", cat:"nom", ar:"أَمْرٌ", pl:"أَوامِرُ، أُمورٌ", fr:"ordre ; affaire", at:["44:4",3], note:"Deux pluriels selon le sens : أَوامِرُ (des ordres), أُمورٌ (des affaires)." },
+  { id:"ittaqa", cat:"verbe", pa:"اِتَّقى", pr:"يَتَّقي", imp:"اِتَّقِ", msd:"اِتِّقاءٌ", prep:"", fr:"craindre (Allah), se préserver", at:["26:108",0], note:"Même famille que تَقْوى (la piété)." },
+  { id:"inda", cat:"mot", ar:"عِنْدَ", fr:"auprès de, chez", at:["68:34",2] },
+  { id:"maa", cat:"mot", ar:"مَعَ", fr:"avec", at:["26:65",3], note:"مَعَهُ = مَعَ + ـهُ (lui)." },
+  { id:"bad", cat:"mot", ar:"بَعْضٌ", fr:"une partie, certains", at:["37:27",1], note:"Répété, il veut dire « les uns… les autres »." },
+  { id:"lamma", cat:"mot", ar:"لَمّا", fr:"lorsque (fait passé)", at:["20:11",0], note:"Suivi d'un verbe au passé." },
+  { id:"ayyuha", cat:"mot", ar:"أَيُّها", fr:"ô (pour appeler)", at:["82:6",0], note:"Le plus souvent avec يا : يا أَيُّها. Au féminin : أَيَّتُها." },
+  { id:"khayr", cat:"nom", ar:"خَيْرٌ", pl:"", fr:"bien ; meilleur", at:["97:3",2], note:"خَيْرٌ مِنْ : meilleur que." },
+  { id:"ilah", cat:"nom", ar:"إِلٰهٌ", pl:"آلِهَةٌ", fr:"dieu, divinité", at:["114:3",0], note:"Le mot de لا إِلٰهَ إِلّا اللّهُ." },
+  { id:"nar", cat:"nom", ar:"نارٌ", pl:"نيرانٌ", fr:"feu", at:["101:11",0], note:"Féminin en arabe. Avec الـ, النّارُ désigne souvent le Feu de l'Enfer." },
+  { id:"arada", cat:"verbe", pa:"أَرادَ", pr:"يُريدُ", imp:"أَرِدْ", msd:"إِرادَةٌ", prep:"", fr:"vouloir", at:["85:16",2] },
+  { id:"am", cat:"mot", ar:"أَمْ", fr:"ou bien (dans une question)", at:["53:24",0], note:"Dans une phrase simple, « ou » se dit أَوْ." },
+  { id:"ittabaa", cat:"verbe", pa:"اِتَّبَعَ", pr:"يَتَّبِعُ", imp:"اِتَّبِعْ", msd:"اِتِّباعٌ", prep:"", fr:"suivre", at:["75:18",2] },
+  { id:"dun", cat:"mot", ar:"دونَ", fr:"en dehors de, sans", at:["53:58",3], note:"Souvent avec مِنْ : مِنْ دونِ." },
+  { id:"akhir", cat:"nom", ar:"آخِرٌ", pl:"آخِرونَ، أَواخِرُ", fr:"dernier", at:["87:17",0], note:"Au féminin, الْآخِرَةُ désigne la vie dernière, l'au-delà." },
+  { id:"bada", cat:"mot", ar:"بَعْدَ", fr:"après", at:["79:30",1], note:"Le contraire de قَبْلَ." },
+  { id:"qalb", cat:"nom", ar:"قَلْبٌ", pl:"قُلوبٌ", fr:"cœur", at:["37:84",3] },
+  { id:"abd", cat:"nom", ar:"عَبْدٌ", pl:"عِبادٌ، عَبيدٌ", fr:"serviteur", at:["89:29",2], note:"Même famille que عَبَدَ (adorer)." },
+  { id:"arsala", cat:"verbe", pa:"أَرْسَلَ", pr:"يُرْسِلُ", imp:"أَرْسِلْ", msd:"إِرْسالٌ", prep:"", fr:"envoyer", at:["105:3",0], note:"Même famille que رَسولٌ (messager)." },
+  { id:"ahl", cat:"nom", ar:"أَهْلٌ", pl:"أَهْلونَ، أَهالٍ", fr:"famille, gens de", at:["84:9",2], note:"أَهْلُ الْكِتابِ : les gens du Livre." },
+  { id:"akhadha", cat:"verbe", pa:"أَخَذَ", pr:"يَأْخُذُ", imp:"خُذْ", msd:"أَخْذٌ", prep:"", fr:"prendre, saisir", at:["15:83",0] },
+  { id:"ittakhadha", cat:"verbe", pa:"اِتَّخَذَ", pr:"يَتَّخِذُ", imp:"اِتَّخِذْ", msd:"اِتِّخاذٌ", prep:"", fr:"prendre pour, adopter", at:["25:28",3], note:"Prendre quelqu'un pour ami, par exemple." },
+  { id:"laalla", cat:"mot", ar:"لَعَلَّ", fr:"peut-être ; afin que", at:["12:2",4], note:"لَعَلَّكُمْ = لَعَلَّ + كُمْ (vous)." },
+  { id:"bal", cat:"mot", ar:"بَلْ", fr:"mais plutôt, au contraire", at:["85:21",0], note:"Corrige ce qui vient d'être dit." },
+  { id:"yad", cat:"nom", ar:"يَدٌ", pl:"أَيْدٍ، أَيادٍ", fr:"main", at:["26:33",1], note:"Féminin en arabe." },
+  { id:"kafir", cat:"nom", ar:"كافِرٌ", pl:"كافِرونَ، كُفّارٌ", fr:"qui ne croit pas, mécréant", at:["109:1",2], note:"Vient de كَفَرَ (ne pas croire)." },
+  { id:"rahma", cat:"nom", ar:"رَحْمَةٌ", pl:"رَحَماتٌ", fr:"miséricorde", at:["21:107",3], note:"Même racine que الرَّحْمٰنُ et رَحيمٌ." },
+  { id:"zalama", cat:"verbe", pa:"ظَلَمَ", pr:"يَظْلِمُ", imp:"اِظْلِمْ", msd:"ظُلْمٌ", prep:"", fr:"être injuste, faire du tort", at:["10:44",3] },
+  { id:"saala", cat:"verbe", pa:"سَأَلَ", pr:"يَسْأَلُ", imp:"اِسْأَلْ", msd:"سُؤالٌ", prep:"", fr:"demander, interroger", at:["26:109",1], note:"سَأَلَ عَنْ : interroger au sujet de." },
+  { id:"wajada", cat:"verbe", pa:"وَجَدَ", pr:"يَجِدُ", imp:"جِدْ", msd:"وُجودٌ", prep:"", fr:"trouver", at:["93:7",0] },
+  { id:"ajr", cat:"nom", ar:"أَجْرٌ", pl:"أُجورٌ", fr:"salaire, récompense", at:["26:109",4] },
+  { id:"zalim", cat:"nom", ar:"ظالِمٌ", pl:"ظالِمونَ", fr:"injuste", at:["23:94",5], note:"Vient de ظَلَمَ (être injuste)." },
+  { id:"ilm", cat:"nom", ar:"عِلْمٌ", pl:"عُلومٌ", fr:"science, savoir", at:["53:35",1], note:"Vient de عَلِمَ (savoir)." },
+  { id:"azim", cat:"nom", ar:"عَظيمٌ", pl:"عُظَماءُ، عِظامٌ", fr:"immense, très grand", at:["69:52",3], note:"الْعَظيمُ est aussi un des noms d'Allah." },
+  { id:"lan", cat:"mot", ar:"لَنْ", fr:"ne… pas (au futur)", at:["84:14",3], note:"Suivi du présent terminé en -a, il nie le futur." },
+  { id:"alim", cat:"nom", ar:"عَليمٌ", pl:"عُلَماءُ", fr:"très savant, qui sait tout", at:["44:6",6], note:"الْعَليمُ (l'Omniscient) est un des noms d'Allah." },
+  { id:"akhraja", cat:"verbe", pa:"أَخْرَجَ", pr:"يُخْرِجُ", imp:"أَخْرِجْ", msd:"إِخْراجٌ", prep:"", fr:"faire sortir", at:["99:2",0], note:"Vient de خَرَجَ (sortir) : le أَ du début veut dire « faire »." },
+  { id:"janna", cat:"nom", ar:"جَنَّةٌ", pl:"جَنّاتٌ", fr:"jardin ; Paradis", at:["89:30",1], note:"Avec الـ, الْجَنَّةُ est le Paradis." }
+];
+const QBY = {};
+QWORDS.forEach(w => { w.key = "q|" + w.id; if (w.cat === "verbe") w.ar = w.pa + " / " + w.pr; QBY[w.id] = w; });
+const FNUM = Object.fromEntries(FREQ);
+/* Niveaux : du plus fréquent au moins fréquent, par paquets de 10. Un mot présent à deux endroits garde la même carte.
+   Nouveau niveau : ajouter ses mots à FREQ et QWORDS, puis ses bornes ici. */
+const fWords = (a, b) => FREQ.slice(a, b).map(([id]) => QBY[id]);
+const QLEVELS = [
+  ...[[0, 40], [40, 70], [70, 100]].map(([a, b], k) => ({ name: "Niveau " + (k + 1), sub: `mots ${a + 1} à ${b}`, words: fWords(a, b), from: a })),
+  { name: "Al-Fatiha", sub: "les mots de la sourate", words: FATIHA }
+];
+const LEVEL_OK = .8; // part de mots connus (arabe → français) pour proposer le niveau suivant
+/* Mots au sens proche en français : du français vers l'arabe, la carte dit lesquels ne sont pas attendus */
+const QNEAR = [["ata","jaa"],["jaala","amila"],["shaa","arada"],["sirat","sabil"],["inna","qad"],["idha","idh","lamma"],["in","law"],["aw","am"],["an","anna"],["man","alladhi"],
+  ["la","ma","lam","lan"],["ila","li"],["rahman","rahim"],["akhadha","ittakhadha"],["ghayr","dun","illa"],["rabb","malik","ilah"],["dhalika","hadha","ulaika"],["aata","anama"],["qawm","nas","ahl"],["ala","fi"],["kafara","kadhdhaba"]];
+const qNear = w => [...new Set(QNEAR.filter(g => g.includes(w.id)).flat())].filter(x => x !== w.id).map(x => QBY[x].pa || QBY[x].ar);
+const QCAT = { nom: ["Nom ou adjectif", "var(--c-nom)"], verbe: ["Verbe", "var(--c-verbe)"], mot: ["Petit mot", "var(--c-expr)"] };
+/* Un signe de pause (waqf) reste attaché au mot qui le précède */
+const qToks = ref => VERSES[ref][0].split(/\s+(?![\u06D6-\u06DC])/);
+/* Une note mêle français et arabe : chaque passage arabe est isolé pour garder le bon sens de lecture */
+const qNote = s => esc(s).replace(/[\u0600-\u06FF]+(?:،? [\u0600-\u06FF]+)*/g, m => arSpan(m));
+const qRef = ref => `<span class="hint">Sourate ${ref.split(":")[0]}, verset ${ref.split(":")[1]} · trad. Muhammad Hamidullah</span>`;
+const qVerse = ([ref, k]) => `<div class="q-ex"><div class="q-verse" lang="ar" dir="rtl">${qToks(ref).map((t, x) => x === k ? `<span class="q-hit">${esc(t)}</span>` : esc(t)).join(" ")}</div>
+  <div>« ${esc(VERSES[ref][1])} »</div>${qRef(ref)}</div>`;
+function qForms(w) {
+  if (w.cat === "verbe") return `<div class="forms q-forms"><span>passé</span>${arSpan(w.pa)}<span>présent</span>${arSpan(w.pr)}<span>impératif</span>${arSpan(w.imp)}<span>masdar</span>${arSpan(w.msd)}${w.prep ? `<span>préposition</span>${arSpan(w.prep)}` : ""}</div>`;
+  if (w.cat === "mot") return "";
+  return w.pl ? `<div class="forms"><span>pluriel (ج)</span>${arSpan(w.pl)}</div>` : `<div class="hint">${w.plTxt || "pas de pluriel usuel"}</div>`;
+}
+const qCount = w => FNUM[w.id] ? FNUM[w.id].toLocaleString("fr") + " fois" : "";
+const qDir = () => state.qDir || "ar2fr";
+const qPile = (w, dir = qDir()) => (state.piles[dir][w.key] || { s: "new" }).s;
+const qDue = dir => QWORDS.filter(w => { const s = sched(state.piles[dir][w.key]); return s && s.due <= today(); });
+const DIRS = { ar2fr: "arabe → français", fr2ar: "français → arabe" };
+
+let crun = null; // { dir, items, i, ok, ko, flipped, wrong, hist, due, end }
+function qStart(words, due) { crun = { dir: qDir(), items: shuffle(words), i: 0, ok: 0, ko: 0, flipped: false, wrong: [], hist: [], due: !!due }; renderCoran(); window.scrollTo(0, 0); }
+function qStartDue() {
+  if (!qDue(qDir()).length) state.qDir = qDir() === "ar2fr" ? "fr2ar" : "ar2fr";
+  qStart(qDue(qDir()).slice(0, DUE_MAX), true);
+}
+function qCard(good) {
+  const w = crun.items[crun.i], prev = state.piles[crun.dir][w.key];
+  crun.hist.push({ w, good, prev: prev ? Object.assign({}, prev) : null });
+  record(w, good, crun.dir); good ? crun.ok++ : (crun.ko++, crun.wrong.push(w));
+  crun.i++; crun.flipped = false; crun.end = crun.i >= crun.items.length;
+  renderCoran();
+}
+function qUndo() {
+  const h = crun.hist.pop(); if (!h) return;
+  if (h.prev) state.piles[crun.dir][h.w.key] = Object.assign({}, h.prev, { t: Date.now() }); else dropCard(crun.dir, h.w.key);
+  if (h.good) crun.ok--; else { crun.ko--; crun.wrong.pop(); }
+  crun.i--; crun.flipped = false; crun.end = false; save(); renderCoran();
+}
+function qQuit() { crun = null; renderCoran(); window.scrollTo(0, 0); }
+function qFlip() { crun.flipped = !crun.flipped; $("qFlash").classList.toggle("flipped", crun.flipped); $("qOk").disabled = $("qKo").disabled = !crun.flipped; }
+
+/* Paquets du niveau : 10 par 10 ; Al-Fatiha reste en un seul paquet */
+function qPacks(L) {
+  if (L.from === undefined) return [{ name: "Tous les mots", words: L.words }];
+  return Array.from({ length: L.words.length / 10 }, (_, k) => ({ name: `Mots ${L.from + k * 10 + 1} à ${L.from + k * 10 + 10}`, words: L.words.slice(k * 10, k * 10 + 10) }));
+}
+const qLevel = () => QLEVELS[state.qLvl] || QLEVELS[0];
+const qPack = () => { const ps = qPacks(qLevel()); return ps[state.qPk] || ps[0]; };
+const nOk = (ws, dir) => ws.filter(w => qPile(w, dir) === "ok").length;
+function coranHome() {
+  const dir = qDir(), due = { ar2fr: qDue("ar2fr").length, fr2ar: qDue("fr2ar").length }, dueN = due.ar2fr + due.fr2ar;
+  const L = qLevel(), li = QLEVELS.indexOf(L), packs = qPacks(L), pack = qPack(), n = { new: 0, ko: 0, ok: 0 };
+  pack.words.forEach(w => n[qPile(w)]++);
+  if (!n[state.qPile]) state.qPile = ["new", "ko", "ok"].find(p => n[p]);
+  const pool = n[state.qPile], known = nOk(L.words), next = QLEVELS[li + 1];
+  const ready = L.from !== undefined && next && next.from !== undefined && nOk(L.words, "ar2fr") >= L.words.length * LEVEL_OK;
+  return `<p class="lead">Les ${FREQ.length} mots les plus utilisés du Coran, du plus fréquent au moins fréquent, chacun avec un verset en exemple.</p>
+    ${dueN ? `<div class="due has"><div class="due-t">À réviser aujourd'hui : ${dueN} carte${dueN > 1 ? "s" : ""} du Coran</div><span class="hint">${Object.keys(DIRS).filter(d => due[d]).map(d => due[d] + " " + DIRS[d]).join(" · ")}</span><button class="btn" id="qDue">Réviser${dueN > DUE_MAX ? " par séries de " + DUE_MAX : " maintenant"}</button></div>` : ""}
+    <div class="seg q-lv" id="qLv" role="group" aria-label="Niveau">${QLEVELS.map((x, k) => `<button data-k="${k}" aria-pressed="${k === li}">${esc(x.name)}</button>`).join("")}</div>
+    <div class="seg" id="qDirSeg" role="group" aria-label="Sens"><button data-d="ar2fr" aria-pressed="${dir === "ar2fr"}">Arabe → Français</button><button data-d="fr2ar" aria-pressed="${dir === "fr2ar"}">Français → Arabe</button></div>
+    <div class="mastery"><div class="mastery-top"><span>${esc(L.name)} : ${esc(L.sub)}</span><span>${known} / ${L.words.length} connus</span></div><div class="bar"><i style="width:${known / L.words.length * 100}%"></i></div>
+      ${ready ? `<div class="row"><span>Tu connais bien ce niveau.</span><button class="btn small" id="qNextLv">Passer au ${next.name.toLowerCase()}</button></div>` : ""}</div>
+    ${packs.length > 1 ? `<div class="ctl"><label for="qSel">Paquet</label><select id="qSel">${packs.map((p, k) => `<option value="${k}" ${p.name === pack.name ? "selected" : ""}>${p.name} (${nOk(p.words)} / ${p.words.length} justes)</option>`).join("")}</select></div>` : ""}
+    <div class="piles">${["new", "ko", "ok"].map(p => `<button class="pile ${p}" aria-pressed="${state.qPile === p}" data-qp="${p}" ${n[p] ? "" : "disabled"}><div class="pile-n"><b>${n[p]}</b>${p === "new" ? "" : mark(p)}</div><span>${PILES[p]}</span></button>`).join("")}</div>
+    <button class="btn" id="qGo">Étudier ${pool} carte${pool > 1 ? "s" : ""}</button>
+    <div class="list"><div class="list-head"><h4>Les mots du paquet</h4></div>${pack.words.map(w => { const p = qPile(w), c = qCount(w); return `<div class="li q-li" style="--cat:${QCAT[w.cat][1]}"><span class="q-m">${p === "new" ? "" : mark(p)}</span><span class="fr">${esc(w.fr)}${c ? `<small>${c}</small>` : ""}</span>${arSpan(w.ar)}</div>`; }).join("")}</div>
+    <details class="xfer" id="qSrc"><summary>D'où viennent les textes ?</summary>
+    <p class="hint"><b>Versets</b> : copie exacte du texte de <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a> (écriture othmanienne, version 1.1).</p>
+    <p class="hint"><b>Traduction des versets</b> : Muhammad Hamidullah, version diffusée par Tanzil. Elle est toujours entre guillemets, sans changement.</p>
+    <p class="hint"><b>Nombre de fois</b> : comptage du <a href="https://corpus.quran.com/lemmas.jsp" target="_blank" rel="noopener">Quranic Arabic Corpus</a>, toutes les formes du mot réunies. Quelques emplois rares y sont comptés à part, donc l'ordre exact peut varier un peu. Les noms propres, comme Allah (2 699 fois), les petits mots collés au suivant (${arSpan("وَ، فَـ، بِـ، لِـ")}) et les pronoms n'en font pas partie.</p>
+    <p class="hint"><b>Sens des mots, pluriels, verbes et notes</b> : explications de l'app pour apprendre la langue. Ce n'est pas un commentaire religieux (tafsir) : pour le sens profond, demande à ton professeur.</p></details>`;
+}
+function coranCard() {
+  const { items, i, dir } = crun, w = items[i], cur = state.piles[dir][w.key], kind = `<span class="kind">${QCAT[w.cat][0]}</span>`, tap = `<span class="hint">Touche la carte pour voir la réponse</span>`;
+  const near = qNear(w), count = qCount(w) ? `<span class="hint">${qCount(w)} dans le Coran</span>` : "";
+  const note = w.note ? `<div class="hint">${qNote(w.note)}</div>` : "";
+  const front = dir === "ar2fr" ? `<div class="big-ar" lang="ar">${esc(w.ar)}</div>${count}`
+    : `<div class="big-fr">${esc(w.fr)}</div>${near.length ? `<div class="hint">Un autre mot que ${near.map(x => arSpan(x)).join(", ")}</div>` : ""}<div class="q-ex"><div>« ${esc(VERSES[w.at[0]][1])} »</div>${qRef(w.at[0])}</div>`;
+  const back = dir === "ar2fr" ? `<div class="big-fr">${esc(w.fr)}</div>${w.cat === "verbe" ? "" : `<div class="sub-ar" lang="ar">${esc(w.ar)}</div>`}`
+    : `<div class="big-ar" lang="ar">${esc(w.ar)}</div><div>${esc(w.fr)}</div>`;
+  return `<div class="ptop"><button class="btn ghost small q-quit" id="qQuit">${ic("x")}Quitter</button><div class="bar pbar"><i style="width:${Math.round(i / items.length * 100)}%"></i></div><span class="hint">${i + 1}/${items.length}</span></div>
+    <div class="flash-wrap"><span class="swipe-tag l" id="tagL">${ic("x")}À revoir</span><span class="swipe-tag r" id="tagR">${ic("check")}Je savais</span>
+    <button class="flash q-flash" id="qFlash" style="--cat:${QCAT[w.cat][1]}" aria-label="Retourner la carte"><div class="flash-inner">
+      <div class="face front">${kind}${front}${tap}</div>
+      <div class="face back">${kind}${back}${qForms(w)}${note}${qVerse(w.at)}</div></div></button></div>
+    <div class="answer"><button class="btn ghost" id="qKo" disabled><span class="lab">${mark("ko")}À revoir</span><small>${inDays(nextSched(cur, false).due)}</small></button><button class="btn ghost" id="qOk" disabled><span class="lab">${mark("ok")}Je savais</span><small>${inDays(nextSched(cur, true).due)}</small></button></div>
+    <div class="row"><button class="btn ghost small" id="qUndo" ${crun.hist.length ? "" : "disabled"}>${ic("undo")}Carte précédente</button></div>`;
+}
+function coranEnd() {
+  const k = crun.wrong.length, left = crun.due ? qDue("ar2fr").length + qDue("fr2ar").length : 0;
+  return `<div class="result"><div class="eyebrow">${crun.due ? "Révision du jour" : "Série terminée"} · ${DIRS[crun.dir]}</div><div class="score">${crun.ok}/${crun.items.length}</div><div>${crun.ok} juste${crun.ok > 1 ? "s" : ""}, ${crun.ko} à revoir. Chaque mot reviendra au bon moment.</div>
+    <div class="row">${left ? `<button class="btn" id="qDue">Continuer les révisions</button>` : ""}${k ? `<button class="btn" id="qRedo">Revoir ${k > 1 ? `mes ${k} erreurs` : "mon erreur"}</button>` : ""}<button class="btn ghost" id="qQuit">Retour aux paquets</button><button class="btn ghost" id="qUndo">${ic("undo")}Annuler la dernière carte</button></div></div>`;
+}
+function renderCoran() {
+  const st = $("coranStage"), on = (id, f) => { const b = $(id); if (b) b.onclick = f; };
+  document.body.classList.toggle("in-run", tab === "coran" && !!crun || tab === "parcours" && !!run);
+  st.innerHTML = !crun ? coranHome() : crun.end ? coranEnd() : coranCard();
+  on("qQuit", qQuit); on("qUndo", qUndo); on("qKo", () => qCard(false)); on("qOk", () => qCard(true));
+  on("qDue", qStartDue); on("qRedo", () => qStart(crun.wrong, crun.due));
+  on("qGo", () => qStart(qPack().words.filter(w => qPile(w) === state.qPile)));
+  const set = o => { Object.assign(state, { qPile: null }, o); lsSave(); renderCoran(); };
+  on("qNextLv", () => set({ qLvl: QLEVELS.indexOf(qLevel()) + 1, qPk: 0 }));
+  if ($("qSel")) $("qSel").onchange = e => set({ qPk: +e.target.value });
+  st.querySelectorAll("#qLv button").forEach(b => b.onclick = () => set({ qLvl: +b.dataset.k, qPk: 0 }));
+  st.querySelectorAll("#qDirSeg button").forEach(b => b.onclick = () => set({ qDir: b.dataset.d }));
+  st.querySelectorAll("[data-qp]").forEach(b => b.onclick = () => { state.qPile = b.dataset.qp; lsSave(); renderCoran(); });
+  if ($("qFlash")) bindSwipe($("qFlash"), { flipped: () => crun.flipped, answer: qCard, flip: qFlip });
+}
+document.addEventListener("keydown", e => {
+  if (tab !== "coran" || !crun || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Escape") { qQuit(); return; }
+  if (e.key === "Backspace") { e.preventDefault(); qUndo(); return; }
+  if (crun.end) return;
+  if (e.key === " " || e.key === "Enter") { if (e.target.closest("#qQuit, #qUndo, #qOk, #qKo")) return; e.preventDefault(); qFlip(); }
+  else if (crun.flipped && e.key === "ArrowRight") qCard(true); else if (crun.flipped && e.key === "ArrowLeft") qCard(false);
+});
+
 /* ===================== Rendu ===================== */
+function renderHead() {
+  const q = tab === "coran";
+  $("hEye").textContent = q ? "Arabe du Coran" : "Centre Al Isbaah · Niveau 1";
+  $("hTitle").innerHTML = q ? "Vocabulaire du Coran " + arSpan("مُفْرَداتُ الْقُرْآنِ") : "Vocabulaire des leçons " + arSpan("الْكَلِماتُ الْجَديدَةُ");
+  $("hLead").textContent = q ? "" : "Les mots, contraires, verbes et expressions de tes leçons. Révise avec les fiches, les flashcards, le quiz ou le parcours par niveaux.";
+}
 function renderAll() {
+  renderHead();
   renderChips();
   if (tab === "fiches") renderSheet();
   if (tab === "cartes") { renderControls(); renderStage(); renderPileLists(); }
   if (tab === "quiz") renderQuiz(); else document.body.classList.remove("in-quiz");
   document.body.classList.toggle("in-series", !!session && tab === "cartes");
-  $("lessonCtl").hidden = tab === "parcours";
+  $("lessonCtl").hidden = tab === "parcours" || tab === "coran";
   document.body.classList.toggle("in-run", !!run && tab === "parcours");
   if (tab === "parcours" && !run) renderPath();
+  if (tab === "coran") renderCoran();
 }
 renderAll();
 initStore();
@@ -1721,14 +2103,14 @@ $("xImport").addEventListener("click", () => {
   if (xPending !== $("xCode").value) { xPending = $("xCode").value; $("xMsg").textContent = "Ta progression ici sera remplacée. Appuie encore sur « Importer » pour confirmer."; return; }
   xPending = null;
   state.piles = Object.assign({ ar2fr: {}, fr2ar: {} }, d.piles); state.sess = d.sess || null; state.sessT = Date.now(); if (d.path) state.path = d.path;
-  session = null; quiz = null; run = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
+  session = null; quiz = null; run = null; crun = null; save(); renderAll(); $("xCode").value = ""; $("xMsg").textContent = "Progression importée.";
 });
 if (EMBED) $("lessonCtl").after($("lessonSheet")); // dans le lecteur, la liste s'ouvre dans la page
 /* Nouveau jour alors que l'app est restée ouverte : on met à jour les cartes à réviser */
 let shownDay = today();
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || shownDay === today()) return;
-  shownDay = today(); if (!run && !session && !quiz) renderAll();
+  shownDay = today(); if (!run && !session && !quiz && !crun) renderAll();
 });
 /* ===================== Synchronisation entre appareils =====================
    La progression est gardée dans un gist non répertorié du compte GitHub de la personne. Le code d'accès reste sur
@@ -1794,7 +2176,7 @@ async function syncOnce() {
   if (session) { merged.sess = state.sess || null; merged.sessT = state.sessT || 0; } // une série ouverte ici reste ici
   if (stable(merged) !== before) {
     Object.assign(state, merged); lsSave();
-    if (!run && !session && !quiz) renderAll();
+    if (!run && !session && !quiz && !crun) renderAll();
   }
   if (stable(Object.assign({ v: 2 }, merged)) !== (file ? file.content : "")) await gh("/gists/" + cfg.id, "PATCH", gistBody(merged));
 }
@@ -1854,7 +2236,7 @@ if (!EMBED && location.protocol.startsWith("http")) {
     lastCheck = Date.now();
     const t = await fetchPage(); if (!t) return;
     if (pageText === null) { pageText = t; return; }
-    if (t !== pageText && !run && !session && !quiz && !draft && !syncBusy && !$("xCode").value && !$("syncCode").value) location.reload();
+    if (t !== pageText && !run && !session && !quiz && !crun && !draft && !syncBusy && !$("xCode").value && !$("syncCode").value) location.reload();
   });
 }
 </script>
