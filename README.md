@@ -1,6 +1,6 @@
 # Vocabulaire Al Isbaah
 
-Application de révision du vocabulaire arabe (niveau 1) : fiches, flashcards, quiz et parcours, et un onglet Coran (flashcards des 100 mots les plus utilisés, en 5 niveaux de 20).
+Application de révision du vocabulaire arabe (niveau 1) : fiches, flashcards, quiz et parcours, et un onglet Coran (flashcards des 200 mots les plus utilisés, en 10 niveaux de 20).
 
 - `index.html` : toute l'application (contenu des leçons, style et code).
 - `sw.js` : fonctionnement hors connexion. Changer le numéro de `CACHE` si une police ou une icône change.
